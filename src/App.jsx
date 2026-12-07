@@ -3,7 +3,7 @@ import './App.css'
 function App() {
   return (
     <main className="welcome">
-      <h1>welcome to team 05</h1>
+      <h1>Welcome to team 05, we'll do our best!!!</h1>
     </main>
   )
 }
