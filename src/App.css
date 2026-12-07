@@ -1,12 +1,47 @@
 .welcome {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: min(100% - 48px, 760px);
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  color: darkblue;
+  margin: 0 auto;
+  box-sizing: border-box;
+  color: #242820;
+}
+
+.welcome__label {
+  margin: 0 0 24px;
+  color: #4b44d4;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
 }
 
 .welcome h1 {
   margin: 0;
-  font-size: clamp(2rem, 6vw, 4rem);
-  color: seashell;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-weight: 650;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+}
+
+.welcome h1 span {
+  display: block;
+  color: #6644d4;
+}
+
+.welcome__message {
+  margin: 28px 0 0;
+  color: #5e5e67;
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+}
+
+.welcome__underline {
+  width: 72px;
+  height: 4px;
+  margin-top: 36px;
+  border-radius: 4px;
+  background: #7c6ae3;
 }
