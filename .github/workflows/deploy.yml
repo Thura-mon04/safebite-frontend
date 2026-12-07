@@ -24,4 +24,3 @@ jobs:
             npm ci
             npm run build
             sudo nginx -t && sudo systemctl reload nginx
-EOF
