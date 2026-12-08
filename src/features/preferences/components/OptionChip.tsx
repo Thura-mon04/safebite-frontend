@@ -17,7 +17,7 @@ export function OptionChip({ label, selected, onToggle }: OptionChipProps) {
       type="button"
       aria-pressed={selected}
       onClick={onToggle}
-      className={`min-h-11 max-w-full rounded-pill border px-3 py-2 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+      className={`min-h-11 max-w-full rounded-pill border px-3 py-2 text-left transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
         selected
           ? 'border-primary bg-soft-green text-primary'
           : 'border-border bg-surface text-text hover:bg-background'

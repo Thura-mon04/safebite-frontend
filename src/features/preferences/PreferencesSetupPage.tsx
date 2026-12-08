@@ -107,13 +107,21 @@ export function PreferencesSetupPage() {
         </div>
 
         {/* Four accordion sections, fixed order */}
-        <div className="mt-4 flex flex-col gap-3">
-          {PREFERENCE_SECTIONS.map((section) => (
+        <div className="mt-4 overflow-hidden rounded-panel border border-border bg-surface shadow-[0_8px_24px_rgba(38,51,44,0.05)]">
+          <div className="flex items-start justify-between gap-3 border-b border-border bg-background/70 px-5 py-4">
+            <div>
+              <p className="text-[14px] leading-[20px] font-semibold text-text">သင့်အစားအစာ profile</p>
+              <p className="mt-1 text-[13px] leading-[20px] text-muted">သင့်အတွက် အရေးကြီးတာတွေကို ရွေးပါ။ မရွေးထားတဲ့အပိုင်းတွေကို ကျော်နိုင်ပါတယ်။</p>
+            </div>
+            <span className="shrink-0 rounded-pill bg-soft-green px-2.5 py-1 text-[12px] leading-[18px] font-semibold text-primary">၄ အုပ်စု</span>
+          </div>
+          {PREFERENCE_SECTIONS.map((section, index) => (
             <AccordionSection
               key={section.id}
               section={section}
               summary={getSectionSummary(state, section.id)}
               open={openSections.has(section.id)}
+              isLast={index === PREFERENCE_SECTIONS.length - 1}
               onToggle={() => toggleSection(section.id)}
             >
               <PreferenceOptionsPanel

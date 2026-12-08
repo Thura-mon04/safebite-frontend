@@ -7,6 +7,7 @@ interface AccordionSectionProps {
   summary: SectionSummary
   open: boolean
   onToggle: () => void
+  isLast?: boolean
   children?: ReactNode
 }
 
@@ -20,13 +21,14 @@ export function AccordionSection({
   summary,
   open,
   onToggle,
+  isLast = false,
   children,
 }: AccordionSectionProps) {
   const headerId = useId()
   const panelId = useId()
 
   return (
-    <section className={`overflow-hidden rounded-card border transition-colors motion-reduce:transition-none ${open ? 'border-primary/25 bg-surface shadow-[0_6px_18px_rgba(40,122,85,0.06)]' : 'border-border bg-surface/90'}`}>
+    <section className={`overflow-hidden bg-surface transition-colors motion-reduce:transition-none ${open ? 'border-l-2 border-l-primary bg-soft-green/10' : ''} ${isLast ? '' : 'border-b border-border'}`}>
       <h2 className="m-0">
         <button
           type="button"
@@ -34,11 +36,14 @@ export function AccordionSection({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          className={`flex min-h-11 w-full items-start justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${open ? 'bg-subtle' : 'hover:bg-background'}`}
+          className={`flex min-h-11 w-full items-start justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${open ? 'bg-soft-green/35' : 'hover:bg-background'}`}
         >
           <span className="min-w-0 flex-1">
             <span className="block text-[18px] leading-[26px] font-bold text-text sm:text-[20px] sm:leading-[28px]">
               {section.title.my}
+            </span>
+            <span className="mt-1 block text-[13px] leading-[20px] text-muted">
+              {section.description.my}
             </span>
             <span className="mt-2 block min-h-11 max-w-full text-[13px] leading-[18px]">
               {summary.isEmpty ? (
@@ -83,7 +88,7 @@ export function AccordionSection({
           id={panelId}
           role="region"
           aria-labelledby={headerId}
-          className="border-t border-border bg-background/60 px-5 py-5"
+          className="border-t border-border bg-background/55 px-5 py-5"
         >
           {children}
         </div>
