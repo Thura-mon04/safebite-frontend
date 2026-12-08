@@ -36,26 +36,17 @@ export function SaveErrorAlert({ onRetry }: SaveErrorAlertProps) {
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-[14px] leading-[20px] font-semibold text-text">
-            မသိမ်းနိုင်ပါ{' '}
-            <span className="font-normal text-muted" lang="en">
-              Couldn&apos;t save
-            </span>
+            မသိမ်းနိုင်ပါ
           </p>
           <p className="mt-1 text-[14px] leading-[20px] text-text">
             သင့်ရွေးချယ်မှုအားလုံးကိုမဖျက်ပါ။ ထပ်စမ်းကြည့်ပါ။
-          </p>
-          <p className="text-[13px] leading-[18px] text-muted" lang="en">
-            Your selections were kept. Please try again.
           </p>
           <button
             type="button"
             onClick={onRetry}
             className="mt-3 min-h-11 rounded-input border border-border bg-surface px-4 text-[14px] leading-[20px] font-semibold text-text hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            ထပ်စမ်းရန်{' '}
-            <span className="font-normal text-muted" lang="en">
-              Retry
-            </span>
+            ထပ်စမ်းရန်
           </button>
         </div>
       </div>

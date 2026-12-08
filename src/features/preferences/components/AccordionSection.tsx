@@ -26,7 +26,7 @@ export function AccordionSection({
   const panelId = useId()
 
   return (
-    <section className="rounded-card border border-border bg-surface">
+    <section className={`overflow-hidden rounded-card border transition-colors motion-reduce:transition-none ${open ? 'border-primary/25 bg-surface shadow-[0_6px_18px_rgba(40,122,85,0.06)]' : 'border-border bg-surface/90'}`}>
       <h2 className="m-0">
         <button
           type="button"
@@ -34,29 +34,29 @@ export function AccordionSection({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          className="flex min-h-11 w-full items-start justify-between gap-3 px-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
+          className={`flex min-h-11 w-full items-start justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${open ? 'bg-subtle' : 'hover:bg-background'}`}
         >
           <span className="min-w-0 flex-1">
-            <span className="block text-[20px] leading-[28px] font-bold text-text">
+            <span className="block text-[18px] leading-[26px] font-bold text-text sm:text-[20px] sm:leading-[28px]">
               {section.title.my}
             </span>
-            <span
-              className="block text-[13px] leading-[18px] text-muted"
-              lang="en"
-            >
-              {section.title.en}
-            </span>
-            <span className="mt-1 block text-[13px] leading-[18px] text-muted">
+            <span className="mt-2 block min-h-11 max-w-full text-[13px] leading-[18px]">
               {summary.isEmpty ? (
-                <>
-                  မရွေးရသေးပါ <span aria-hidden="true">·</span>{' '}
-                  <span lang="en">Not selected</span>
-                </>
+                <span className="inline-flex rounded-pill border border-border bg-surface px-2.5 py-1 text-muted">
+                  မရွေးရသေးပါ
+                </span>
               ) : (
-                <>
-                  {summary.count} ခုရွေးထားသည်{' '}
-                  <span aria-hidden="true">·</span> {summary.names.join('၊ ')}
-                </>
+                <span className="flex max-w-full items-start gap-2">
+                  <span className="shrink-0 rounded-pill bg-soft-green px-2.5 py-1 font-semibold text-primary">
+                    {summary.count} ခု
+                  </span>
+                  <span
+                    className="min-w-0 line-clamp-2 pt-1 text-muted"
+                    title={summary.names.join('၊ ')}
+                  >
+                    {summary.names.join('၊ ')}
+                  </span>
+                </span>
               )}
             </span>
           </span>
@@ -83,7 +83,7 @@ export function AccordionSection({
           id={panelId}
           role="region"
           aria-labelledby={headerId}
-          className="border-t border-border px-4 py-4"
+          className="border-t border-border bg-background/60 px-5 py-5"
         >
           {children}
         </div>

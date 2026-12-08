@@ -1,13 +1,13 @@
-import { useId, useState } from 'react'
-import type { CustomEntryConfig } from '../../../data/preferencesOptions'
-import { MAX_CUSTOM_ENTRY_LENGTH } from '../preferencesState'
+import { useId, useState } from "react";
+import type { CustomEntryConfig } from "../../../data/preferencesOptions";
+import { MAX_CUSTOM_ENTRY_LENGTH } from "../preferencesState";
 
 interface CustomOtherEntryProps {
-  config: CustomEntryConfig
-  entries: string[]
-  isDuplicate: (value: string) => boolean
-  onAdd: (value: string) => void
-  onRemove: (value: string) => void
+  config: CustomEntryConfig;
+  entries: string[];
+  isDuplicate: (value: string) => boolean;
+  onAdd: (value: string) => void;
+  onRemove: (value: string) => void;
 }
 
 /**
@@ -24,39 +24,38 @@ export function CustomOtherEntry({
   onAdd,
   onRemove,
 }: CustomOtherEntryProps) {
-  const inputId = useId()
-  const [draft, setDraft] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const inputId = useId();
+  const errorId = useId();
+  const [draft, setDraft] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
   const submit = () => {
-    const value = draft.trim()
+    const value = draft.trim();
 
     if (!value) {
-      setError('စာသားမထည့်ရသေးပါ။ · Please enter text.')
-      return
+      setError("စာသားမထည့်ရသေးပါ။");
+      return;
     }
     if (value.length > MAX_CUSTOM_ENTRY_LENGTH) {
-      setError(
-        `စာလုံးအရေအတွက် ${MAX_CUSTOM_ENTRY_LENGTH} အထိသာဖြစ်ပါသည်။ · Up to ${MAX_CUSTOM_ENTRY_LENGTH} characters.`,
-      )
-      return
+      setError(`စာလုံးအရေအတွက် ${MAX_CUSTOM_ENTRY_LENGTH} အထိသာဖြစ်ပါသည်။`);
+      return;
     }
     if (isDuplicate(value)) {
-      setError('ဤအမည်ကို ယခင်ကတည်းကရွေးထားပြီးဖြစ်သည်။ · This item already exists.')
-      return
+      setError("ဤအမည်ကို ယခင်ကတည်းကရွေးထားပြီးဖြစ်သည်။");
+      return;
     }
 
-    onAdd(value)
-    setDraft('')
-    setError(null)
-  }
+    onAdd(value);
+    setDraft("");
+    setError(null);
+  };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
-      event.preventDefault()
-      submit()
+    if (event.key === "Enter") {
+      event.preventDefault();
+      submit();
     }
-  }
+  };
 
   return (
     <div className="mt-4 rounded-input border border-border bg-background p-3">
@@ -64,56 +63,39 @@ export function CustomOtherEntry({
         htmlFor={inputId}
         className="block text-[14px] leading-[20px] font-semibold text-text"
       >
-        {config.label.my}{' '}
-        <span className="font-normal text-muted" lang="en">
-          {config.label.en}
-        </span>
+        {config.label.my}
       </label>
       <div className="mt-2 flex flex-wrap gap-2">
         <input
           id={inputId}
           type="text"
           value={draft}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : undefined}
           onChange={(event) => {
-            setDraft(event.target.value)
-            if (error) setError(null)
+            setDraft(event.target.value);
+            if (error) setError(null);
           }}
           onKeyDown={handleKeyDown}
           maxLength={MAX_CUSTOM_ENTRY_LENGTH}
-          placeholder={`${config.placeholder.my} · ${config.placeholder.en}`}
-          className="min-h-11 min-w-0 flex-1 rounded-input border border-border bg-surface px-3 text-[16px] leading-[26px] text-text placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          placeholder={config.placeholder.my}
+          className={`min-h-11 min-w-0 flex-1 rounded-input border bg-surface px-3 text-[16px] leading-[26px] text-text placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 ${error ? "border-red-500 focus-visible:outline-red-600" : "border-border focus-visible:outline-primary"}`}
         />
         <button
           type="button"
           onClick={submit}
           className="min-h-11 rounded-input border border-primary bg-surface px-4 text-[14px] leading-[20px] font-semibold text-primary hover:bg-soft-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          ထည့်ရန်{' '}
-          <span className="font-normal" lang="en">
-            Add
-          </span>
+          ထည့်ရန်
         </button>
       </div>
 
       {error && (
         <p
+          id={errorId}
           role="alert"
-          className="mt-2 flex items-start gap-1.5 text-[13px] leading-[18px] font-semibold text-text"
+          className="mt-2 flex items-start gap-1.5 text-[13px] leading-[18px] font-semibold text-red-700"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            className="mt-0.5 h-4 w-4 shrink-0"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M10 7.5v3M10 13.5h.01M8.7 3.4L2.3 14.5A1.5 1.5 0 003.6 16.8h12.8a1.5 1.5 0 001.3-2.3L11.3 3.4a1.5 1.5 0 00-2.6 0z"
-            />
-          </svg>
           <span>{error}</span>
         </p>
       )}
@@ -142,10 +124,7 @@ export function CustomOtherEntry({
                   strokeWidth="1.5"
                   className="h-4 w-4"
                 >
-                  <path
-                    strokeLinecap="round"
-                    d="M5.5 5.5l9 9M14.5 5.5l-9 9"
-                  />
+                  <path strokeLinecap="round" d="M5.5 5.5l9 9M14.5 5.5l-9 9" />
                 </svg>
               </button>
             </li>
@@ -153,5 +132,5 @@ export function CustomOtherEntry({
         </ul>
       )}
     </div>
-  )
+  );
 }

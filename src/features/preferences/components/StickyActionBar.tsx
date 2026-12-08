@@ -18,7 +18,7 @@ export function StickyActionBar({
   onSave,
 }: StickyActionBarProps) {
   return (
-    <div className="border-t border-border bg-surface shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
+    <div className="rounded-t-card border-t border-border bg-surface shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
       <div
         className="mx-auto flex w-full max-w-[640px] gap-3 px-4 pt-3 sm:px-6"
         style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}
@@ -29,10 +29,7 @@ export function StickyActionBar({
           disabled={locked}
           className="min-h-11 flex-1 rounded-input border border-border bg-surface px-4 text-[14px] leading-[20px] font-semibold text-text hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
         >
-          ကျော်ရန်{' '}
-          <span className="font-normal text-muted" lang="en">
-            Skip
-          </span>
+          ကျော်ရန်
         </button>
 
         <button
@@ -66,16 +63,10 @@ export function StickyActionBar({
                 />
               </svg>
               သိမ်းနေသည်…
-              <span className="font-normal" lang="en">
-                Saving…
-              </span>
             </span>
           ) : (
             <>
-              သိမ်းရန်{' '}
-              <span className="font-normal" lang="en">
-                Save
-              </span>
+              သိမ်းရန်
             </>
           )}
         </button>
