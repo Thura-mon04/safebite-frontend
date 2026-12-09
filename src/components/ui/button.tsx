@@ -9,9 +9,14 @@ import { Slot } from "radix-ui";
  * Scan, Review, and Results.
  *
  * Audit-derived decisions:
- * - Radius: `rounded-pill` is the product's CTA and icon-button identity
- *   (Home hero, Review/Results actions, back/replace icons). Compact panel
- *   actions override with `rounded-input` (DESIGN-SYSTEM §4 compact controls).
+ * - Radius: `rounded-pill` (the default) is reserved for prominent primary
+ *   CTAs — Home scan/preferences CTAs, Scan analyze CTA, Review/Results
+ *   progression CTAs, empty-state CTAs. Utility and secondary actions use
+ *   `rounded-input`: Back (text and icon), Retry, Cancel, Confirm, Replace,
+ *   other icon actions, and compact controls (sticky bars, confirmation
+ *   panels, dialogs). `size="icon"` therefore carries `rounded-input`; the
+ *   only documented exception is an icon button nested in a pill chip, which
+ *   opts back in with `rounded-pill`.
  * - Focus: `outline-2 outline-offset-2 outline-primary` — the focus pattern
  *   used by every existing SafeBite control.
  * - Disabled: `opacity-60 cursor-not-allowed` (StickyActionBar).
@@ -22,9 +27,6 @@ import { Slot } from "radix-ui";
  * - Destructive: approved danger tokens (C-1) for system errors and
  *   destructive-action feedback ONLY — never food-safety judgments (C-2).
  *   Error communication must pair color with icon + text.
- *
- * Radius overrides for compact panel buttons: add `className="rounded-input"`
- * (tailwind-merge keeps the override).
  */
 const buttonVariants = cva(
   "inline-flex shrink-0 items-center cursor-pointer justify-center gap-2 rounded-pill text-[14px] leading-[20px] transition-[background-color,border-color,color,transform,translate] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60",
@@ -41,7 +43,7 @@ const buttonVariants = cva(
       size: {
         default: "min-h-11 px-4 font-semibold",
         lg: "min-h-12 px-4 font-bold",
-        icon: "h-11 w-11 p-0",
+        icon: "h-11 w-11 rounded-input p-0",
       },
     },
     defaultVariants: {

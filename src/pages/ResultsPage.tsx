@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useScan } from '../features/scan/scanContext'
+import { Button } from '@/components/ui/button'
 
 export function ResultsPage() {
   const { state, resetScan } = useScan()
@@ -13,7 +14,7 @@ export function ResultsPage() {
     <main className="min-h-dvh bg-background px-4 pb-8 pt-5 sm:px-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4">
         <header className="flex items-center gap-3 px-1">
-          <Link to="/review" aria-label="Review page သို့ ပြန်သွားရန်" className="flex h-11 w-11 items-center justify-center rounded-pill border border-border bg-surface text-muted shadow-sm transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary"><BackIcon /></Link>
+          <Button asChild variant="outline" size="icon" className="shadow-sm text-muted"><Link to="/review" aria-label="Review page သို့ ပြန်သွားရန်"><BackIcon /></Link></Button>
           <div><p className="text-[13px] font-semibold leading-[20px] text-primary">SafeBite</p><h1 className="text-[20px] font-bold leading-[28px] text-text">အချက်အလက်ရလဒ်</h1></div>
         </header>
 
@@ -40,7 +41,7 @@ export function ResultsPage() {
 
         <section className="rounded-[18px] border border-[#EEDDBD] bg-[#FFF9EE] px-4 py-3.5 text-[13px] leading-[21px] text-muted"><p className="font-semibold text-text">လုံခြုံမှုအခြေအနေကို မသတ်မှတ်ရသေးပါ</p><p className="mt-1">ဒီ demo မှာ ingredient အမည်တွေကိုသာ ပြထားပြီး ပမာဏ၊ ကျန်းမာရေးအကျိုးသက်ရောက်မှုနဲ့ အစားအစာဘေးကင်းမှုကို မသုံးသပ်ထားပါ။</p></section>
 
-        <div className="flex gap-3"><Link to="/review" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-pill border border-border bg-surface px-4 text-[14px] font-semibold text-text transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary">ပြန်ပြင်မည်</Link><Link to="/scan" onClick={resetScan} className="inline-flex min-h-12 flex-1 items-center justify-center rounded-pill bg-primary px-4 text-[14px] font-bold text-white shadow-[0_8px_16px_rgba(40,122,85,0.18)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Scan အသစ်</Link></div>
+        <div className="flex gap-3"><Button asChild variant="outline" className="min-h-12 flex-1 rounded-input"><Link to="/review">ပြန်ပြင်မည်</Link></Button><Button asChild size="lg" className="flex-1"><Link to="/scan" onClick={resetScan}>Scan အသစ်</Link></Button></div>
       </div>
     </main>
   )
@@ -53,7 +54,7 @@ function EmptyResults() {
         <header className="flex items-center gap-3 px-1"><span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-soft-green text-[17px] font-bold text-primary">S</span><div><p className="text-[15px] font-bold leading-[22px] text-primary">SafeBite</p><p className="text-[12px] leading-[18px] text-muted">အစားအစာ label ကို နားလည်ဖို့</p></div></header>
         <section className="relative overflow-hidden rounded-[28px] border border-[#DCEBE1] bg-[#F0F8F0] px-5 py-10 text-center shadow-[0_12px_28px_rgba(40,122,85,0.07)] sm:px-8 sm:py-12">
           <span aria-hidden="true" className="absolute -right-16 -top-16 h-40 w-40 rounded-pill bg-white/60" /><span aria-hidden="true" className="absolute -bottom-20 -left-16 h-40 w-40 rounded-pill bg-[#E2F0D8]/70" />
-          <div className="relative"><span className="mx-auto flex h-16 w-16 items-center justify-center rounded-pill bg-white text-primary shadow-sm"><LeafIcon /></span><h1 className="mt-5 text-[24px] font-bold leading-[34px] text-text">ရလဒ်မရှိသေးပါ</h1><p className="mx-auto mt-2 max-w-[320px] text-[14px] leading-[22px] text-muted">အစားအစာ label ပုံတစ်ပုံရွေးပြီး ပါဝင်ပစ္စည်းတွေကို စစ်ဆေးကြည့်ပါ။</p><Link to="/scan" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-pill bg-primary px-6 text-[15px] font-bold text-white shadow-[0_8px_16px_rgba(40,122,85,0.18)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><ImageIcon /> ပုံရွေးပြီး စစ်မယ်</Link></div>
+          <div className="relative"><span className="mx-auto flex h-16 w-16 items-center justify-center rounded-pill bg-white text-primary shadow-sm"><LeafIcon /></span><h1 className="mt-5 text-[24px] font-bold leading-[34px] text-text">ရလဒ်မရှိသေးပါ</h1><p className="mx-auto mt-2 max-w-[320px] text-[14px] leading-[22px] text-muted">အစားအစာ label ပုံတစ်ပုံရွေးပြီး ပါဝင်ပစ္စည်းတွေကို စစ်ဆေးကြည့်ပါ။</p><Button asChild size="lg" className="mt-6 px-6 text-[15px]"><Link to="/scan"><ImageIcon /> ပုံရွေးပြီး စစ်မယ်</Link></Button></div>
         </section>
       </div>
     </main>

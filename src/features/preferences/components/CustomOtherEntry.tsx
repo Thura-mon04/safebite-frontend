@@ -93,7 +93,7 @@ export function CustomOtherEntry({
         <p
           id={errorId}
           role="alert"
-          className="mt-2 flex items-start gap-1.5 text-[13px] leading-[18px] font-semibold text-red-700"
+          className="mt-2 flex items-start gap-1.5 text-[13px] leading-[18px] font-semibold text-danger-text"
         >
           <span>{error}</span>
         </p>
@@ -115,6 +115,7 @@ export function CustomOtherEntry({
                 size="icon"
                 onClick={() => onRemove(entry)}
                 aria-label={`ဖယ်ရှားရန် ${entry}`}
+                className="rounded-pill"
               >
                 <svg
                   aria-hidden="true"

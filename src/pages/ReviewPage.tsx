@@ -3,6 +3,7 @@ import { useScan } from '../features/scan/scanContext'
 import { IngredientReview } from '../features/scan/components/IngredientReview'
 import { ManualIngredientInput } from '../features/scan/components/ManualIngredientInput'
 import { ScanExitGuard } from '../features/scan/components/ScanExitGuard'
+import { Button } from '@/components/ui/button'
 
 export function ReviewPage() {
   const navigate = useNavigate()
@@ -17,7 +18,7 @@ export function ReviewPage() {
       <ScanExitGuard />
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4">
         <header className="flex items-center gap-3 px-1">
-          <Link to="/scan" aria-label="Scan page သို့ ပြန်သွားရန်" className="flex h-11 w-11 items-center justify-center rounded-pill border border-border bg-surface text-muted shadow-sm transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary"><BackIcon /></Link>
+          <Button asChild variant="outline" size="icon" className="shadow-sm text-muted"><Link to="/scan" aria-label="Scan page သို့ ပြန်သွားရန်"><BackIcon /></Link></Button>
           <div><p className="text-[13px] font-semibold leading-[20px] text-primary">SafeBite</p><h1 className="text-[20px] font-bold leading-[28px] text-text">ပါဝင်ပစ္စည်းကို ပြန်စစ်မယ်</h1></div>
         </header>
         <section className="relative overflow-hidden rounded-[28px] border border-[#DCEBE1] bg-[#F0F8F0] p-5 sm:p-6">
@@ -32,8 +33,8 @@ export function ReviewPage() {
         <IngredientReview ingredients={state.reviewedIngredients} onChange={updateIngredient} />
         <ManualIngredientInput value={state.manualInput} onChange={setManualInput} />
         <div className="flex gap-3">
-          <Link to="/scan" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-pill border border-border bg-surface px-4 text-[14px] font-semibold text-text transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-primary">နောက်သို့</Link>
-          <button type="button" onClick={() => { setResults(); navigate({ to: '/results' }) }} className="min-h-12 flex-1 rounded-pill bg-primary px-4 text-[14px] font-bold text-white shadow-[0_8px_16px_rgba(40,122,85,0.18)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">ရလဒ်ကြည့်မည်</button>
+          <Button asChild variant="outline" className="min-h-12 flex-1 rounded-input"><Link to="/scan">နောက်သို့</Link></Button>
+          <Button size="lg" onClick={() => { setResults(); navigate({ to: '/results' }) }} className="flex-1">ရလဒ်ကြည့်မည်</Button>
         </div>
       </div>
     </main>
@@ -47,7 +48,7 @@ function EmptyReview() {
         <header className="flex items-center gap-3 px-1"><span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-soft-green text-[17px] font-bold text-primary">S</span><div><p className="text-[15px] font-bold leading-[22px] text-primary">SafeBite</p><p className="text-[12px] leading-[18px] text-muted">ပါဝင်ပစ္စည်းကို ပြန်စစ်ရန်</p></div></header>
         <section className="relative overflow-hidden rounded-[28px] border border-[#DCEBE1] bg-[#F0F8F0] px-5 py-10 text-center shadow-[0_12px_28px_rgba(40,122,85,0.07)] sm:px-8 sm:py-12">
           <span aria-hidden="true" className="absolute -right-16 -top-16 h-40 w-40 rounded-pill bg-white/60" /><span aria-hidden="true" className="absolute -bottom-20 -left-16 h-40 w-40 rounded-pill bg-[#E2F0D8]/70" />
-          <div className="relative"><span className="mx-auto flex h-16 w-16 items-center justify-center rounded-pill bg-white text-primary shadow-sm"><TextIcon /></span><h1 className="mt-5 text-[24px] font-bold leading-[34px] text-text">ပြန်စစ်ရန် ပုံမရှိသေးပါ</h1><p className="mx-auto mt-2 max-w-[330px] text-[14px] leading-[22px] text-muted">အစားအစာ label ပုံကို အရင်ရွေးပြီး ဖတ်ထားတဲ့စာသားကို ပြန်စစ်နိုင်ပါတယ်။</p><Link to="/scan" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-pill bg-primary px-6 text-[15px] font-bold text-white shadow-[0_8px_16px_rgba(40,122,85,0.18)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">ပုံရွေးပြီး စစ်မယ်</Link></div>
+          <div className="relative"><span className="mx-auto flex h-16 w-16 items-center justify-center rounded-pill bg-white text-primary shadow-sm"><TextIcon /></span><h1 className="mt-5 text-[24px] font-bold leading-[34px] text-text">ပြန်စစ်ရန် ပုံမရှိသေးပါ</h1><p className="mx-auto mt-2 max-w-[330px] text-[14px] leading-[22px] text-muted">အစားအစာ label ပုံကို အရင်ရွေးပြီး ဖတ်ထားတဲ့စာသားကို ပြန်စစ်နိုင်ပါတယ်။</p><Button asChild size="lg" className="mt-6 px-6 text-[15px]"><Link to="/scan">ပုံရွေးပြီး စစ်မယ်</Link></Button></div>
         </section>
       </div>
     </main>
