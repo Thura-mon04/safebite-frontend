@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button"
+
 interface StickyActionBarProps {
   saving: boolean
   locked: boolean
@@ -23,21 +25,22 @@ export function StickyActionBar({
         className="mx-auto flex w-full max-w-[640px] gap-3 px-4 pt-3 sm:px-6"
         style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}
       >
-        <button
+        <Button
           type="button"
+          variant="outline"
           onClick={onSkip}
           disabled={locked}
-          className="min-h-11 flex-1 rounded-input border border-border bg-surface px-4 text-[14px] leading-[20px] font-semibold text-text hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-input flex-1"
         >
           ကျော်ရန်
-        </button>
+        </Button>
 
-        <button
+        <Button
           type="button"
           onClick={onSave}
           disabled={locked}
           aria-busy={saving}
-          className="min-h-11 flex-1 rounded-input bg-primary px-4 text-[14px] leading-[20px] font-semibold text-white hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-input flex-1 shadow-none hover:translate-y-0 hover:bg-primary/90"
         >
           {saving ? (
             <span className="flex items-center justify-center gap-2">
@@ -69,7 +72,7 @@ export function StickyActionBar({
               သိမ်းရန်
             </>
           )}
-        </button>
+        </Button>
       </div>
     </div>
   )
