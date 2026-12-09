@@ -1,44 +1,143 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 /*
-  Approved SafeBite design tokens.
-  Source of truth: docs/design/DESIGN-SYSTEM.md (Design System V1).
+  SafeBite design tokens — Design System Phase 1 foundation (Phase 0 approved).
+  Single source of truth: raw values live in :root under the --sb-* prefix.
+  Utilities are exposed through @theme inline: SafeBite names (every existing
+  class keeps working) plus shadcn semantic aliases mapped to the same SafeBite
+  values — there is deliberately no second color palette.
   Do not introduce new colors, fonts, or radii here without design review.
+
+  MUTED RULE: --color-muted is SafeBite SECONDARY TEXT (#66736b), not a
+  surface. Surface duty belongs to --color-subtle (#f1f3ef). Generated shadcn
+  components that use bg-muted / border-muted must be restyled to
+  bg-subtle / border-border when they are added (Phase 2).
 */
-@theme {
-  /* Color tokens */
-  --color-primary: #287a55;
-  --color-soft-green: #eaf5ee;
-  --color-background: #faf9f5;
-  --color-surface: #ffffff;
-  --color-text: #26332c;
-  --color-muted: #66736b;
-  --color-border: #e5eae5;
-  --color-subtle: #f1f3ef;
-  /* Decorative food warmth only; never use this for safety status. */
-  --color-food-accent: #c99043;
+
+/* The shadcn dark variant is class-based. SafeBite is light-only for the MVP:
+   no .dark element is ever added, so generated dark: classes never activate. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Approved SafeBite colors (Fresh Green) */
+  --sb-primary: #287a55;
+  --sb-soft-green: #eaf5ee;
+  --sb-background: #faf9f5;
+  --sb-surface: #ffffff;
+  --sb-text: #26332c;
+  --sb-muted: #66736b;
+  --sb-border: #e5eae5;
+  --sb-subtle: #f1f3ef;
+  /* Approved warm food accent: decorative only, never safety status. */
+  --sb-food-accent: #c99043;
+  /* Approved danger tokens (C-1): system errors and destructive-action
+     feedback only. Strictly prohibited for food-safety verdicts or
+     ingredient safety judgments (C-2). Error communication must always
+     pair color with icon + text — never color alone (C-2).
+     Contrast: white on --sb-danger = 4.8:1 (AA);
+     --sb-danger-text on --sb-background = 6.1:1 (AA). */
+  --sb-danger: #dc2626;
+  --sb-danger-text: #b91c1c;
+  --sb-danger-surface: #fef2f2;
+  --sb-danger-border: #fecaca;
 
   /* Typography — Myanmar-first (Noto Sans Myanmar) + Inter for Latin */
-  --font-my: 'Noto Sans Myanmar', 'Inter', system-ui, sans-serif;
-  --font-en: 'Inter', system-ui, sans-serif;
+  --sb-font-my: 'Noto Sans Myanmar', 'Inter', system-ui, sans-serif;
+  --sb-font-en: 'Inter', system-ui, sans-serif;
 
   /* Radii — DESIGN-SYSTEM §4 */
-  --radius-input: 8px;
-  --radius-card: 16px;
-  --radius-panel: 24px;
-  --radius-pill: 999px;
+  --sb-radius-input: 8px;
+  --sb-radius-card: 16px;
+  --sb-radius-panel: 24px;
+  --sb-radius-pill: 999px;
+}
+
+@theme inline {
+  /* SafeBite utility names — existing classes keep working unchanged */
+  --color-primary: var(--sb-primary);
+  --color-soft-green: var(--sb-soft-green);
+  --color-background: var(--sb-background);
+  --color-surface: var(--sb-surface);
+  --color-text: var(--sb-text);
+  --color-muted: var(--sb-muted); /* secondary TEXT — see muted rule above */
+  --color-border: var(--sb-border);
+  --color-subtle: var(--sb-subtle); /* muted SURFACE */
+  --color-food-accent: var(--sb-food-accent);
+  /* Approved danger utilities (C-1) — system errors/destructive only (C-2) */
+  --color-danger: var(--sb-danger);
+  --color-danger-text: var(--sb-danger-text);
+  --color-danger-surface: var(--sb-danger-surface);
+  --color-danger-border: var(--sb-danger-border);
+
+  --font-my: var(--sb-font-my);
+  --font-en: var(--sb-font-en);
+
+  /* Radii — DESIGN-SYSTEM §4 */
+  --radius-input: var(--sb-radius-input);
+  --radius-card: var(--sb-radius-card);
+  --radius-panel: var(--sb-radius-panel);
+  --radius-pill: var(--sb-radius-pill);
+
+  /* shadcn semantic aliases → the same SafeBite values (no new colors) */
+  --color-foreground: var(--sb-text);
+  --color-card: var(--sb-surface);
+  --color-card-foreground: var(--sb-text);
+  --color-popover: var(--sb-surface);
+  --color-popover-foreground: var(--sb-text);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--sb-soft-green);
+  --color-secondary-foreground: var(--sb-text);
+  --color-muted-foreground: var(--sb-muted);
+  --color-accent: var(--sb-soft-green);
+  --color-accent-foreground: var(--sb-text);
+  --color-input: var(--sb-border);
+  --color-ring: var(--sb-primary); /* green focus ring */
+  /* shadcn destructive semantics (C-1): form-validation errors and
+     destructive-action feedback only — never food-safety judgments (C-2).
+     White on #dc2626 = 4.8:1 (AA); icon + text required alongside. */
+  --color-destructive: var(--sb-danger);
+  --color-destructive-foreground: #ffffff;
+
+  /* shadcn radius scale snapped onto the approved SafeBite radius system */
+  --radius: 8px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+
+  /* Approved typography scale (Phase 0). Tokens only in Phase 1 — screens
+     keep their current classes until Phase 3 migration + Myanmar line-height
+     readability QA. */
+  --text-display: 32px;
+  --text-display--line-height: 40px;
+  --text-h1: 24px;
+  --text-h1--line-height: 32px;
+  --text-h2: 20px;
+  --text-h2--line-height: 28px;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body: 16px;
+  --text-body--line-height: 26px;
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-caption: 13px;
+  --text-caption--line-height: 18px;
 }
 
 @layer base {
   html {
-    font-family: var(--font-my);
+    font-family: var(--sb-font-my);
   }
 
   body {
     margin: 0;
-    background-color: var(--color-background);
-    color: var(--color-text);
-    font-family: var(--font-my);
+    background-color: var(--sb-background);
+    color: var(--sb-text);
+    font-family: var(--sb-font-my);
     font-size: 16px;
     line-height: 26px;
     -webkit-font-smoothing: antialiased;
@@ -46,13 +145,42 @@
   }
 
   [lang='en'] {
-    font-family: var(--font-en);
+    font-family: var(--sb-font-en);
   }
 
   h1,
   h2,
   h3 {
     font-weight: 700;
-    color: var(--color-text);
+    color: var(--sb-text);
+  }
+
+  /* Tailwind v4 / shadcn default cursor for buttons is `default` —
+     preserve SafeBite's pointer behavior. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* 44px touch-target default (Phase 0): interactive controls reach >= 44px.
+     Existing SafeBite controls already comply, so this is value-neutral today;
+     it guards the primitives added in Phase 2. Bespoke link targets are
+     reviewed per screen during Phase 3 migration. */
+  button:not(:disabled),
+  input,
+  textarea {
+    min-height: 44px;
+  }
+
+  /* Reduced-motion guard (Phase 0); per-component motion-reduce rules remain. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

@@ -1,3 +1,4 @@
+import path from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
@@ -18,4 +19,10 @@ export default defineConfig({
     tailwindcss(),
     react(),
   ],
+  // `@/*` import alias for shadcn/ui components (mirrors tsconfig paths).
+  resolve: {
+    alias: {
+      "@": path.resolve(import.meta.dirname, "./src"),
+    },
+  },
 });
