@@ -32,6 +32,19 @@ Error, warning, and informational states must remain distinguishable by text,
 icon, and layout—not color alone. Do not introduce a new semantic color without
 design review. Check contrast for every text/background pairing.
 
+Approved danger tokens (system errors and destructive-action feedback only —
+never food-safety verdicts or ingredient judgments):
+
+| Token | Value | Use |
+|---|---|---|
+| Danger | `#DC2626` | Destructive primary buttons, invalid control borders |
+| Danger text | `#B91C1C` | Error copy on Surface/Background |
+| Danger surface | `#FEF2F2` | Error surfaces |
+| Danger border | `#FECACA` | Error outlines |
+
+Error copy must pair these tokens with an icon or an explicit textual
+indicator; color alone never communicates an error.
+
 ## 3. Typography
 
 Use `Noto Sans Myanmar` first for Myanmar UI copy and `Inter` for Latin text,
@@ -59,12 +72,22 @@ padding on small screens, growing to 24px or 32px on larger screens. Content
 should remain readable with a comfortable max width rather than stretching edge
 to edge.
 
-- Small radius: `8px` for inputs, chips, and compact controls.
-- Medium radius: `16px` for cards and primary containers.
-- Large radius: `24px` for hero surfaces and prominent upload areas.
-- Pill radius: `999px` only for chips and status badges.
-- Use subtle borders and soft surfaces before using shadows. Shadows should be
-  light, never the primary separator.
+- Small radius (`rounded-input`, `8px`) for inputs and compact controls.
+- Medium radius (`rounded-card`, `16px`) for cards and primary containers.
+- Large radius (`rounded-panel`, `24px`) for hero surfaces and prominent upload
+  areas, including modal dialog surfaces.
+- Pill radius (`rounded-pill`, `999px`) for chips, status badges, and prominent
+  primary CTAs (see the button radius rule in §5).
+
+Button radius is a hierarchy signal, not a decoration. The approved rule is:
+
+| Radius | Applies to |
+|---|---|
+| Pill | Prominent primary CTAs: Home scan CTA, Home preferences CTA, Scan "Ingredients ကို ဖတ်မည်", Review "ရလဒ်ကြည့်မည်", Results "Scan အသစ်", empty-state CTAs. Also preference chips and status badges. |
+| Input (`8px`) | Utility and secondary actions: Back (text and icon), Retry, Cancel, Confirm, Replace, other icon actions, and compact controls (sticky action bars, inline confirmation panels, dialogs). |
+
+Use subtle borders and soft surfaces before using shadows. Shadows should be
+light, never the primary separator.
 
 Responsive behavior is mobile-first. Support 320px without horizontal scrolling;
 compose comfortably at 375px; switch to a wider two-column or centered layout
@@ -77,8 +100,8 @@ Touch targets are at least 44×44px.
   height. Use one dominant primary action per screen.
 - **Secondary button:** Surface or Soft Green treatment with Text/Primary Green
   label and a visible border when needed.
-- **Text button:** For low-emphasis navigation such as Back; never hide a
-  destructive consequence behind ambiguous copy.
+- **Text and icon navigation:** Back uses the outline or icon treatment in the
+  shared `Button`; never hide a destructive consequence behind ambiguous copy.
 - **Input and file control:** Visible label, helpful Myanmar guidance, clear
   focus ring, and validation text next to the control. Do not rely on a hidden
   native control as the only affordance.
@@ -93,13 +116,64 @@ Touch targets are at least 44×44px.
   fake percentage or claim work that is not happening.
 - **Navigation:** Keep mobile navigation simple and preserve a clear Back path.
 
+### Shared UI primitives
+
+Shared primitives live in `src/components/ui/`. They encode the approved radius,
+focus, disabled, and touch-target rules, so new UI uses them instead of
+re-implementing those rules:
+
+| Primitive | Variants / sizes | Usage rules |
+|---|---|---|
+| `Button` | `default` (primary), `secondary`, `outline`, `ghost`, `destructive`; `default` (44px), `lg` (48px), `icon` (44×44) | Use `asChild` to style a link as the same action (routes stay real anchors). Radius follows the rule above. |
+| `Input` | 44px, input radius | Always paired with a visible `Label`; `aria-invalid` uses danger tokens for form validation only. |
+| `Textarea` | input radius, `resize-y` | Surface background; same validation treatment as `Input`. |
+| `Label` | 14/20 semibold | Renders a native `label`; associate with `htmlFor`. |
+| `Card` | card radius | Group related information. Never add a Card only to increase primitive adoption. |
+| `Badge` | `default` (Soft Green), `outline` | Short status only. Never used for food-safety verdicts. |
+| `Alert` | `default`, `destructive` | Destructive alerts always render an icon so state is icon + text, never color alone. Reserved for system errors, not ingredient judgments. |
+| `Skeleton`, `Spinner` | — | Loading placeholders only, always paired with an honest named stage. |
+| `Dialog` | Radix modal | Traps focus, sets `aria-modal`/`aria-labelledby`, moves focus into the dialog, and treats Escape and outside click as cancel/no-op per the screen's intent. Panel uses the panel radius. |
+
+Button radius rule (approved and implemented):
+
+- `Button` defaults to the pill radius: prominent primary CTAs only.
+- Compact or utility actions add `rounded-input` (Back, Retry, Cancel, Confirm,
+  Replace, sticky-bar actions, confirmation panels, dialogs).
+- `size="icon"` is a 44×44 utility control and carries the input radius.
+  The only documented exception is an icon button nested inside a pill chip
+  (custom-entry remove), which keeps the pill radius to match its host.
+
+### When a feature component stays custom
+
+Keep a feature-specific control custom when its semantics, geometry, animation,
+or state model does not match a primitive. Do not re-wrap an existing custom
+control in a primitive only to raise adoption, and never edit a primitive to
+serve one feature. Current intentional custom components:
+
+- `UploadPanel` — dashed upload target with a hidden native file input.
+- `OptionChip` — multi-select toggle with `aria-pressed` and selected states.
+- `AccordionSection` — full-width disclosure header with summary pills.
+- `AnalysisLoading` — named analysis stages plus the illustration animation.
+- `ScanStatus` — compact inline error inside the preview panel (danger tokens
+  and an icon, but inline geometry rather than a full Alert block).
+- `SaveErrorAlert` — alert with an inline recovery action in the page flow.
+- `StickyActionBar` and `ClearAllControl` confirmation — compact panel layouts.
+- `SuccessToast` — bottom-center status toast.
+
+These still use approved tokens, the shared focus pattern, and ≥44×44px touch
+targets.
+
 ## 6. Accessibility and content rules
 
 - Myanmar-first labels and instructions; use plain, respectful language.
 - Every input and button has an accessible name.
-- Preserve logical keyboard order and provide a visible focus state.
+- Preserve logical keyboard order and provide a visible focus state. The
+  shared focus pattern is a 2px Primary Green outline with a 2px offset;
+  full-width disclosure headers may use an inset outline.
 - Announce async loading and result/error changes with an appropriate live region.
 - Do not communicate meaning by color alone; include copy and/or iconography.
+- Modal dialogs trap focus, move focus inside on open, and restore it on close.
+  Escape must mean cancel (stay), never an unintended destructive proceed.
 - Respect `prefers-reduced-motion` and avoid motion required to understand state.
 - Preserve image aspect ratio and provide useful alternative text where images
   convey meaning.

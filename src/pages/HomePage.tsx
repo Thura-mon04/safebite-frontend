@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 export function HomePage() {
   return (
@@ -46,12 +47,15 @@ export function HomePage() {
               <p className="mt-2 max-w-[360px] text-[14px] leading-[22px] text-muted">
                 ထုပ်ပိုးပေါ်က ပါဝင်ပစ္စည်းတွေကို ဖတ်ကြည့်ပါ။
               </p>
-              <Link
-                to="/scan"
-                className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-pill bg-primary px-5 text-[15px] font-bold text-white shadow-[0_8px_16px_rgba(40,122,85,0.2)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
+              <Button
+                asChild
+                size="lg"
+                className="mt-5 w-full px-5 text-[15px] shadow-[0_8px_16px_rgba(40,122,85,0.2)] sm:w-auto"
               >
-                <ImageIcon /> ပုံရွေးပြီး စစ်မယ် <ArrowIcon />
-              </Link>
+                <Link to="/scan">
+                  <ImageIcon /> ပုံရွေးပြီး စစ်မယ် <ArrowIcon />
+                </Link>
+              </Button>
             </div>
             <FoodVisual />
           </div>
@@ -105,12 +109,13 @@ export function HomePage() {
             <span className="min-w-0 flex-1">
               အစားအစာလိုအပ်ချက်တွေကို စတင်ရွေးချယ်ပါ။
             </span>
-            <Link
-              to="/preferences"
-              className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-pill bg-primary px-5 text-[15px] font-bold leading-[22px] text-white shadow-[0_8px_16px_rgba(40,122,85,0.18)] transition-transform hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            <Button
+              asChild
+              size="lg"
+              className="whitespace-nowrap px-5 text-[15px] leading-[22px] hover:bg-primary/90"
             >
-              စတင်မည်
-            </Link>
+              <Link to="/preferences">စတင်မည်</Link>
+            </Button>
           </div>
         </section>
       </div>

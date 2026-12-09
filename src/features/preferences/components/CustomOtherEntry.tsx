@@ -1,6 +1,9 @@
 import { useId, useState } from "react";
 import type { CustomEntryConfig } from "../../../data/preferencesOptions";
 import { MAX_CUSTOM_ENTRY_LENGTH } from "../preferencesState";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface CustomOtherEntryProps {
   config: CustomEntryConfig;
@@ -59,14 +62,9 @@ export function CustomOtherEntry({
 
   return (
     <div className="mt-4 rounded-input border border-border bg-background p-3">
-      <label
-        htmlFor={inputId}
-        className="block text-[14px] leading-[20px] font-semibold text-text"
-      >
-        {config.label.my}
-      </label>
+      <Label htmlFor={inputId}>{config.label.my}</Label>
       <div className="mt-2 flex flex-wrap gap-2">
-        <input
+        <Input
           id={inputId}
           type="text"
           value={draft}
@@ -79,22 +77,23 @@ export function CustomOtherEntry({
           onKeyDown={handleKeyDown}
           maxLength={MAX_CUSTOM_ENTRY_LENGTH}
           placeholder={config.placeholder.my}
-          className={`min-h-11 min-w-0 flex-1 rounded-input border bg-surface px-3 text-[16px] leading-[26px] text-text placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 ${error ? "border-red-500 focus-visible:outline-red-600" : "border-border focus-visible:outline-primary"}`}
+          className="flex-1"
         />
-        <button
+        <Button
           type="button"
+          variant="secondary"
           onClick={submit}
-          className="min-h-11 rounded-input border border-primary bg-surface px-4 text-[14px] leading-[20px] font-semibold text-primary hover:bg-soft-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="rounded-input border-primary bg-surface hover:bg-soft-green"
         >
           ထည့်ရန်
-        </button>
+        </Button>
       </div>
 
       {error && (
         <p
           id={errorId}
           role="alert"
-          className="mt-2 flex items-start gap-1.5 text-[13px] leading-[18px] font-semibold text-red-700"
+          className="mt-2 flex items-start gap-1.5 text-[13px] leading-[18px] font-semibold text-danger-text"
         >
           <span>{error}</span>
         </p>
@@ -110,11 +109,13 @@ export function CustomOtherEntry({
               <span className="text-[14px] leading-[20px] text-text">
                 {entry}
               </span>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon"
                 onClick={() => onRemove(entry)}
                 aria-label={`ဖယ်ရှားရန် ${entry}`}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-pill text-muted hover:bg-subtle hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="rounded-pill"
               >
                 <svg
                   aria-hidden="true"
@@ -126,7 +127,7 @@ export function CustomOtherEntry({
                 >
                   <path strokeLinecap="round" d="M5.5 5.5l9 9M14.5 5.5l-9 9" />
                 </svg>
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

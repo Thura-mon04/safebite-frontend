@@ -1,4 +1,5 @@
 import type { ReviewedIngredient } from '../scanState'
+import { Input } from '@/components/ui/input'
 
 interface IngredientReviewProps {
   ingredients: ReviewedIngredient[]
@@ -22,7 +23,7 @@ export function IngredientReview({ ingredients, onChange }: IngredientReviewProp
                 <span>{ingredient.status === 'uncertain' ? 'မသေချာသေးပါ' : 'ဖတ်ထားသောစာသား'}</span>
                 {changed && <span className="rounded-pill bg-soft-green px-2 py-0.5 text-primary">ပြင်ထားသည်</span>}
               </span>
-              <input type="text" value={ingredient.value} onChange={(event) => onChange(ingredient.id, event.target.value)} className="mt-2 min-h-11 w-full rounded-input border border-border bg-surface px-3 text-[16px] leading-[26px] text-text focus-visible:outline-2 focus-visible:outline-primary" />
+              <Input type="text" value={ingredient.value} onChange={(event) => onChange(ingredient.id, event.target.value)} className="mt-2" />
               {changed && ingredient.originalValue && <span className="mt-1 block text-[12px] leading-[18px] text-muted">မူရင်း: {ingredient.originalValue}</span>}
             </label>
           )

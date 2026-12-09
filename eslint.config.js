@@ -32,4 +32,13 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // shadcn primitives are library-style files: e.g. button.tsx exports
+    // buttonVariants alongside components, which react-refresh would flag
+    // as an error. Fast-refresh correctness does not apply to this layer.
+    files: ['src/components/ui/**/*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

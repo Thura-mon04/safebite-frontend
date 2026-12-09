@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button"
+
 interface SaveErrorAlertProps {
   onRetry: () => void
 }
@@ -5,8 +7,10 @@ interface SaveErrorAlertProps {
 /**
  * Save error alert: icon + bilingual explanation + Retry action.
  * Every selection and custom entry is preserved when this is shown.
- * Distinguished by structure, icon and copy — not by color alone
- * (semantic danger colors remain pending design review, Q1).
+ * Distinguished by structure, icon and copy — not by color alone. The block
+ * intentionally keeps its approved neutral Surface treatment instead of an
+ * error fill; approved danger tokens (C-1) are available for system errors and
+ * destructive feedback but are never used for food-safety judgments (C-2).
  */
 export function SaveErrorAlert({ onRetry }: SaveErrorAlertProps) {
   return (
@@ -41,13 +45,14 @@ export function SaveErrorAlert({ onRetry }: SaveErrorAlertProps) {
           <p className="mt-1 text-[14px] leading-[20px] text-text">
             သင့်ရွေးချယ်မှုအားလုံးကိုမဖျက်ပါ။ ထပ်စမ်းကြည့်ပါ။
           </p>
-          <button
+          <Button
             type="button"
+            variant="outline"
             onClick={onRetry}
-            className="mt-3 min-h-11 rounded-input border border-border bg-surface px-4 text-[14px] leading-[20px] font-semibold text-text hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="rounded-input mt-3"
           >
             ထပ်စမ်းရန်
-          </button>
+          </Button>
         </div>
       </div>
     </div>
