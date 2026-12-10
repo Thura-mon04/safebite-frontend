@@ -14,13 +14,13 @@ interface StickyActionBarProps {
  * Both actions are locked while saving to prevent repeated submissions and
  * accidental loss of the in-progress draft.
  */
-export function StickyActionBar({
+export const StickyActionBar = ({
   isEditMode,
   saving,
   locked,
   onSkip,
   onSave,
-}: StickyActionBarProps) {
+}: StickyActionBarProps) => {
   return (
     <div className="rounded-t-card border-t border-border bg-surface shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
       <div

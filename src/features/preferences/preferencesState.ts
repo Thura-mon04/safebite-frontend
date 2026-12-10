@@ -37,7 +37,7 @@ export type PreferencesAction =
   | { type: 'remove-custom'; sectionId: SectionId; value: string }
   | { type: 'clear-all' }
 
-export function createInitialState(): PreferencesState {
+export const createInitialState = (): PreferencesState => {
   return {
     allergies: { selected: [], custom: [] },
     restrictions: { selected: [], custom: [] },
@@ -48,7 +48,7 @@ export function createInitialState(): PreferencesState {
 
 export const INITIAL_PREFERENCE_STATE: PreferencesState = createInitialState()
 
-function getSection(sectionId: SectionId): PreferenceSection {
+const getSection = (sectionId: SectionId): PreferenceSection => {
   const section = PREFERENCE_SECTIONS.find((item) => item.id === sectionId)
   if (!section) {
     throw new Error(`Unknown preference section: ${sectionId}`)
@@ -56,7 +56,7 @@ function getSection(sectionId: SectionId): PreferenceSection {
   return section
 }
 
-function normalize(value: string): string {
+const normalize = (value: string): string => {
   return value.trim().toLowerCase()
 }
 
@@ -65,11 +65,11 @@ function normalize(value: string): string {
  * 1) existing custom entries of the same section, and
  * 2) predefined labels (both languages) of the same section.
  */
-export function isDuplicateCustomEntry(
+export const isDuplicateCustomEntry = (
   sectionId: SectionId,
   value: string,
   state: PreferencesState,
-): boolean {
+): boolean => {
   const normalized = normalize(value)
   if (!normalized) return false
 
@@ -86,10 +86,10 @@ export function isDuplicateCustomEntry(
   )
 }
 
-export function preferenceReducer(
+export const preferenceReducer = (
   state: PreferencesState,
   action: PreferencesAction,
-): PreferencesState {
+): PreferencesState => {
   switch (action.type) {
     case 'toggle-option': {
       const section = getSection(action.sectionId)
@@ -151,10 +151,10 @@ export function preferenceReducer(
 }
 
 /** Summary used by section headers: count + selected names (Myanmar labels + custom entries). */
-export function getSectionSummary(
+export const getSectionSummary = (
   state: PreferencesState,
   sectionId: SectionId,
-): SectionSummary {
+): SectionSummary => {
   const section = getSection(sectionId)
   const { selected, custom } = state[sectionId]
 
@@ -172,7 +172,7 @@ export function getSectionSummary(
   }
 }
 
-export function hasAnySelection(state: PreferencesState): boolean {
+export const hasAnySelection = (state: PreferencesState): boolean => {
   return PREFERENCE_SECTIONS.some(
     (section) => getSectionSummary(state, section.id).count > 0,
   )

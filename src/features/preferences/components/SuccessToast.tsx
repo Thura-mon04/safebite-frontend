@@ -3,7 +3,7 @@
  * `role="status"` + `aria-live="polite"` announce it non-intrusively.
  * Success is communicated by icon + copy — not by color alone.
  */
-export function SuccessToast() {
+export const SuccessToast = () => {
   return (
     <div
       role="status"

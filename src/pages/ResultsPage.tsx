@@ -3,7 +3,7 @@ import { useScan } from '../features/scan/scanContext'
 import { Button } from '@/components/ui/button'
 import { PAGE_METADATA, usePageMetadata } from '@/lib/pageMetadata'
 
-export function ResultsPage() {
+export const ResultsPage = () => {
   usePageMetadata(PAGE_METADATA.results)
   const { state, resetScan } = useScan()
   const uncertainCount = state.reviewedIngredients.filter((ingredient) => ingredient.status === 'uncertain').length
@@ -49,7 +49,7 @@ export function ResultsPage() {
   )
 }
 
-function EmptyResults() {
+const EmptyResults = () => {
   return (
     <main className="min-h-dvh bg-background px-4 pb-8 pt-6 sm:px-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-6">
@@ -62,8 +62,8 @@ function EmptyResults() {
     </main>
   )
 }
-function ResultStat({ value, label, tone }: { value: number; label: string; tone: 'green' | 'warm' | 'neutral' }) { const surface = tone === 'green' ? 'bg-soft-green text-primary' : tone === 'warm' ? 'bg-[#FFF9EE] text-text' : 'bg-subtle text-text'; return <div className={`rounded-[14px] px-2 py-2.5 text-center ${surface}`}><p className="text-[20px] font-bold leading-[26px]">{value}</p><p className="mt-0.5 text-[11px] font-semibold leading-[17px]">{label}</p></div> }
-function BackIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6-6-6 6 6 6" /></svg> }
-function CheckIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="m5 12 4 4L19 6" /></svg> }
-function LeafIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 4C11 4 6 7 5 14c-.3 2.3 1.2 4 3.5 3.5C15.5 16.5 19 11 19 4Z"/><path strokeLinecap="round" d="M5 20c2-4 5-6 9-8" /></svg> }
-function ImageIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path strokeLinecap="round" strokeLinejoin="round" d="m4 17 4.5-4 3 2.5 2-2 6.5 5.5" /></svg> }
+const ResultStat = ({ value, label, tone }: { value: number; label: string; tone: 'green' | 'warm' | 'neutral' }) => { const surface = tone === 'green' ? 'bg-soft-green text-primary' : tone === 'warm' ? 'bg-[#FFF9EE] text-text' : 'bg-subtle text-text'; return <div className={`rounded-[14px] px-2 py-2.5 text-center ${surface}`}><p className="text-[20px] font-bold leading-[26px]">{value}</p><p className="mt-0.5 text-[11px] font-semibold leading-[17px]">{label}</p></div> }
+const BackIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6-6-6 6 6 6" /></svg> }
+const CheckIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="m5 12 4 4L19 6" /></svg> }
+const LeafIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 4C11 4 6 7 5 14c-.3 2.3 1.2 4 3.5 3.5C15.5 16.5 19 11 19 4Z"/><path strokeLinecap="round" d="M5 20c2-4 5-6 9-8" /></svg> }
+const ImageIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path strokeLinecap="round" strokeLinejoin="round" d="m4 17 4.5-4 3 2.5 2-2 6.5 5.5" /></svg> }

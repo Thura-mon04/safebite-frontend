@@ -1,4 +1,4 @@
-export function ImageQualityTips() {
+export const ImageQualityTips = () => {
   return (
     <div className="rounded-[20px] border border-[#EEDDBD] bg-[#FFF9EE] p-4">
       <p className="text-[14px] leading-[20px] font-semibold text-text">ပုံကောင်းရင် ဖတ်ရလွယ်ပါတယ်</p>

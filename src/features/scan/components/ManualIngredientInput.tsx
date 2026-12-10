@@ -6,7 +6,7 @@ interface ManualIngredientInputProps {
   onChange: (value: string) => void
 }
 
-export function ManualIngredientInput({ value, onChange }: ManualIngredientInputProps) {
+export const ManualIngredientInput = ({ value, onChange }: ManualIngredientInputProps) => {
   return (
     <section className="rounded-[22px] border border-[#EEDDBD] bg-[#FFF9EE] p-5 sm:p-6">
       <p className="text-[13px] font-semibold text-primary">မဖတ်ရသေးရင်</p>

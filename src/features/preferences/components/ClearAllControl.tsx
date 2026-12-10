@@ -9,13 +9,13 @@ interface ClearAllControlProps {
   onRequest: () => void
 }
 
-export function ClearAllControl({
+export const ClearAllControl = ({
   anythingSelected,
   confirming,
   onConfirm,
   onCancel,
   onRequest,
-}: ClearAllControlProps) {
+}: ClearAllControlProps) => {
   const titleId = useId()
   const cancelRef = useRef<HTMLButtonElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)

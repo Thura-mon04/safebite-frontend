@@ -42,7 +42,7 @@ interface PageMetadata {
  * React mounts; this hook updates them for assistive technology and browser
  * history after client-side navigation.
  */
-export function usePageMetadata({ title, description }: PageMetadata) {
+export const usePageMetadata = ({ title, description }: PageMetadata) => {
   useEffect(() => {
     document.title = title
 

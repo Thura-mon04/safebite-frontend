@@ -30,7 +30,7 @@ const STEPS = [
   },
 ];
 
-export function HomePage() {
+export const HomePage = () => {
   usePageMetadata(PAGE_METADATA.home);
 
   return (
@@ -51,7 +51,7 @@ export function HomePage() {
 
 /* ---------------------------------- Top bar --------------------------------- */
 
-function TopBar() {
+const TopBar = () => {
   return (
     <header className="flex items-center justify-between px-1">
       <img
@@ -77,7 +77,7 @@ function TopBar() {
 
 /* ----------------------------------- Hero ----------------------------------- */
 
-function Hero() {
+const Hero = () => {
   return (
     <section className="relative overflow-hidden rounded-panel border border-border bg-surface px-5 pb-6 pt-7 sm:px-8 sm:pb-9 sm:pt-10">
       {/* Soft background wash — token only */}
@@ -129,7 +129,7 @@ function Hero() {
 
 /* --------------------------- Ingredient chip strip -------------------------- */
 
-function IngredientStrip() {
+const IngredientStrip = () => {
   return (
     <section
       aria-labelledby="examples-title"
@@ -164,7 +164,7 @@ function IngredientStrip() {
 
 /* ------------------------- Vertical three-step flow ------------------------- */
 
-function HowItWorks() {
+const HowItWorks = () => {
   return (
     <section aria-labelledby="steps-title">
       <h2
@@ -214,7 +214,7 @@ function HowItWorks() {
 
 /* ----------------------------- Preferences card ----------------------------- */
 
-function PreferencesCard() {
+const PreferencesCard = () => {
   return (
     <section
       aria-labelledby="preferences-title"
@@ -258,7 +258,7 @@ function PreferencesCard() {
 
 /* --------------------------------- Disclaimer ------------------------------- */
 
-function Disclaimer() {
+const Disclaimer = () => {
   return (
     <p className="px-1 text-[12px] leading-[20px] text-muted">
       SafeBite က label ပေါ်မှာ ဖတ်လို့ရတဲ့ အချက်အလက်ကိုသာ ပြပါတယ်။ ကျန်းမာရေးဆိုင်ရာ အတည်ပြုချက်
@@ -269,7 +269,7 @@ function Disclaimer() {
 
 /* --------------------------- Hero illustration ------------------------------ */
 
-function HeroIllustration() {
+const HeroIllustration = () => {
   return (
     <div
       aria-hidden="true"
@@ -354,7 +354,7 @@ const getTimeGreeting = (): string => {
 };
 
 /* Subtle paper grain to give the flat surface texture without a shadow */
-function PaperGrain() {
+const PaperGrain = () => {
   return (
     <svg
       aria-hidden="true"
@@ -380,7 +380,7 @@ function PaperGrain() {
   );
 }
 
-function SlidersIcon() {
+const SlidersIcon = () => {
   return (
     <svg
       aria-hidden="true"
@@ -397,7 +397,7 @@ function SlidersIcon() {
   );
 }
 
-function ImageIcon() {
+const ImageIcon = () => {
   return (
     <svg
       aria-hidden="true"
@@ -418,7 +418,7 @@ function ImageIcon() {
   );
 }
 
-function ArrowIcon() {
+const ArrowIcon = () => {
   return (
     <svg
       aria-hidden="true"
@@ -433,7 +433,7 @@ function ArrowIcon() {
   );
 }
 
-function LeafIcon() {
+const LeafIcon = () => {
   return (
     <svg
       aria-hidden="true"

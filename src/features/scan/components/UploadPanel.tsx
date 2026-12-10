@@ -3,7 +3,7 @@ import { useScan } from '../scanContext'
 import type { ScanErrorKind } from '../scanState'
 import { ScanStatus } from './ScanStatus'
 
-export function UploadPanel() {
+export const UploadPanel = () => {
   const inputRef = useRef<HTMLInputElement>(null)
   const { state, selectImage } = useScan()
   const [busy, setBusy] = useState(false)
@@ -45,10 +45,10 @@ export function UploadPanel() {
   )
 }
 
-function FoodIcon() {
+const FoodIcon = () => {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M4 14c0-4 3.5-7 8-7s8 3 8 7" /><path strokeLinecap="round" d="M4 14h16M6 17h12M8 20h8" /><path d="M12 7c-1.5-2.5-.2-4.1 1.4-4.8.9 1.8.3 3.6-1.4 4.8Z" /></svg>
 }
 
-function ImageIcon() {
+const ImageIcon = () => {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9" r="1.5" /><path strokeLinecap="round" strokeLinejoin="round" d="m4 17 4.5-4 3 2.5 2-2 6.5 5.5" /></svg>
 }

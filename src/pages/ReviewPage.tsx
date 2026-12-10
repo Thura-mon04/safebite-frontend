@@ -6,7 +6,7 @@ import { ScanExitGuard } from '../features/scan/components/ScanExitGuard'
 import { Button } from '@/components/ui/button'
 import { PAGE_METADATA, usePageMetadata } from '@/lib/pageMetadata'
 
-export function ReviewPage() {
+export const ReviewPage = () => {
   usePageMetadata(PAGE_METADATA.review)
   const navigate = useNavigate()
   const { state, updateIngredient, setManualInput, setResults } = useScan()
@@ -43,7 +43,7 @@ export function ReviewPage() {
   )
 }
 
-function EmptyReview() {
+const EmptyReview = () => {
   return (
     <main className="min-h-dvh bg-background px-4 pb-8 pt-6 sm:px-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-6">
@@ -57,6 +57,6 @@ function EmptyReview() {
   )
 }
 
-function BackIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6-6-6 6 6 6" /></svg> }
-function CheckIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="m5 12 4 4L19 6" /></svg> }
-function TextIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M6 4h12M6 8h12M6 12h8M6 16h10M6 20h6" /></svg> }
+const BackIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6-6-6 6 6 6" /></svg> }
+const CheckIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="m5 12 4 4L19 6" /></svg> }
+const TextIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M6 4h12M6 8h12M6 12h8M6 16h10M6 20h6" /></svg> }

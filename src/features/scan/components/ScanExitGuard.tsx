@@ -22,7 +22,7 @@ const SCAN_PATHS = new Set(['/scan', '/review', '/results'])
  * (`blocker.reset`), matching the cancel button, and the overlay does not
  * dismiss on tap so the decision is always explicit.
  */
-export function ScanExitGuard() {
+export const ScanExitGuard = () => {
   const { state, resetScan } = useScan()
   const leavingRef = useRef(false)
   const blocker = useBlocker({

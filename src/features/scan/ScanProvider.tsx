@@ -5,7 +5,7 @@ import type { ScanErrorKind } from './scanState'
 import { createInitialScanState, scanReducer } from './scanState'
 import { ScanContext, type ScanContextValue } from './scanContext'
 
-export function ScanProvider({ children }: { children: ReactNode }) {
+export const ScanProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(scanReducer, undefined, createInitialScanState)
 
   useEffect(() => {

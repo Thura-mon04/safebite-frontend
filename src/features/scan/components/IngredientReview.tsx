@@ -7,7 +7,7 @@ interface IngredientReviewProps {
   onChange: (id: string, value: string) => void
 }
 
-export function IngredientReview({ ingredients, onChange }: IngredientReviewProps) {
+export const IngredientReview = ({ ingredients, onChange }: IngredientReviewProps) => {
   return (
     <section className="rounded-[22px] border border-[#DCEBE1] bg-surface p-5 shadow-[0_6px_18px_rgba(38,51,44,0.04)] sm:p-6">
       <div>
@@ -29,7 +29,7 @@ export function IngredientReview({ ingredients, onChange }: IngredientReviewProp
   )
 }
 
-function IngredientField({
+const IngredientField = ({
   ingredient,
   index,
   onChange,
@@ -37,7 +37,7 @@ function IngredientField({
   ingredient: ReviewedIngredient
   index: number
   onChange: (id: string, value: string) => void
-}) {
+}) => {
   const labelId = useId()
   const statusId = useId()
   const originalId = useId()

@@ -12,7 +12,7 @@ interface SaveErrorAlertProps {
  * error fill; approved danger tokens (C-1) are available for system errors and
  * destructive feedback but are never used for food-safety judgments (C-2).
  */
-export function SaveErrorAlert({ onRetry }: SaveErrorAlertProps) {
+export const SaveErrorAlert = ({ onRetry }: SaveErrorAlertProps) => {
   return (
     <div
       role="alert"

@@ -16,14 +16,14 @@ interface AccordionSectionProps {
  * Multiple sections can stay expanded simultaneously; the header shows the
  * selection summary ("Not selected" when empty, otherwise count + names).
  */
-export function AccordionSection({
+export const AccordionSection = ({
   section,
   summary,
   open,
   onToggle,
   isLast = false,
   children,
-}: AccordionSectionProps) {
+}: AccordionSectionProps) => {
   const headerId = useId()
   const panelId = useId()
 
