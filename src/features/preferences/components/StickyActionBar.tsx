@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 
 interface StickyActionBarProps {
+  isEditMode: boolean
   saving: boolean
   locked: boolean
   onSkip: () => void
@@ -14,6 +15,7 @@ interface StickyActionBarProps {
  * accidental loss of the in-progress draft.
  */
 export function StickyActionBar({
+  isEditMode,
   saving,
   locked,
   onSkip,
@@ -30,9 +32,9 @@ export function StickyActionBar({
           variant="outline"
           onClick={onSkip}
           disabled={locked}
-          className="rounded-input flex-1"
+          className="rounded-pill flex-1"
         >
-          ကျော်ရန်
+          {isEditMode ? 'မသိမ်းဘဲ ထွက်မည်' : 'ကျော်မည်'}
         </Button>
 
         <Button
@@ -40,7 +42,7 @@ export function StickyActionBar({
           onClick={onSave}
           disabled={locked}
           aria-busy={saving}
-          className="rounded-input flex-1 shadow-none hover:translate-y-0 hover:bg-primary/90"
+          className="rounded-pill flex-1 shadow-none hover:translate-y-0 hover:bg-primary/90"
         >
           {saving ? (
             <span className="flex items-center justify-center gap-2">
@@ -69,7 +71,7 @@ export function StickyActionBar({
             </span>
           ) : (
             <>
-              သိမ်းရန်
+              သိမ်းမည်
             </>
           )}
         </Button>

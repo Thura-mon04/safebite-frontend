@@ -26,7 +26,7 @@ export function ClearAllControl({
           <Button
             type="button"
             onClick={onConfirm}
-            className="rounded-input shadow-none hover:translate-y-0"
+            className="rounded-pill shadow-none hover:translate-y-0"
           >
             ဖျက်ရန်
           </Button>
@@ -34,7 +34,7 @@ export function ClearAllControl({
             type="button"
             variant="outline"
             onClick={onCancel}
-            className="rounded-input hover:bg-surface"
+            className="rounded-pill hover:bg-surface"
           >
             မဖျက်တော့ပါ
           </Button>

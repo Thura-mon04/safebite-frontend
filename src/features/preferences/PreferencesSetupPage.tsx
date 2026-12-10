@@ -8,6 +8,10 @@ import {
   preferenceReducer,
 } from './preferencesState'
 import { savePreferences } from './mockSavePreferences'
+import {
+  readPreferencesRecord,
+  writePreferencesRecord,
+} from '../../lib/storage'
 import { AccordionSection } from './components/AccordionSection'
 import { StickyActionBar } from './components/StickyActionBar'
 import { SuccessToast } from './components/SuccessToast'
@@ -27,10 +31,18 @@ type SaveStatus = 'idle' | 'saving' | 'success' | 'error'
  */
 export function PreferencesSetupPage() {
   const navigate = useNavigate()
+  // Storage is synchronous, so the draft and mode are resolved before the
+  // first render: returning users never see an empty preferences flash.
+  const [initialRead] = useState(() => readPreferencesRecord())
+  const isEditMode =
+    initialRead.status === 'ok' && initialRead.record.onboardingCompleted
   const [state, dispatch] = useReducer(
     preferenceReducer,
     undefined,
-    createInitialState,
+    () =>
+      initialRead.status === 'ok'
+        ? initialRead.record.preferences
+        : createInitialState(),
   )
   const [openSections, setOpenSections] = useState<Set<SectionId>>(
     () => new Set<SectionId>(['allergies']),
@@ -70,6 +82,9 @@ export function PreferencesSetupPage() {
     try {
       await savePreferences()
       if (!isMountedRef.current) return
+      // Persist the draft and completion together only after the mock save
+      // succeeds. The storage wrapper keeps a session fallback on I/O errors.
+      writePreferencesRecord(state, true)
       setSaveStatus('success')
       setShowToast(true)
       window.setTimeout(() => {
@@ -86,6 +101,11 @@ export function PreferencesSetupPage() {
 
   const handleSkip = () => {
     if (saveStatus === 'saving') return
+    if (!isEditMode) {
+      // First-run Skip completes onboarding with an empty draft.
+      writePreferencesRecord(createInitialState(), true)
+    }
+    // Edit-mode Skip discards the draft without touching stored preferences.
     navigate({ to: '/' })
   }
 
@@ -100,7 +120,7 @@ export function PreferencesSetupPage() {
           saveStatus === 'error' ? 'pb-64' : 'pb-44'
         }`}
       >
-        <PreferencesHero />
+        <PreferencesHero isEditMode={isEditMode} />
 
         <div className="mt-4 min-h-10">
           <ClearAllControl anythingSelected={anythingSelected} confirming={showClearConfirm} onConfirm={handleClearAll} onCancel={() => setShowClearConfirm(false)} onRequest={() => setShowClearConfirm(true)} />
@@ -111,7 +131,7 @@ export function PreferencesSetupPage() {
           <div className="flex items-start justify-between gap-3 border-b border-border bg-background/70 px-5 py-4">
             <div>
               <p className="text-[14px] leading-[20px] font-semibold text-text">သင့်အစားအစာ profile</p>
-              <p className="mt-1 text-[13px] leading-[20px] text-muted">သင့်အတွက် အရေးကြီးတာတွေကို ရွေးပါ။ မရွေးထားတဲ့အပိုင်းတွေကို ကျော်နိုင်ပါတယ်။</p>
+              <p className="mt-1 text-[13px] leading-[20px] text-muted">{isEditMode ? 'သင့်အတွက် အရေးကြီးတာတွေကို ပြန်ရွေးပြီး သိမ်းနိုင်ပါတယ်။' : 'သင့်အတွက် အရေးကြီးတာတွေကို ရွေးပါ။ မရွေးထားတဲ့အပိုင်းတွေကို ကျော်နိုင်ပါတယ်။'}</p>
             </div>
             <span className="shrink-0 rounded-pill bg-soft-green px-2.5 py-1 text-[12px] leading-[18px] font-semibold text-primary">၄ အုပ်စု</span>
           </div>
@@ -144,6 +164,7 @@ export function PreferencesSetupPage() {
           </div>
         )}
         <StickyActionBar
+          isEditMode={isEditMode}
           saving={saveStatus === 'saving'}
           locked={actionsLocked}
           onSkip={handleSkip}

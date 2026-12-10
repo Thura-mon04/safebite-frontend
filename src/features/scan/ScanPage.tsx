@@ -36,8 +36,8 @@ export function ScanPage() {
           {state.error && <ScanStatus error={state.error} />}
           {state.error && (state.error === 'unreadable-label' || state.error === 'service-error') && (
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button type="button" variant="outline" onClick={() => void handleAnalyze()} className="rounded-input px-3 hover:bg-surface">ထပ်စမ်းမည်</Button>
-              <Button type="button" variant="outline" onClick={() => { enterManualReview(); navigate({ to: '/review' }) }} className="rounded-input border-primary/25 bg-soft-green px-3 text-primary hover:bg-soft-green">စာသားကို ကိုယ်တိုင်ထည့်မည်</Button>
+              <Button type="button" variant="outline" onClick={() => void handleAnalyze()} className="rounded-pill px-3 hover:bg-surface">ထပ်စမ်းမည်</Button>
+              <Button type="button" variant="outline" onClick={() => { enterManualReview(); navigate({ to: '/review' }) }} className="rounded-pill border-primary/25 bg-soft-green px-3 text-primary hover:bg-soft-green">စာသားကို ကိုယ်တိုင်ထည့်မည်</Button>
             </div>
           )}
           <Button type="button" onClick={() => void handleAnalyze()} className="mt-5 min-h-12 w-full text-[15px] hover:bg-primary/90 shadow-none hover:translate-y-0">Ingredients ကို ဖတ်မည်</Button>
@@ -57,9 +57,9 @@ function ScanShell({ children }: { children: React.ReactNode }) {
     <main className="min-h-dvh bg-background px-4 pb-8 pt-5 sm:px-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4">
         <header className="flex items-center gap-3 px-1">
-          <Button asChild variant="outline" size="icon" className="shadow-sm text-muted">
+          <Button asChild variant="ghost" size="icon" className="rounded-pill bg-soft-green text-primary shadow-none hover:bg-primary hover:text-white">
             <Link to="/" aria-label="ပင်မစာမျက်နှာသို့ ပြန်သွားရန်">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="m15 18-6-6 6-6" /></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6-6-6 6 6 6" /></svg>
             </Link>
           </Button>
           <div>

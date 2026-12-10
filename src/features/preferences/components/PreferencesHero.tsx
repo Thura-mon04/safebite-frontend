@@ -1,5 +1,9 @@
+interface PreferencesHeroProps {
+  isEditMode: boolean
+}
+
 /** Compact, title-led preferences header that keeps the selection task primary. */
-export function PreferencesHero() {
+export function PreferencesHero({ isEditMode }: PreferencesHeroProps) {
   return (
     <header className="relative overflow-hidden rounded-panel border border-border border-t-4 border-t-food-accent/70 bg-background px-5 py-6 shadow-[0_8px_24px_rgba(38,51,44,0.05)] sm:px-7 sm:py-7">
       <span aria-hidden="true" className="absolute -top-10 -right-8 h-28 w-28 rounded-full bg-food-accent/10" />
@@ -9,7 +13,7 @@ export function PreferencesHero() {
           <span className="text-food-accent">SafeBite</span> <span className="font-normal text-muted">· အစားအစာ label ကို နားလည်ရန်</span>
         </p>
         <p className="mt-2 text-[13px] leading-[18px] font-semibold text-primary">
-          အဆင့် ၁
+          {isEditMode ? 'သင့်အစားအစာအချက်အလက်ကို ပြန်ပြင်ရန်' : 'စတင်ရွေးချယ်ရန်'}
         </p>
         <h1 className="mt-2 text-[28px] leading-[36px] font-bold text-text sm:text-[32px] sm:leading-[40px]">
           သင့်အစားအသောက်နှစ်သက်မှုများ
