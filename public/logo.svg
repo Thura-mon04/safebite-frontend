@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" fill="none">
+  <rect width="48" height="48" rx="14" fill="#EAF5EE"/>
+  <g transform="translate(8 8)">
+    <path d="M16 3 27 7v8c0 7.2-4.7 11.7-11 14C9.7 26.7 5 22.2 5 15V7l11-4Z" stroke="#287A55" stroke-width="2"/>
+    <path d="M11 19c1.8-5.7 5.3-7.6 10-8.1-1 4.8-3.4 7.2-7.2 7.4" stroke="#287A55" stroke-width="2" stroke-linecap="round"/>
+    <path d="M11 21h8" stroke="#287A55" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="60" y="33" fill="#287A55" font-family="Inter, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5">SafeBite</text>
+</svg>
