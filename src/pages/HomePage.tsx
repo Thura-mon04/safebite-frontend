@@ -143,27 +143,9 @@ function BrandShield() {
   return (
     <span
       aria-hidden="true"
-      className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-soft-green text-primary"
+      className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-soft-green"
     >
-      <svg viewBox="0 0 32 32" fill="none" className="h-8 w-8">
-        <path
-          d="M16 3 27 7v8c0 7.2-4.7 11.7-11 14C9.7 26.7 5 22.2 5 15V7l11-4Z"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <path
-          d="M11 19c1.8-5.7 5.3-7.6 10-8.1-1 4.8-3.4 7.2-7.2 7.4"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M11 21h8"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
+      <img src="/logo-mark.svg" alt="" className="h-8 w-8" />
     </span>
   );
 }

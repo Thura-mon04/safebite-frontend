@@ -1,11 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f6f4ec" />
-  <rect x="0" y="0" width="18" height="630" fill="#6644d4" />
-  <g font-family="Arial, Helvetica, sans-serif">
-    <text x="112" y="214" fill="#7c6ae3" font-size="24" font-weight="700" letter-spacing="6">TEAM 05</text>
-    <text x="108" y="333" fill="#242820" font-size="86" font-weight="600" letter-spacing="-4">Welcome to</text>
-    <text x="108" y="433" fill="#6644d4" font-size="96" font-weight="700" letter-spacing="-5">Team 05.</text>
-    <rect x="112" y="478" width="72" height="5" rx="2.5" fill="#7c6ae3" />
-    <text x="112" y="540" fill="#64675e" font-size="28">We’ll give it our best. Together.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FAF9F5"/>
+  <rect width="20" height="630" fill="#287A55"/>
+  <circle cx="1090" cy="82" r="190" fill="#EAF5EE"/>
+  <circle cx="1100" cy="560" r="150" fill="#EAF5EE" opacity="0.7"/>
+  <circle cx="1090" cy="82" r="22" fill="#C99043" opacity="0.55"/>
+
+  <rect x="96" y="96" width="160" height="160" rx="44" fill="#EAF5EE"/>
+  <g transform="translate(128 128) scale(3)">
+    <path d="M16 3 27 7v8c0 7.2-4.7 11.7-11 14C9.7 26.7 5 22.2 5 15V7l11-4Z" stroke="#287A55" stroke-width="2"/>
+    <path d="M11 19c1.8-5.7 5.3-7.6 10-8.1-1 4.8-3.4 7.2-7.2 7.4" stroke="#287A55" stroke-width="2" stroke-linecap="round"/>
+    <path d="M11 21h8" stroke="#287A55" stroke-width="2" stroke-linecap="round"/>
   </g>
+
+  <text x="296" y="178" fill="#287A55" font-family="Inter, Arial, Helvetica, sans-serif" font-size="92" font-weight="700" letter-spacing="-4">SafeBite</text>
+  <text x="300" y="232" fill="#66736B" font-family="Inter, Arial, Helvetica, sans-serif" font-size="34" font-weight="500">Food label companion</text>
+
+  <text x="96" y="396" fill="#26332C" font-family="Inter, Arial, Helvetica, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5">Understand food labels</text>
+  <text x="96" y="462" fill="#26332C" font-family="Inter, Arial, Helvetica, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5">in Myanmar.</text>
+  <text x="100" y="520" fill="#66736B" font-family="Inter, Arial, Helvetica, sans-serif" font-size="28" font-weight="400">Clear, Myanmar-first ingredient explanations.</text>
+
+  <rect x="96" y="560" width="340" height="1" fill="#E5EAE5"/>
+  <text x="96" y="596" fill="#287A55" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="600" letter-spacing="2">SAFEBITE</text>
+  <text x="1010" y="596" fill="#66736B" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Informational only</text>
 </svg>
