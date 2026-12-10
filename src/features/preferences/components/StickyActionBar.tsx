@@ -30,7 +30,7 @@ export function StickyActionBar({
           variant="outline"
           onClick={onSkip}
           disabled={locked}
-          className="rounded-input flex-1"
+          className="rounded-pill flex-1"
         >
           ကျော်ရန်
         </Button>
@@ -40,7 +40,7 @@ export function StickyActionBar({
           onClick={onSave}
           disabled={locked}
           aria-busy={saving}
-          className="rounded-input flex-1 shadow-none hover:translate-y-0 hover:bg-primary/90"
+          className="rounded-pill flex-1 shadow-none hover:translate-y-0 hover:bg-primary/90"
         >
           {saving ? (
             <span className="flex items-center justify-center gap-2">

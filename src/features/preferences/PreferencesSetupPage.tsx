@@ -8,6 +8,10 @@ import {
   preferenceReducer,
 } from './preferencesState'
 import { savePreferences } from './mockSavePreferences'
+import {
+  readPreferencesRecord,
+  writePreferencesRecord,
+} from '../../lib/storage'
 import { AccordionSection } from './components/AccordionSection'
 import { StickyActionBar } from './components/StickyActionBar'
 import { SuccessToast } from './components/SuccessToast'
@@ -27,10 +31,18 @@ type SaveStatus = 'idle' | 'saving' | 'success' | 'error'
  */
 export function PreferencesSetupPage() {
   const navigate = useNavigate()
+  // Storage is synchronous, so the draft and mode are resolved before the
+  // first render: returning users never see an empty preferences flash.
+  const [initialRead] = useState(() => readPreferencesRecord())
+  const isEditMode =
+    initialRead.status === 'ok' && initialRead.record.onboardingCompleted
   const [state, dispatch] = useReducer(
     preferenceReducer,
     undefined,
-    createInitialState,
+    () =>
+      initialRead.status === 'ok'
+        ? initialRead.record.preferences
+        : createInitialState(),
   )
   const [openSections, setOpenSections] = useState<Set<SectionId>>(
     () => new Set<SectionId>(['allergies']),
@@ -70,6 +82,9 @@ export function PreferencesSetupPage() {
     try {
       await savePreferences()
       if (!isMountedRef.current) return
+      // Persist the draft and completion together only after the mock save
+      // succeeds. The storage wrapper keeps a session fallback on I/O errors.
+      writePreferencesRecord(state, true)
       setSaveStatus('success')
       setShowToast(true)
       window.setTimeout(() => {
@@ -86,6 +101,11 @@ export function PreferencesSetupPage() {
 
   const handleSkip = () => {
     if (saveStatus === 'saving') return
+    if (!isEditMode) {
+      // First-run Skip completes onboarding with an empty draft.
+      writePreferencesRecord(createInitialState(), true)
+    }
+    // Edit-mode Skip discards the draft without touching stored preferences.
     navigate({ to: '/' })
   }
 

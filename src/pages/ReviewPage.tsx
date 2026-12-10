@@ -18,7 +18,7 @@ export function ReviewPage() {
       <ScanExitGuard />
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4">
         <header className="flex items-center gap-3 px-1">
-          <Button asChild variant="outline" size="icon" className="shadow-sm text-muted"><Link to="/scan" aria-label="Scan page သို့ ပြန်သွားရန်"><BackIcon /></Link></Button>
+          <Button asChild variant="ghost" size="icon" className="rounded-pill bg-soft-green text-primary shadow-none hover:bg-primary hover:text-white"><Link to="/scan" aria-label="Scan page သို့ ပြန်သွားရန်"><BackIcon /></Link></Button>
           <div><p className="text-[13px] font-semibold leading-[20px] text-primary">SafeBite</p><h1 className="text-[20px] font-bold leading-[28px] text-text">ပါဝင်ပစ္စည်းကို ပြန်စစ်မယ်</h1></div>
         </header>
         <section className="relative overflow-hidden rounded-[28px] border border-[#DCEBE1] bg-[#F0F8F0] p-5 sm:p-6">
@@ -33,8 +33,8 @@ export function ReviewPage() {
         <IngredientReview ingredients={state.reviewedIngredients} onChange={updateIngredient} />
         <ManualIngredientInput value={state.manualInput} onChange={setManualInput} />
         <div className="flex gap-3">
-          <Button asChild variant="outline" className="min-h-12 flex-1 rounded-input"><Link to="/scan">နောက်သို့</Link></Button>
-          <Button size="lg" onClick={() => { setResults(); navigate({ to: '/results' }) }} className="flex-1">ရလဒ်ကြည့်မည်</Button>
+          <Button asChild variant="outline" className="min-h-12 flex-1 items-center justify-center rounded-pill text-center leading-6"><Link to="/scan">နောက်သို့</Link></Button>
+          <Button size="lg" onClick={() => { setResults(); navigate({ to: '/results' }) }} className="flex-1 items-center justify-center text-center leading-6">ရလဒ်ကြည့်မည်</Button>
         </div>
       </div>
     </main>
@@ -55,6 +55,6 @@ function EmptyReview() {
   )
 }
 
-function BackIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="m15 18-6-6 6-6" /></svg> }
+function BackIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6-6-6 6 6 6" /></svg> }
 function CheckIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="m5 12 4 4L19 6" /></svg> }
 function TextIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M6 4h12M6 8h12M6 12h8M6 16h10M6 20h6" /></svg> }
