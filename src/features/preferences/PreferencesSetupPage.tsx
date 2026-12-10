@@ -120,7 +120,7 @@ export function PreferencesSetupPage() {
           saveStatus === 'error' ? 'pb-64' : 'pb-44'
         }`}
       >
-        <PreferencesHero />
+        <PreferencesHero isEditMode={isEditMode} />
 
         <div className="mt-4 min-h-10">
           <ClearAllControl anythingSelected={anythingSelected} confirming={showClearConfirm} onConfirm={handleClearAll} onCancel={() => setShowClearConfirm(false)} onRequest={() => setShowClearConfirm(true)} />
@@ -131,7 +131,7 @@ export function PreferencesSetupPage() {
           <div className="flex items-start justify-between gap-3 border-b border-border bg-background/70 px-5 py-4">
             <div>
               <p className="text-[14px] leading-[20px] font-semibold text-text">သင့်အစားအစာ profile</p>
-              <p className="mt-1 text-[13px] leading-[20px] text-muted">သင့်အတွက် အရေးကြီးတာတွေကို ရွေးပါ။ မရွေးထားတဲ့အပိုင်းတွေကို ကျော်နိုင်ပါတယ်။</p>
+              <p className="mt-1 text-[13px] leading-[20px] text-muted">{isEditMode ? 'သင့်အတွက် အရေးကြီးတာတွေကို ပြန်ရွေးပြီး သိမ်းနိုင်ပါတယ်။' : 'သင့်အတွက် အရေးကြီးတာတွေကို ရွေးပါ။ မရွေးထားတဲ့အပိုင်းတွေကို ကျော်နိုင်ပါတယ်။'}</p>
             </div>
             <span className="shrink-0 rounded-pill bg-soft-green px-2.5 py-1 text-[12px] leading-[18px] font-semibold text-primary">၄ အုပ်စု</span>
           </div>
@@ -164,6 +164,7 @@ export function PreferencesSetupPage() {
           </div>
         )}
         <StickyActionBar
+          isEditMode={isEditMode}
           saving={saveStatus === 'saving'}
           locked={actionsLocked}
           onSkip={handleSkip}
