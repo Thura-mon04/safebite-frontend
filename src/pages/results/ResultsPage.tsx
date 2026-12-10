@@ -1,7 +1,12 @@
 import { Link } from '@tanstack/react-router'
-import { useScan } from '../features/scan/scanContext'
-import { Button } from '@/components/ui/button'
 import { PAGE_METADATA, usePageMetadata } from '@/lib/pageMetadata'
+import { Button } from '@/components/ui/button'
+import { BackIcon } from '@/components/icons/BackIcon'
+import { CheckIcon } from '@/components/icons/CheckIcon'
+import { LeafIcon } from '@/components/icons/LeafIcon'
+import { useScan } from '../../features/scan/scanContext'
+import { EmptyResults } from './components/EmptyResults'
+import { ResultStat } from './components/ResultStat'
 
 export const ResultsPage = () => {
   usePageMetadata(PAGE_METADATA.results)
@@ -48,22 +53,3 @@ export const ResultsPage = () => {
     </main>
   )
 }
-
-const EmptyResults = () => {
-  return (
-    <main className="min-h-dvh bg-background px-4 pb-8 pt-6 sm:px-6 sm:py-10">
-      <div className="mx-auto flex w-full max-w-[640px] flex-col gap-6">
-        <header className="flex items-center gap-3 px-1"><span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-soft-green text-[17px] font-bold text-primary">S</span><div><p className="text-[15px] font-bold leading-[22px] text-primary">SafeBite</p><p className="text-[12px] leading-[18px] text-muted">အစားအစာ label ကို နားလည်ဖို့</p></div></header>
-        <section className="relative overflow-hidden rounded-[28px] border border-[#DCEBE1] bg-[#F0F8F0] px-5 py-10 text-center shadow-[0_12px_28px_rgba(40,122,85,0.07)] sm:px-8 sm:py-12">
-          <span aria-hidden="true" className="absolute -right-16 -top-16 h-40 w-40 rounded-pill bg-white/60" /><span aria-hidden="true" className="absolute -bottom-20 -left-16 h-40 w-40 rounded-pill bg-[#E2F0D8]/70" />
-          <div className="relative"><span className="mx-auto flex h-16 w-16 items-center justify-center rounded-pill bg-white text-primary shadow-sm"><LeafIcon /></span><h1 className="mt-5 text-[24px] font-bold leading-[34px] text-text">ရလဒ်မရှိသေးပါ</h1><p className="mx-auto mt-2 max-w-[320px] text-[14px] leading-[22px] text-muted">အစားအစာ label ပုံတစ်ပုံရွေးပြီး ပါဝင်ပစ္စည်းတွေကို စစ်ဆေးကြည့်ပါ။</p><Button asChild size="lg" className="mt-6 px-6 text-[15px]"><Link to="/scan"><ImageIcon /> ပုံရွေးပြီး စစ်မယ်</Link></Button></div>
-        </section>
-      </div>
-    </main>
-  )
-}
-const ResultStat = ({ value, label, tone }: { value: number; label: string; tone: 'green' | 'warm' | 'neutral' }) => { const surface = tone === 'green' ? 'bg-soft-green text-primary' : tone === 'warm' ? 'bg-[#FFF9EE] text-text' : 'bg-subtle text-text'; return <div className={`rounded-[14px] px-2 py-2.5 text-center ${surface}`}><p className="text-[20px] font-bold leading-[26px]">{value}</p><p className="mt-0.5 text-[11px] font-semibold leading-[17px]">{label}</p></div> }
-const BackIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6-6-6 6 6 6" /></svg> }
-const CheckIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="m5 12 4 4L19 6" /></svg> }
-const LeafIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 4C11 4 6 7 5 14c-.3 2.3 1.2 4 3.5 3.5C15.5 16.5 19 11 19 4Z"/><path strokeLinecap="round" d="M5 20c2-4 5-6 9-8" /></svg> }
-const ImageIcon = () => { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path strokeLinecap="round" strokeLinejoin="round" d="m4 17 4.5-4 3 2.5 2-2 6.5 5.5" /></svg> }

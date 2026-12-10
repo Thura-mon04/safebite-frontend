@@ -2,6 +2,8 @@ import { useRef, useState } from 'react'
 import { useScan } from '../scanContext'
 import type { ScanErrorKind } from '../scanState'
 import { ScanStatus } from './ScanStatus'
+import { FoodIcon } from '@/components/icons/FoodIcon'
+import { ImageIcon } from '@/components/icons/ImageIcon'
 
 export const UploadPanel = () => {
   const inputRef = useRef<HTMLInputElement>(null)
@@ -27,7 +29,7 @@ export const UploadPanel = () => {
           <h2 className="mt-1 text-[25px] leading-[34px] font-bold text-text">Label ပုံရွေးပါ</h2>
           <p className="mt-2 text-[14px] leading-[22px] text-muted">ပါဝင်ပစ္စည်းတွေကို နားလည်ဖို့ ပုံတစ်ပုံရွေးပါ။</p>
         </div>
-        <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-pill bg-white text-primary shadow-sm"><FoodIcon /></span>
+        <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-pill bg-white text-primary shadow-sm"><FoodIcon className="h-6 w-6" /></span>
       </div>
       <label htmlFor="scan-image" className="relative mt-5 flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-primary/25 bg-white/80 px-4 text-center transition-colors hover:border-primary hover:bg-white focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
         <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-pill bg-soft-green text-primary"><ImageIcon /></span>
@@ -43,12 +45,4 @@ export const UploadPanel = () => {
       {error && <ScanStatus error={error} />}
     </section>
   )
-}
-
-const FoodIcon = () => {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-6 w-6"><path strokeLinecap="round" strokeLinejoin="round" d="M4 14c0-4 3.5-7 8-7s8 3 8 7" /><path strokeLinecap="round" d="M4 14h16M6 17h12M8 20h8" /><path d="M12 7c-1.5-2.5-.2-4.1 1.4-4.8.9 1.8.3 3.6-1.4 4.8Z" /></svg>
-}
-
-const ImageIcon = () => {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9" r="1.5" /><path strokeLinecap="round" strokeLinejoin="round" d="m4 17 4.5-4 3 2.5 2-2 6.5 5.5" /></svg>
 }
