@@ -24,7 +24,7 @@ export function UploadPanel() {
       <div className="flex items-start justify-between gap-4">
         <div className="relative">
           <p className="text-[13px] font-semibold text-primary">အစားအစာ label</p>
-          <h1 className="mt-1 text-[25px] leading-[34px] font-bold text-text">Label ပုံရွေးပါ</h1>
+          <h2 className="mt-1 text-[25px] leading-[34px] font-bold text-text">Label ပုံရွေးပါ</h2>
           <p className="mt-2 text-[14px] leading-[22px] text-muted">ပါဝင်ပစ္စည်းတွေကို နားလည်ဖို့ ပုံတစ်ပုံရွေးပါ။</p>
         </div>
         <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-pill bg-white text-primary shadow-sm"><FoodIcon /></span>
@@ -33,8 +33,13 @@ export function UploadPanel() {
         <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-pill bg-soft-green text-primary"><ImageIcon /></span>
         <span className="mt-2 text-[15px] leading-[22px] font-semibold text-primary">အစားအစာပုံ ရွေးရန်</span>
         <span className="mt-1 text-[13px] leading-[20px] text-muted">JPG, JPEG, PNG</span>
-        <input ref={inputRef} id="scan-image" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" className="sr-only" onChange={(event) => void handleFile(event.target.files?.[0])} disabled={busy} />
+        <input ref={inputRef} id="scan-image" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" className="sr-only" onChange={(event) => void handleFile(event.target.files?.[0])} disabled={busy} aria-busy={busy} />
       </label>
+      {busy && (
+        <p role="status" className="sr-only">
+          ပုံကို စစ်ဆေးနေပါသည်…
+        </p>
+      )}
       {error && <ScanStatus error={error} />}
     </section>
   )

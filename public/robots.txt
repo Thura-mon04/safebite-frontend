@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# This is a hash-routed single-page application: all public screens share the
+# same document URL. A sitemap will be added only after the production origin
+# and intended indexable routes are confirmed.

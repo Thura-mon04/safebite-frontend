@@ -1,3 +1,4 @@
+import { useEffect, useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
 
 interface ClearAllControlProps {
@@ -15,12 +16,26 @@ export function ClearAllControl({
   onCancel,
   onRequest,
 }: ClearAllControlProps) {
+  const titleId = useId()
+  const cancelRef = useRef<HTMLButtonElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const wasConfirming = useRef(confirming)
+
+  useEffect(() => {
+    if (confirming && !wasConfirming.current) {
+      cancelRef.current?.focus()
+    } else if (!confirming && wasConfirming.current) {
+      triggerRef.current?.focus()
+    }
+    wasConfirming.current = confirming
+  }, [confirming])
+
   if (!anythingSelected && !confirming) return null
 
   if (confirming) {
     return (
-      <div role="group" aria-label="Clear all preferences confirmation" className="rounded-card border border-primary/20 bg-soft-green p-4">
-        <p className="text-[14px] leading-[20px] font-semibold text-text">နှစ်သက်မှုအားလုံးကို ဖျက်မည်လား။</p>
+      <div role="group" aria-labelledby={titleId} className="rounded-card border border-primary/20 bg-soft-green p-4">
+        <p id={titleId} className="text-[14px] leading-[20px] font-semibold text-text">နှစ်သက်မှုအားလုံးကို ဖျက်မည်လား။</p>
         <p className="text-[13px] leading-[18px] text-muted">ရွေးချယ်မှုအားလုံးကို ဖျက်မည်လား။</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button
@@ -31,6 +46,7 @@ export function ClearAllControl({
             ဖျက်ရန်
           </Button>
           <Button
+            ref={cancelRef}
             type="button"
             variant="outline"
             onClick={onCancel}
@@ -48,6 +64,7 @@ export function ClearAllControl({
       <p className="text-[13px] leading-[18px] text-muted">ရွေးထားသောအရာများ</p>
       {anythingSelected && (
         <Button
+          ref={triggerRef}
           type="button"
           variant="outline"
           size="icon"

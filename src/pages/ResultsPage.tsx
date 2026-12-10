@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { useScan } from '../features/scan/scanContext'
 import { Button } from '@/components/ui/button'
+import { PAGE_METADATA, usePageMetadata } from '@/lib/pageMetadata'
 
 export function ResultsPage() {
+  usePageMetadata(PAGE_METADATA.results)
   const { state, resetScan } = useScan()
   const uncertainCount = state.reviewedIngredients.filter((ingredient) => ingredient.status === 'uncertain').length
   const editedCount = state.reviewedIngredients.filter((ingredient) => ingredient.source === 'user-edited').length
@@ -14,7 +16,7 @@ export function ResultsPage() {
     <main className="min-h-dvh bg-background px-4 pb-8 pt-5 sm:px-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4">
         <header className="flex items-center gap-3 px-1">
-          <Button asChild variant="ghost" size="icon" className="rounded-pill bg-soft-green text-primary shadow-none hover:bg-primary hover:text-white"><Link to="/review" aria-label="Review page သို့ ပြန်သွားရန်"><BackIcon /></Link></Button>
+          <Button asChild variant="ghost" size="icon" className="rounded-pill bg-soft-green text-primary shadow-none hover:bg-primary hover:text-white"><Link to="/review" aria-label="ပြန်စစ်စာမျက်နှာသို့ ပြန်သွားရန်" data-scan-back-link><BackIcon /></Link></Button>
           <div><p className="text-[13px] font-semibold leading-[20px] text-primary">SafeBite</p><h1 className="text-[20px] font-bold leading-[28px] text-text">အချက်အလက်ရလဒ်</h1></div>
         </header>
 
@@ -31,7 +33,7 @@ export function ResultsPage() {
         </section>
 
         <section className="rounded-[22px] border border-border bg-surface p-5 shadow-[0_6px_18px_rgba(38,51,44,0.04)] sm:p-6">
-          <div className="flex items-center justify-between gap-3"><div className="flex items-center gap-3"><span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-pill bg-soft-green text-primary"><LeafIcon /></span><div><h2 className="text-[18px] font-bold leading-[26px] text-text">ပါဝင်ပစ္စည်း {totalCount} မျိုး</h2><p className="text-[12px] leading-[18px] text-muted">ဒီ label ထဲမှာ တွေ့ရတာ</p></div></div><span className="rounded-pill bg-subtle px-2.5 py-1 text-[12px] font-semibold text-muted">နမူနာဒေတာ</span></div>
+          <div className="flex items-center justify-between gap-3"><div className="flex items-center gap-3"><span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-pill bg-soft-green text-primary"><LeafIcon /></span><div><h2 className="text-[18px] font-bold leading-[26px] text-text">ပါဝင်ပစ္စည်း {totalCount} မျိုး</h2><p className="text-[12px] leading-[18px] text-muted">ဒီ label ထဲမှာ တွေ့ရတာ</p></div></div><span className="rounded-pill bg-subtle px-2.5 py-1 text-[12px] font-semibold text-text">နမူနာဒေတာ</span></div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {state.reviewedIngredients.map((ingredient, index) => <article key={ingredient.id} className={`rounded-[18px] border p-4 ${ingredient.status === 'uncertain' ? 'border-[#EEDDBD] bg-[#FFF9EE]' : 'border-[#DCEBE1] bg-[#F7FBF7]'}`}><div className="flex items-start gap-3"><span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-pill bg-white text-[12px] font-bold text-primary shadow-sm">{String(index + 1).padStart(2, '0')}</span><div className="min-w-0 flex-1"><p className="text-[11px] font-semibold leading-[17px] text-muted">ပါဝင်ပစ္စည်းအမည်</p><p className="mt-1 break-words text-[16px] leading-[26px] text-text">{ingredient.value || 'မထည့်ရသေးပါ'}</p><span className="mt-2 inline-flex max-w-full items-center rounded-pill bg-white px-2.5 py-1 text-center text-[11px] font-semibold leading-[17px] text-muted shadow-sm">အခြေအနေ · {ingredient.source === 'user-edited' ? 'သင်ပြင်ထားသည်' : ingredient.source === 'manual' ? 'ကိုယ်တိုင်ထည့်ထားသည်' : ingredient.status === 'uncertain' ? 'မသေချာသေးပါ' : 'ဖတ်နိုင်သည်'}</span></div></div></article>)}
           </div>
@@ -60,7 +62,7 @@ function EmptyResults() {
     </main>
   )
 }
-function ResultStat({ value, label, tone }: { value: number; label: string; tone: 'green' | 'warm' | 'neutral' }) { const surface = tone === 'green' ? 'bg-soft-green text-primary' : tone === 'warm' ? 'bg-[#FFF9EE] text-food-accent' : 'bg-subtle text-muted'; return <div className={`rounded-[14px] px-2 py-2.5 text-center ${surface}`}><p className="text-[20px] font-bold leading-[26px]">{value}</p><p className="mt-0.5 text-[11px] font-semibold leading-[17px]">{label}</p></div> }
+function ResultStat({ value, label, tone }: { value: number; label: string; tone: 'green' | 'warm' | 'neutral' }) { const surface = tone === 'green' ? 'bg-soft-green text-primary' : tone === 'warm' ? 'bg-[#FFF9EE] text-text' : 'bg-subtle text-text'; return <div className={`rounded-[14px] px-2 py-2.5 text-center ${surface}`}><p className="text-[20px] font-bold leading-[26px]">{value}</p><p className="mt-0.5 text-[11px] font-semibold leading-[17px]">{label}</p></div> }
 function BackIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6-6-6 6 6 6" /></svg> }
 function CheckIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="m5 12 4 4L19 6" /></svg> }
 function LeafIcon() { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 4C11 4 6 7 5 14c-.3 2.3 1.2 4 3.5 3.5C15.5 16.5 19 11 19 4Z"/><path strokeLinecap="round" d="M5 20c2-4 5-6 9-8" /></svg> }

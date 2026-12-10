@@ -1,4 +1,4 @@
-import { createCn } from "cn/config"
+import { cn as mergeClassNames, type ClassValue } from "cn"
 
 /**
  * Project-wide class-name merge (`cn`), configured for SafeBite's custom
@@ -6,17 +6,62 @@ import { createCn } from "cn/config"
  *
  * The default `cn` only knows stock Tailwind scale values, so our custom
  * radius tokens (`rounded-pill`, `rounded-input`, `rounded-card`,
- * `rounded-panel`) were treated as unrelated classes — className radius
- * overrides such as `className="rounded-input"` on Button did not win.
- * Extending the `rounded` group restores standard tailwind-merge
- * semantics: the last radius class in the merged string wins.
+ * `rounded-panel`) are treated as unrelated classes — className radius
+ * overrides such as `className="rounded-input"` on Button would not win.
+ *
+ * This wrapper temporarily maps those tokens to arbitrary-value radius
+ * classes that the default merger understands, then restores the SafeBite
+ * token names. The result is standard tailwind-merge semantics (the last
+ * radius class wins) without shipping the runtime compiler.
  *
  * Shared components import this from `@/lib/utils` (components.json alias).
  */
-export const cn = createCn({
-  extend: {
-    classGroups: {
-      rounded: [{ rounded: ["pill", "input", "card", "panel"] }],
-    },
-  },
-})
+type RadiusToken = "pill" | "input" | "card" | "panel"
+
+const customRadiusPattern =
+  /(^|\s)((?:[^\s:]+:)*rounded(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|ss|se|es|ee))?)-(pill|input|card|panel)(?=\s|$)/g
+
+const placeholderPattern = /rounded(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|ss|se|es|ee))?-\[var\(--sb-radius-(pill|input|card|panel)\)\]/g
+
+function toMergerClass(className: string) {
+  return className.replace(
+    customRadiusPattern,
+    (_match, leading: string, prefix: string, token: RadiusToken) =>
+      `${leading}${prefix}-[var(--sb-radius-${token})]`,
+  )
+}
+
+function restoreSafeBiteClassNames(className: string) {
+  return className.replace(placeholderPattern, (match, token: string) =>
+    match.replace(
+      `[var(--sb-radius-${token})]`,
+      token === "pill"
+        ? "pill"
+        : token === "input"
+          ? "input"
+          : token === "card"
+            ? "card"
+            : "panel",
+    ),
+  )
+}
+
+function normalizeClassValue(value: ClassValue): ClassValue {
+  if (typeof value === "string") return toMergerClass(value)
+  if (Array.isArray(value)) return value.map(normalizeClassValue)
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([className, enabled]) => [
+        toMergerClass(className),
+        enabled,
+      ]),
+    )
+  }
+  return value
+}
+
+export function cn(...inputs: ClassValue[]) {
+  return restoreSafeBiteClassNames(
+    mergeClassNames(...inputs.map(normalizeClassValue)),
+  )
+}

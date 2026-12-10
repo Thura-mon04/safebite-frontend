@@ -6,8 +6,10 @@ import { ScanExitGuard } from './components/ScanExitGuard'
 import { ScanStatus } from './components/ScanStatus'
 import { UploadPanel } from './components/UploadPanel'
 import { Button } from '@/components/ui/button'
+import { PAGE_METADATA, usePageMetadata } from '@/lib/pageMetadata'
 
 export function ScanPage() {
+  usePageMetadata(PAGE_METADATA.scan)
   const navigate = useNavigate()
   const { state, analyze, resetScan, enterManualReview } = useScan()
 
@@ -26,8 +28,8 @@ export function ScanPage() {
         <section className="rounded-panel border border-border bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[13px] font-semibold text-food-accent">ပုံအဆင်သင့်ပါပြီ</p>
-              <h1 className="mt-1 text-[24px] leading-[32px] font-bold text-text">Label ကို စစ်ဆေးပါ</h1>
+              <p className="text-[13px] font-semibold text-primary">ပုံအဆင်သင့်ပါပြီ</p>
+              <h2 className="mt-1 text-[24px] leading-[32px] font-bold text-text">Label ကို စစ်ဆေးပါ</h2>
             </div>
             <Button type="button" variant="outline" size="icon" onClick={resetScan} aria-label="ပုံပြန်ရွေးရန်" title="ပုံပြန်ရွေးရန်" className="shadow-sm text-muted hover:text-primary"><ReplaceIcon /></Button>
           </div>
@@ -58,7 +60,7 @@ function ScanShell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4">
         <header className="flex items-center gap-3 px-1">
           <Button asChild variant="ghost" size="icon" className="rounded-pill bg-soft-green text-primary shadow-none hover:bg-primary hover:text-white">
-            <Link to="/" aria-label="ပင်မစာမျက်နှာသို့ ပြန်သွားရန်">
+            <Link to="/" aria-label="ပင်မစာမျက်နှာသို့ ပြန်သွားရန်" data-scan-back-link>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-5 w-5"><path strokeLinecap="round" strokeLinejoin="round" d="M19 12H5m6-6-6 6 6 6" /></svg>
             </Link>
           </Button>

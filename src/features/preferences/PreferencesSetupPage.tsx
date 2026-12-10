@@ -19,6 +19,7 @@ import { SaveErrorAlert } from './components/SaveErrorAlert'
 import { PreferencesHero } from './components/PreferencesHero'
 import { ClearAllControl } from './components/ClearAllControl'
 import { PreferenceOptionsPanel } from './components/PreferenceOptionsPanel'
+import { PAGE_METADATA, usePageMetadata } from '../../lib/pageMetadata'
 
 const SAVE_SUCCESS_TOAST_MS = 1600
 
@@ -30,6 +31,7 @@ type SaveStatus = 'idle' | 'saving' | 'success' | 'error'
  * (see mockSavePreferences.ts).
  */
 export function PreferencesSetupPage() {
+  usePageMetadata(PAGE_METADATA.preferences)
   const navigate = useNavigate()
   // Storage is synchronous, so the draft and mode are resolved before the
   // first render: returning users never see an empty preferences flash.

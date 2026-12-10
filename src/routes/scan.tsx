@@ -1,4 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { ScanPage } from '../features/scan/ScanPage'
+import { createFileRoute, lazyRouteComponent } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/scan')({ component: ScanPage })
+export const Route = createFileRoute('/scan')({
+  component: lazyRouteComponent(
+    () => import('../features/scan/ScanPage'),
+    'ScanPage',
+  ),
+})
