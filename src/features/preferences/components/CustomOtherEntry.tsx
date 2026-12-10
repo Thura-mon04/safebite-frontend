@@ -20,13 +20,13 @@ interface CustomOtherEntryProps {
  * - Custom entries are stored separately from predefined options and can be
  *   removed immediately, without confirmation.
  */
-export function CustomOtherEntry({
+export const CustomOtherEntry = ({
   config,
   entries,
   isDuplicate,
   onAdd,
   onRemove,
-}: CustomOtherEntryProps) {
+}: CustomOtherEntryProps) => {
   const inputId = useId();
   const errorId = useId();
   const [draft, setDraft] = useState("");

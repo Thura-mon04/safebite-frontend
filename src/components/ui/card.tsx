@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
  * the existing card header typography (14px/20 semibold title,
  * 13px/20 muted description).
  */
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+const Card = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="card"
@@ -22,7 +22,7 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+const CardTitle = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="card-title"
@@ -35,10 +35,10 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardDescription({
+const CardDescription = ({
   className,
   ...props
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="card-description"

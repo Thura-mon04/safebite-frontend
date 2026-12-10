@@ -49,18 +49,18 @@ export interface PreferencesWriteResult {
 let sessionRecord: StoredPreferencesV1 | null = null
 let useSessionFallback = false
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+const isRecord = (value: unknown): value is Record<string, unknown> => {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function normalize(value: string): string {
+const normalize = (value: string): string => {
   return value.trim().toLowerCase()
 }
 
-function sanitizeSelected(
+const sanitizeSelected = (
   section: PreferenceSection,
   value: unknown,
-): string[] {
+): string[] => {
   if (!Array.isArray(value)) return []
 
   const knownIds = new Set(section.options.map((option) => option.id))
@@ -80,7 +80,7 @@ function sanitizeSelected(
   return selected
 }
 
-function sanitizeCustom(section: PreferenceSection, value: unknown): string[] {
+const sanitizeCustom = (section: PreferenceSection, value: unknown): string[] => {
   if (!section.allowCustomOther || !Array.isArray(value)) return []
 
   const predefinedLabels = new Set(
@@ -107,10 +107,10 @@ function sanitizeCustom(section: PreferenceSection, value: unknown): string[] {
   return custom
 }
 
-function sanitizeSection(
+const sanitizeSection = (
   section: PreferenceSection,
   value: unknown,
-): SectionSelection {
+): SectionSelection => {
   if (!isRecord(value)) return { selected: [], custom: [] }
 
   return {
@@ -120,7 +120,7 @@ function sanitizeSection(
 }
 
 /** Coerce untrusted stored data into a valid preferences draft. */
-export function sanitizePreferences(value: unknown): PreferencesState {
+export const sanitizePreferences = (value: unknown): PreferencesState => {
   const preferences = createInitialState()
   if (!isRecord(value)) return preferences
 
@@ -132,7 +132,7 @@ export function sanitizePreferences(value: unknown): PreferencesState {
 }
 
 /** Validate and parse one raw stored record. Never throws. */
-export function parseStoredPreferences(raw: string): PreferencesReadResult {
+export const parseStoredPreferences = (raw: string): PreferencesReadResult => {
   let parsed: unknown
   try {
     parsed = JSON.parse(raw)
@@ -158,14 +158,14 @@ export function parseStoredPreferences(raw: string): PreferencesReadResult {
   }
 }
 
-function readSessionFallback(): PreferencesReadResult {
+const readSessionFallback = (): PreferencesReadResult => {
   return sessionRecord
     ? { status: 'ok', record: sessionRecord }
     : { status: 'unavailable' }
 }
 
 /** Read the validated record from Local Storage or the session fallback. */
-export function readPreferencesRecord(): PreferencesReadResult {
+export const readPreferencesRecord = (): PreferencesReadResult => {
   if (useSessionFallback) return readSessionFallback()
   if (typeof window === 'undefined') return { status: 'missing' }
 
@@ -185,10 +185,10 @@ export function readPreferencesRecord(): PreferencesReadResult {
  * Write preferences and onboarding completion as one record. Never throws:
  * an exception stores the record in the session fallback instead.
  */
-export function writePreferencesRecord(
+export const writePreferencesRecord = (
   preferences: PreferencesState,
   onboardingCompleted: boolean,
-): PreferencesWriteResult {
+): PreferencesWriteResult => {
   const record: StoredPreferencesV1 = {
     version: PREFERENCES_SCHEMA_VERSION,
     onboardingCompleted,
@@ -227,7 +227,7 @@ export function writePreferencesRecord(
 }
 
 /** True only when a valid completed record is readable. */
-export function isOnboardingComplete(): boolean {
+export const isOnboardingComplete = (): boolean => {
   const result = readPreferencesRecord()
   return result.status === 'ok' && result.record.onboardingCompleted
 }

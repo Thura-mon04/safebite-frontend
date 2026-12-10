@@ -47,6 +47,21 @@ Never fabricate ingredient names, translations, nutrition values, or certainty.
 Missing nutrition must display `Not available`, never zero. AI analysis is
 informational only—not medical advice or food-safety certification.
 
+## Code style
+
+Write modern ES6+ JavaScript/TypeScript:
+
+- Declare functions as `const` arrow functions, e.g.
+  `const formatLabel = (value: string): string => { … }`, not
+  `function formatLabel(…) { … }`. This applies to React components too
+  (`export const ScanPage = () => { … }`).
+- Use `import`/`export` modules only; no CommonJS `require`/`module.exports`.
+- Prefer `const`; use `let` only when a binding is reassigned; never `var`.
+- Use arrow callbacks, template literals, destructuring, and `async`/`await`
+  instead of string concatenation, positional access, or promise chains.
+- A `function` declaration is allowed only when hoisting is genuinely required
+  (for example mutually recursive helpers); note the reason next to it.
+
 ## Verification requirements
 
 For applicable implementation work, use the repository scripts:

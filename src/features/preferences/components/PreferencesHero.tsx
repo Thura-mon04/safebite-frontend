@@ -3,7 +3,7 @@ interface PreferencesHeroProps {
 }
 
 /** Compact, title-led preferences header that keeps the selection task primary. */
-export function PreferencesHero({ isEditMode }: PreferencesHeroProps) {
+export const PreferencesHero = ({ isEditMode }: PreferencesHeroProps) => {
   return (
     <header className="relative overflow-hidden rounded-panel border border-border border-t-4 border-t-food-accent/70 bg-background px-5 py-6 shadow-[0_8px_24px_rgba(38,51,44,0.05)] sm:px-7 sm:py-7">
       <span aria-hidden="true" className="absolute -top-10 -right-8 h-28 w-28 rounded-full bg-food-accent/10" />

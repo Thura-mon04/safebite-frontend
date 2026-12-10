@@ -14,7 +14,7 @@
 
 const SIMULATED_DELAY_MS = 800
 
-export function isErrorTestingMode(): boolean {
+export const isErrorTestingMode = (): boolean => {
   if (typeof window === 'undefined') return false
 
   const hash = window.location.hash
@@ -25,7 +25,7 @@ export function isErrorTestingMode(): boolean {
   return new URLSearchParams(query).get('mockSaveError') === '1'
 }
 
-export function savePreferences(): Promise<{ ok: true }> {
+export const savePreferences = (): Promise<{ ok: true }> => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (isErrorTestingMode()) {

@@ -30,7 +30,7 @@ type SaveStatus = 'idle' | 'saving' | 'success' | 'error'
  * Myanmar-first, mobile-first, local draft state only — saving is mocked
  * (see mockSavePreferences.ts).
  */
-export function PreferencesSetupPage() {
+export const PreferencesSetupPage = () => {
   usePageMetadata(PAGE_METADATA.preferences)
   const navigate = useNavigate()
   // Storage is synchronous, so the draft and mode are resolved before the

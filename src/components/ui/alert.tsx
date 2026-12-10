@@ -35,7 +35,7 @@ const alertVariants = cva(
   },
 )
 
-function Alert({
+const Alert = ({
   className,
   variant,
   icon,
@@ -44,7 +44,7 @@ function Alert({
 }: React.ComponentProps<"div"> &
   VariantProps<typeof alertVariants> & {
     icon?: React.ReactNode
-  }) {
+  }) => {
   // Destructive alerts ALWAYS carry an icon (C-2: icon + text, never color
   // alone) — an explicit null/undefined icon falls back to the default.
   const resolvedIcon =
@@ -77,7 +77,7 @@ function Alert({
   )
 }
 
-function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
+const AlertTitle = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="alert-title"
@@ -87,10 +87,10 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function AlertDescription({
+const AlertDescription = ({
   className,
   ...props
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="alert-description"

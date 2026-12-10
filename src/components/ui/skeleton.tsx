@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
  * honest loading status next to it (DESIGN-SYSTEM §5 Loading). The
  * reduced-motion guard in index.css stops the pulse animation.
  */
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
+const Skeleton = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="skeleton"

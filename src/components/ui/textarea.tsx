@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils"
  * 16px/26 text, resize-y, and the shared green focus outline. `aria-invalid`
  * uses approved danger tokens for form validation errors (C-2).
  */
-function Textarea({
+const Textarea = ({
   className,
   ...props
-}: React.ComponentProps<"textarea">) {
+}: React.ComponentProps<"textarea">) => {
   return (
     <textarea
       data-slot="textarea"

@@ -11,7 +11,7 @@ interface OptionChipProps {
  * Selected state is communicated by text, border and background — plus
  * `aria-pressed` — never by color alone. Chips intentionally contain no icons.
  */
-export function OptionChip({ label, selected, onToggle }: OptionChipProps) {
+export const OptionChip = ({ label, selected, onToggle }: OptionChipProps) => {
   return (
     <button
       type="button"

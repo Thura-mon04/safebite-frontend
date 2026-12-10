@@ -23,7 +23,7 @@ const customRadiusPattern =
 
 const placeholderPattern = /rounded(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|ss|se|es|ee))?-\[var\(--sb-radius-(pill|input|card|panel)\)\]/g
 
-function toMergerClass(className: string) {
+const toMergerClass = (className: string) => {
   return className.replace(
     customRadiusPattern,
     (_match, leading: string, prefix: string, token: RadiusToken) =>
@@ -31,7 +31,7 @@ function toMergerClass(className: string) {
   )
 }
 
-function restoreSafeBiteClassNames(className: string) {
+const restoreSafeBiteClassNames = (className: string) => {
   return className.replace(placeholderPattern, (match, token: string) =>
     match.replace(
       `[var(--sb-radius-${token})]`,
@@ -46,7 +46,7 @@ function restoreSafeBiteClassNames(className: string) {
   )
 }
 
-function normalizeClassValue(value: ClassValue): ClassValue {
+const normalizeClassValue = (value: ClassValue): ClassValue => {
   if (typeof value === "string") return toMergerClass(value)
   if (Array.isArray(value)) return value.map(normalizeClassValue)
   if (value && typeof value === "object") {
@@ -60,7 +60,7 @@ function normalizeClassValue(value: ClassValue): ClassValue {
   return value
 }
 
-export function cn(...inputs: ClassValue[]) {
+export const cn = (...inputs: ClassValue[]) => {
   return restoreSafeBiteClassNames(
     mergeClassNames(...inputs.map(normalizeClassValue)),
   )

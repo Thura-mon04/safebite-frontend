@@ -7,10 +7,10 @@ import { Label as LabelPrimitive } from "radix-ui"
  * `htmlFor` associates it with form controls). Typography matches the
  * existing form labels: 14px/20 semibold in Text color.
  */
-function Label({
+const Label = ({
   className,
   ...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) {
+}: React.ComponentProps<typeof LabelPrimitive.Root>) => {
   return (
     <LabelPrimitive.Root
       data-slot="label"

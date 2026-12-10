@@ -11,7 +11,7 @@ interface PreferenceOptionsPanelProps {
   onRemoveCustom: (value: string) => void
 }
 
-export function PreferenceOptionsPanel({ section, state, onToggle, onAddCustom, onRemoveCustom }: PreferenceOptionsPanelProps) {
+export const PreferenceOptionsPanel = ({ section, state, onToggle, onAddCustom, onRemoveCustom }: PreferenceOptionsPanelProps) => {
   const selection = state[section.id]
 
   return (

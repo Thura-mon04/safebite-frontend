@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
  * green focus outline. `aria-invalid` uses approved danger tokens for form
  * validation errors (C-2 allows form validation; never food-safety).
  */
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+const Input = ({ className, type, ...props }: React.ComponentProps<"input">) => {
   return (
     <input
       type={type}

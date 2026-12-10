@@ -9,7 +9,7 @@ import type { ScanErrorKind } from '../scanState'
  * this screen's established layout, so only the tokens and the icon rule are
  * applied here.
  */
-export function ScanStatus({ error }: { error: ScanErrorKind }) {
+export const ScanStatus = ({ error }: { error: ScanErrorKind }) => {
   const copy = {
     'invalid-image': 'JPG, JPEG သို့မဟုတ် PNG ပုံကိုသာ ရွေးချယ်ပါ။',
     'corrupt-image': 'ဒီပုံကို ဖတ်လို့မရပါ။ အခြားပုံတစ်ပုံကို ရွေးချယ်ပါ။',
