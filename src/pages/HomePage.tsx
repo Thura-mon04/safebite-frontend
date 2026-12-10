@@ -1,7 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { PAGE_METADATA, usePageMetadata } from "@/lib/pageMetadata";
 
 export function HomePage() {
+  usePageMetadata(PAGE_METADATA.home);
+
   return (
     <main className="min-h-dvh overflow-hidden bg-background px-4 pb-8 pt-6 sm:px-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-[720px] flex-col gap-5">
@@ -17,7 +20,11 @@ export function HomePage() {
             </div>
           </div>
           <h1 className=" mt-4 text-[26px] font-bold leading-[36px] text-text ">
-            {getTimeGreeting()} 👋
+            <span className="sr-only" lang="en">
+              SafeBite — Food label companion: {' '}
+            </span>
+            {getTimeGreeting()}{' '}
+            <span aria-hidden="true">👋</span>
           </h1>
           <p className="mt-1 max-w-[360px] text-[15px] leading-[24px] text-muted">
             ဒီနေ့စားမယ့်အရာကို ပိုသိထားရအောင်။
@@ -105,7 +112,7 @@ export function HomePage() {
               </div>
             </div>
           </div>
-          <div className="mt-4 flex items-center justify-between gap-3 rounded-[14px] bg-subtle px-3 py-3 text-[13px] leading-[20px] text-muted">
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-[14px] bg-subtle px-3 py-3 text-[13px] leading-[20px] text-text">
             <span className="min-w-0 flex-1">
               အစားအစာလိုအပ်ချက်တွေကို စတင်ရွေးချယ်ပါ။
             </span>

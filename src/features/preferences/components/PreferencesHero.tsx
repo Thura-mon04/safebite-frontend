@@ -10,7 +10,7 @@ export function PreferencesHero({ isEditMode }: PreferencesHeroProps) {
       <span aria-hidden="true" className="absolute top-12 right-10 h-3 w-3 rounded-full bg-primary/20" />
       <div className="relative max-w-2xl">
         <p className="text-[13px] leading-[18px] font-semibold tracking-wide text-primary">
-          <span className="text-food-accent">SafeBite</span> <span className="font-normal text-muted">· အစားအစာ label ကို နားလည်ရန်</span>
+          <span className="text-primary">SafeBite</span> <span className="font-normal text-muted">· အစားအစာ label ကို နားလည်ရန်</span>
         </p>
         <p className="mt-2 text-[13px] leading-[18px] font-semibold text-primary">
           {isEditMode ? 'သင့်အစားအစာအချက်အလက်ကို ပြန်ပြင်ရန်' : 'စတင်ရွေးချယ်ရန်'}

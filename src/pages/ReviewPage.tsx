@@ -4,8 +4,10 @@ import { IngredientReview } from '../features/scan/components/IngredientReview'
 import { ManualIngredientInput } from '../features/scan/components/ManualIngredientInput'
 import { ScanExitGuard } from '../features/scan/components/ScanExitGuard'
 import { Button } from '@/components/ui/button'
+import { PAGE_METADATA, usePageMetadata } from '@/lib/pageMetadata'
 
 export function ReviewPage() {
+  usePageMetadata(PAGE_METADATA.review)
   const navigate = useNavigate()
   const { state, updateIngredient, setManualInput, setResults } = useScan()
 
@@ -18,7 +20,7 @@ export function ReviewPage() {
       <ScanExitGuard />
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4">
         <header className="flex items-center gap-3 px-1">
-          <Button asChild variant="ghost" size="icon" className="rounded-pill bg-soft-green text-primary shadow-none hover:bg-primary hover:text-white"><Link to="/scan" aria-label="Scan page သို့ ပြန်သွားရန်"><BackIcon /></Link></Button>
+          <Button asChild variant="ghost" size="icon" className="rounded-pill bg-soft-green text-primary shadow-none hover:bg-primary hover:text-white"><Link to="/scan" aria-label="စကင်န်စာမျက်နှာသို့ ပြန်သွားရန်" data-scan-back-link><BackIcon /></Link></Button>
           <div><p className="text-[13px] font-semibold leading-[20px] text-primary">SafeBite</p><h1 className="text-[20px] font-bold leading-[28px] text-text">ပါဝင်ပစ္စည်းကို ပြန်စစ်မယ်</h1></div>
         </header>
         <section className="relative overflow-hidden rounded-[28px] border border-[#DCEBE1] bg-[#F0F8F0] p-5 sm:p-6">

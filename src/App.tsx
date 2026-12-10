@@ -10,6 +10,9 @@ import { routeTree } from './routeTree.gen'
 const router = createRouter({
   routeTree,
   history: createHashHistory(),
+  // Lazy route chunks are fetched when the user signals intent (hover/focus/
+  // touch), keeping first paint light without sacrificing nav responsiveness.
+  defaultPreload: 'intent',
 })
 
 declare module '@tanstack/react-router' {

@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useBlocker } from '@tanstack/react-router'
 import { useScan } from '../scanContext'
 import { hasUnfinishedScan } from '../scanState'
@@ -23,6 +24,7 @@ const SCAN_PATHS = new Set(['/scan', '/review', '/results'])
  */
 export function ScanExitGuard() {
   const { state, resetScan } = useScan()
+  const leavingRef = useRef(false)
   const blocker = useBlocker({
     shouldBlockFn: ({ next }) =>
       hasUnfinishedScan(state) && !SCAN_PATHS.has(next.fullPath),
@@ -42,6 +44,18 @@ export function ScanExitGuard() {
       <DialogContent
         aria-modal="true"
         onInteractOutside={(event) => event.preventDefault()}
+        onCloseAutoFocus={(event) => {
+          // The guard is opened by a blocked navigation rather than by a
+          // DialogTrigger, so Radix has no trigger to restore focus to.
+          // Cancel/Escape returns focus to the page's back control.
+          if (leavingRef.current) return
+          const returnTarget = document.querySelector<HTMLElement>(
+            '[data-scan-back-link]',
+          )
+          if (!returnTarget) return
+          event.preventDefault()
+          returnTarget.focus()
+        }}
       >
         <DialogHeader>
           <DialogTitle>စစ်ဆေးမှုကို ထွက်မလား။</DialogTitle>
@@ -61,6 +75,7 @@ export function ScanExitGuard() {
           <Button
             type="button"
             onClick={() => {
+              leavingRef.current = true
               resetScan()
               blocker.proceed?.()
             }}
