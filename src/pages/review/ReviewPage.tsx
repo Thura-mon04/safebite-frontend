@@ -16,7 +16,7 @@ export const ReviewPage = () => {
   const navigate = useNavigate();
   const { state, updateIngredient, setManualInput, setResults } = useScan();
 
-  if (!state.file || state.status !== "review") {
+  if (!state.file || !["review", "results"].includes(state.status)) {
     return <EmptyReview />;
   }
 
@@ -62,6 +62,11 @@ export const ReviewPage = () => {
           </SoftGreenPanel>
         </section>
 
+        {state.analysis?.coverage === "partial" && (
+          <p role="status" className="rounded-card border border-border bg-subtle p-3 text-[14px] leading-6 text-text">
+            Label အချက်အလက်အချို့ကို မဖတ်နိုင်ပါ။ ဖတ်ရသည့် အချက်အလက်များကို ပြန်စစ်နိုင်ပါသည်။
+          </p>
+        )}
         <section
           aria-labelledby="original-text-title"
           className="rounded-card border border-border bg-surface p-5 sm:p-6"
@@ -78,7 +83,7 @@ export const ReviewPage = () => {
                 id="original-text-title"
                 className="text-[16px] font-bold leading-6.5 text-text"
               >
-                မူရင်းဖတ်ထားသောစာသား
+                မူရင်းပါဝင်ပစ္စည်းအမည်များ
               </h2>
               <p className="text-[12px] leading-4.5 text-muted">
                 မူရင်းစာသားကို မပြောင်းဘဲ သိမ်းထားပါတယ်။

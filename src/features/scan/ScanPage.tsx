@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { PAGE_METADATA, usePageMetadata } from "@/lib/pageMetadata";
 import { Button } from "@/components/ui/button";
 import { ReplaceIcon } from "@/components/icons/ReplaceIcon";
@@ -71,18 +71,21 @@ export const ScanPage = () => {
             ပုံမှန် label ကို ဖတ်နိုင်မလား စစ်ပြီးမှ ဆက်သွားပါ။
           </p>
           {state.error && <ScanStatus error={state.error} />}
-          {state.error &&
-            (state.error === "unreadable-label" ||
-              state.error === "service-error") && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => void handleAnalyze()}
-                  className="rounded-input px-3"
-                >
-                  ထပ်စမ်းမည်
-                </Button>
+          {state.error === "preferences-rejected" && (
+            <Button asChild variant="outline" className="mt-3">
+              <Link to="/preferences">ရွေးချယ်မှုများကို ပြင်မည်</Link>
+            </Button>
+          )}
+          {state.error !== "upload-rejected" && state.error !== "preferences-rejected" && (
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Button
+                type="button"
+                onClick={() => void handleAnalyze()}
+                className="min-h-12 flex-1 text-[15px]"
+              >
+                {state.error ? "ထပ်စမ်းမည်" : "Ingredients ကို ဖတ်မည်"}
+              </Button>
+              {state.error === "unreadable-label" && (
                 <Button
                   type="button"
                   variant="secondary"
@@ -90,19 +93,13 @@ export const ScanPage = () => {
                     enterManualReview();
                     navigate({ to: "/review" });
                   }}
-                  className="rounded-input px-3"
+                  className="min-h-12"
                 >
                   စာသားကို ကိုယ်တိုင်ထည့်မည်
                 </Button>
-              </div>
-            )}
-          <Button
-            type="button"
-            onClick={() => void handleAnalyze()}
-            className="mt-5 min-h-12 w-full text-[15px]"
-          >
-            Ingredients ကို ဖတ်မည်
-          </Button>
+              )}
+            </div>
+          )}
         </section>
       ) : (
         <div className="flex flex-col gap-4">

@@ -1,0 +1,67 @@
+import {
+  NUTRITION_FIELDS,
+  type LabelDetails as Label,
+} from "@/services/analysisService.interface";
+
+export const LabelDetails = ({ label }: { label: Label }) => {
+  const labelFacts = [
+    ["အမှတ်တံဆိပ်", label.brand],
+    ["တစ်ကြိမ်စာ ပမာဏ", label.servingSize],
+    ["တစ်ထုပ်တွင် ပါဝင်သည့် အကြိမ်ရေ", label.servingsPerContainer],
+    ["ထုတ်လုပ်ရာနိုင်ငံ", label.countryOfOrigin],
+    ["Label တွင် ဖော်ပြထားသော ဓာတ်မတည့်စေနိုင်သည့် ပစ္စည်းများ", label.allergens.join(", ")],
+    ["ထည့်သွင်းပစ္စည်းများ", label.additives.join(", ")],
+  ].filter(([, value]) => value);
+
+  return (
+    <>
+      {!!labelFacts.length && (
+        <section aria-labelledby="label-facts-title" className="rounded-card border border-border bg-surface p-5">
+          <h2 id="label-facts-title" className="text-[20px] font-bold leading-7 text-text">
+            Label အချက်အလက်များ
+          </h2>
+          <dl className="mt-3 divide-y divide-border">
+            {labelFacts.map(([name, value]) => (
+              <div key={name} className="grid grid-cols-2 gap-3 py-2 text-[14px] leading-6">
+                <dt className="text-muted">{name}</dt>
+                <dd className="wrap-break-word text-text">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {label.healthConcerns.length > 0 && (
+        <section aria-labelledby="preference-notes-title" className="rounded-card border border-border bg-subtle p-5">
+          <h2 id="preference-notes-title" className="text-[20px] font-bold leading-7 text-text">
+            သင့်ရွေးချယ်မှုများအတွက် စစ်ဆေးရန်
+          </h2>
+          <ul className="mt-3 list-disc space-y-2 ps-5 text-[14px] leading-6 text-text">
+            {label.healthConcerns.map(({ message, evidence }, index) => (
+              <li key={index}>
+                {message}
+                {evidence.length > 0 && (
+                  <p className="mt-1 wrap-break-word text-muted">{evidence.join(" · ")}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="nutrition-title" className="rounded-card border border-border bg-surface p-5">
+        <h2 id="nutrition-title" className="text-[20px] font-bold leading-7 text-text">
+          အာဟာရ အချက်အလက်များ
+        </h2>
+        <dl className="mt-3 divide-y divide-border">
+          {(Object.keys(NUTRITION_FIELDS) as (keyof typeof NUTRITION_FIELDS)[]).map((field) => (
+            <div key={field} className="grid grid-cols-2 gap-3 py-2 text-[14px] leading-6">
+              <dt className="text-muted">{NUTRITION_FIELDS[field]}</dt>
+              <dd className="wrap-break-word text-text">{label.nutrition[field] ?? "Not available"}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </>
+  );
+};

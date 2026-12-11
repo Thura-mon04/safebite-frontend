@@ -8,6 +8,7 @@ import { InfoIcon } from "@/components/icons/InfoIcon";
 import { LeafIcon } from "@/components/icons/LeafIcon";
 import { useScan } from "../../features/scan/scanContext";
 import { EmptyResults } from "./components/EmptyResults";
+import { LabelDetails } from "./components/LabelDetails";
 import { ResultStat } from "./components/ResultStat";
 
 export const ResultsPage = () => {
@@ -20,6 +21,7 @@ export const ResultsPage = () => {
     (ingredient) => ingredient.source === "user-edited",
   ).length;
   const totalCount = state.reviewedIngredients.length;
+  const label = state.analysis?.label;
 
   if (!state.file || state.status !== "results") return <EmptyResults />;
 
@@ -34,16 +36,16 @@ export const ResultsPage = () => {
           <SoftGreenPanel>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="inline-flex rounded-pill bg-surface px-3 py-1 text-[12px] font-semibold leading-4.5 text-primary">
-                  နမူနာရလဒ်
-                </span>
+                {state.analysis?.source === "mock-demo" && (
+                  <span className="inline-flex rounded-pill bg-surface px-3 py-1 text-[12px] font-semibold leading-4.5 text-primary">
+                    နမူနာရလဒ်
+                  </span>
+                )}
                 <h2
                   id="results-hero-title"
                   className="mt-3 text-[20px] font-bold leading-7 text-text"
                 >
-                  ပြန်စစ်ထားတဲ့
-                  <br />
-                  ပါဝင်ပစ္စည်းများ
+                  {label?.productName ?? "ပြန်စစ်ထားတဲ့ ပါဝင်ပစ္စည်းများ"}
                 </h2>
                 <p className="mt-2 max-w-[34ch] text-[16px] leading-6.5 text-text/70">
                   သင်ပြင်ဆင်ပြီးထားတဲ့ အချက်အလက်ကို အောက်မှာကြည့်နိုင်ပါတယ်။
@@ -129,6 +131,16 @@ export const ResultsPage = () => {
                       <p className="mt-1 wrap-break-word text-[16px] leading-6.5 text-text">
                         {ingredient.value || "မထည့်ရသေးပါ"}
                       </p>
+                      {ingredient.source === "user-edited" && ingredient.originalValue && (
+                        <p className="mt-1 wrap-break-word text-[13px] leading-5 text-muted">
+                          မူရင်းအမည် · {ingredient.originalValue}
+                        </p>
+                      )}
+                      {ingredient.source === "extracted" && ingredient.myanmarExplanation && (
+                        <p className="mt-1 wrap-break-word text-[14px] leading-6 text-text/70">
+                          {ingredient.myanmarExplanation}
+                        </p>
+                      )}
                       <span
                         className={`mt-2 inline-flex max-w-full items-center gap-1 rounded-pill px-2.5 py-1 text-center text-[12px] font-semibold leading-4.5 ${uncertain ? "border border-border bg-surface text-text" : "bg-soft-green text-primary"}`}
                       >
@@ -154,7 +166,7 @@ export const ResultsPage = () => {
               </p>
             </div>
           )}
-          {state.uncertainFragments.length > 0 && (
+          {state.analysis?.coverage === "partial" && (
             <div
               role="status"
               className="mt-3 flex gap-2 rounded-card border border-border bg-subtle p-3 text-[13px] leading-5 text-text/70"
@@ -165,6 +177,8 @@ export const ResultsPage = () => {
           )}
         </section>
 
+        {label && <LabelDetails label={label} />}
+
         <aside className="flex gap-3 rounded-card border border-border bg-subtle px-4 py-3.5">
           <span
             aria-hidden="true"
@@ -174,11 +188,10 @@ export const ResultsPage = () => {
           </span>
           <div>
             <p className="text-[14px] font-semibold leading-5 text-text">
-              လုံခြုံမှုအခြေအနေကို မသတ်မှတ်ရသေးပါ
+              အချက်အလက်အတွက်သာ
             </p>
             <p className="mt-1 text-[13px] leading-5.25 text-text/70">
-              ဒီ demo မှာ ingredient အမည်တွေကိုသာ ပြထားပြီး ပမာဏ၊ ကျန်းမာရေးအကျိုးသက်ရောက်မှုနဲ့
-              အစားအစာဘေးကင်းမှုကို မသုံးသပ်ထားပါ။
+              ဤရလဒ်ကို ဆေးဘက်ဆိုင်ရာ အကြံဉာဏ် သို့မဟုတ် အစားအစာဘေးကင်းကြောင်း အတည်ပြုချက်အဖြစ် အသုံးမပြုပါနှင့်။
             </p>
           </div>
         </aside>
