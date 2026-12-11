@@ -24,7 +24,7 @@ export const LabelIllustration = () => {
           </div>
           <p
             lang="en"
-            className="mt-1 font-en text-[11px] leading-[18px] text-muted"
+            className="mt-1 font-en text-[11px] leading-4.5 text-muted"
           >
             Wheat flour, sugar,{" "}
             <mark className="rounded-[4px] bg-food-accent/20 px-1 font-semibold text-text">
@@ -53,9 +53,7 @@ export const LabelIllustration = () => {
           />
           Palm oil
         </p>
-        <p className="mt-0.5 text-[12px] leading-[18px] text-primary">
-          စားအုန်းဆီ
-        </p>
+        <p className="mt-0.5 text-[12px] leading-4.5 text-primary">စားအုန်းဆီ</p>
       </div>
     </div>
   );

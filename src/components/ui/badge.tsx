@@ -1,6 +1,6 @@
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
 /**
  * SafeBite Badge — restrained status badge (DESIGN-SYSTEM §5: short status,
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
  * styling; badges never act as controls.
  */
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-pill border border-transparent px-2.5 py-1 text-[12px] leading-[18px] font-semibold whitespace-nowrap",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-pill border border-transparent px-2.5 py-1 text-[12px] leading-4.5 font-semibold whitespace-nowrap",
   {
     variants: {
       variant: {
@@ -22,7 +22,7 @@ const badgeVariants = cva(
       variant: "default",
     },
   },
-)
+);
 
 const Badge = ({
   className,
@@ -36,7 +36,7 @@ const Badge = ({
       className={cn(badgeVariants({ variant }), className)}
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Badge, badgeVariants }
+export { Badge, badgeVariants };

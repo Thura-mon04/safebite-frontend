@@ -21,7 +21,7 @@
 |---|---|---|
 | Primary Green | `#287A55` | Primary actions, links, focus accents |
 | Soft Green | `#EAF5EE` | Selected states, positive supporting surfaces |
-| Background | `#FAF9F5` | App/page background |
+| Background | `#F6F8F3` | App/page background |
 | Surface | `#FFFFFF` | Cards, dialogs, input backgrounds |
 | Text | `#26332C` | Main text and headings |
 | Muted | `#66736B` | Supporting text, metadata, instructions |

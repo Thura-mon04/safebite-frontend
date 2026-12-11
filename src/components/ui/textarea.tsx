@@ -1,5 +1,5 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
 /**
  * SafeBite Textarea — matches ManualIngredientInput exactly: Background
@@ -15,12 +15,12 @@ const Textarea = ({
     <textarea
       data-slot="textarea"
       className={cn(
-        "flex w-full rounded-input border border-border bg-background px-3 py-3 text-[16px] leading-[26px] text-text resize-y placeholder:text-muted focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-danger aria-invalid:focus-visible:outline-danger",
-        className
+        "flex w-full rounded-input border border-border bg-background focus-visible:outline-0 px-3 py-3 text-[16px] leading-6.5 text-text resize-y placeholder:text-muted focus-visible:border-primary  focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-danger aria-invalid:focus-visible:outline-danger",
+        className,
       )}
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Textarea }
+export { Textarea };

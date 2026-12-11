@@ -1,6 +1,6 @@
-import * as React from "react"
-import { Dialog as DialogPrimitive } from "radix-ui"
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { Dialog as DialogPrimitive } from "radix-ui";
+import { cn } from "@/lib/utils";
 
 /**
  * SafeBite Dialog — shadcn/ui structure on the Radix dialog primitive.
@@ -24,24 +24,26 @@ import { cn } from "@/lib/utils"
  * The panel is a non-interactive container, so it never paints a focus ring.
  */
 const Dialog = (props: React.ComponentProps<typeof DialogPrimitive.Root>) => {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
-}
+  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
+};
 
 const DialogTrigger = (
   props: React.ComponentProps<typeof DialogPrimitive.Trigger>,
 ) => {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
-}
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
+};
 
 const DialogPortal = (
   props: React.ComponentProps<typeof DialogPrimitive.Portal>,
 ) => {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
-}
+  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
+};
 
-const DialogClose = (props: React.ComponentProps<typeof DialogPrimitive.Close>) => {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
-}
+const DialogClose = (
+  props: React.ComponentProps<typeof DialogPrimitive.Close>,
+) => {
+  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
+};
 
 const DialogOverlay = ({
   className,
@@ -53,8 +55,8 @@ const DialogOverlay = ({
       className={cn("fixed inset-0 z-50 bg-text/25", className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 const DialogContent = ({
   className,
@@ -62,7 +64,7 @@ const DialogContent = ({
   showCloseButton = false,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
-  showCloseButton?: boolean
+  showCloseButton?: boolean;
 }) => {
   return (
     <DialogPortal>
@@ -96,34 +98,28 @@ const DialogContent = ({
         )}
       </DialogPrimitive.Content>
     </DialogPortal>
-  )
-}
+  );
+};
 
-const DialogHeader = ({
-  className,
-  ...props
-}: React.ComponentProps<"div">) => {
+const DialogHeader = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="dialog-header"
       className={cn("flex flex-col gap-2", className)}
       {...props}
     />
-  )
-}
+  );
+};
 
-const DialogFooter = ({
-  className,
-  ...props
-}: React.ComponentProps<"div">) => {
+const DialogFooter = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="dialog-footer"
       className={cn("mt-5 flex gap-3", className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 const DialogTitle = ({
   className,
@@ -132,11 +128,11 @@ const DialogTitle = ({
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-[20px] leading-[28px] font-bold text-text", className)}
+      className={cn("text-[20px] leading-7 font-bold text-text", className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 const DialogDescription = ({
   className,
@@ -145,11 +141,11 @@ const DialogDescription = ({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("text-[14px] leading-[22px] text-muted", className)}
+      className={cn("text-[14px] leading-5.5 text-muted", className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 export {
   Dialog,
@@ -162,4 +158,4 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
-}
+};
