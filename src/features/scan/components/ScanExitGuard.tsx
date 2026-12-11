@@ -68,18 +68,19 @@ export const ScanExitGuard = () => {
             type="button"
             variant="outline"
             onClick={blocker.reset}
-            className="rounded-pill flex-1 hover:bg-surface"
+            className="rounded-input flex-1 hover:bg-surface"
           >
             ဆက်နေမည်
           </Button>
           <Button
             type="button"
+            variant="destructive"
             onClick={() => {
               leavingRef.current = true
               resetScan()
               blocker.proceed?.()
             }}
-            className="rounded-pill flex-1 shadow-none hover:translate-y-0"
+            className="rounded-input flex-1"
           >
             ထွက်မည်
           </Button>

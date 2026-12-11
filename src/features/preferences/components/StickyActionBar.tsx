@@ -24,7 +24,7 @@ export const StickyActionBar = ({
   return (
     <div className="rounded-t-card border-t border-border bg-surface shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
       <div
-        className="mx-auto flex w-full max-w-[640px] gap-3 px-4 pt-3 sm:px-6"
+        className="mx-auto flex w-full max-w-180 gap-3 px-4 pt-3 sm:px-6"
         style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}
       >
         <Button
@@ -32,9 +32,10 @@ export const StickyActionBar = ({
           variant="outline"
           onClick={onSkip}
           disabled={locked}
-          className="rounded-pill flex-1"
+          aria-label={isEditMode ? 'မသိမ်းဘဲ ထွက်မည်' : undefined}
+          className="rounded-input flex-1"
         >
-          {isEditMode ? 'မသိမ်းဘဲ ထွက်မည်' : 'ကျော်မည်'}
+          {isEditMode ? 'မသိမ်းဘဲ ထွက်' : 'ကျော်မည်'}
         </Button>
 
         <Button
@@ -42,7 +43,7 @@ export const StickyActionBar = ({
           onClick={onSave}
           disabled={locked}
           aria-busy={saving}
-          className="rounded-pill flex-1 shadow-none hover:translate-y-0 hover:bg-primary/90"
+          className="rounded-input flex-1 shadow-none hover:translate-y-0 hover:bg-primary/90"
         >
           {saving ? (
             <span className="flex items-center justify-center gap-2">

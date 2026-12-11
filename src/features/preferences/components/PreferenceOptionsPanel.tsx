@@ -1,5 +1,6 @@
 import type { PreferenceSection } from '../../../data/preferencesOptions'
 import { isDuplicateCustomEntry, type PreferencesState } from '../preferencesState'
+import { InfoIcon } from '@/components/icons/InfoIcon'
 import { CustomOtherEntry } from './CustomOtherEntry'
 import { OptionChip } from './OptionChip'
 
@@ -34,10 +35,7 @@ export const PreferenceOptionsPanel = ({ section, state, onToggle, onAddCustom, 
         <aside className="mt-5 rounded-input border border-primary/15 bg-soft-green/45 p-4">
           <div className="flex items-start gap-2.5">
             <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-pill bg-surface text-primary">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4">
-                <circle cx="10" cy="10" r="7.25" />
-                <path strokeLinecap="round" d="M10 8.25v4M10 5.9h.01" />
-              </svg>
+              <InfoIcon className="mt-0 h-4 w-4 text-primary" />
             </span>
             <div>
               <p className="text-[14px] leading-[20px] font-semibold text-text">အထူးသတိပြုရန်</p>

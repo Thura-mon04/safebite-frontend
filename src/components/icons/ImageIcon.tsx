@@ -1,4 +1,8 @@
-export const ImageIcon = () => {
+export const ImageIcon = ({
+  className = "h-5 w-5",
+}: {
+  className?: string;
+}) => {
   return (
     <svg
       aria-hidden="true"
@@ -6,7 +10,7 @@ export const ImageIcon = () => {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
-      className="h-5 w-5"
+      className={className}
     >
       <rect x="3" y="4" width="18" height="16" rx="2" />
       <circle cx="8.5" cy="9" r="1.5" />
@@ -17,4 +21,4 @@ export const ImageIcon = () => {
       />
     </svg>
   );
-}
+};

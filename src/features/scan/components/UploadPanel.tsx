@@ -2,8 +2,9 @@ import { useRef, useState } from 'react'
 import { useScan } from '../scanContext'
 import type { ScanErrorKind } from '../scanState'
 import { ScanStatus } from './ScanStatus'
-import { FoodIcon } from '@/components/icons/FoodIcon'
+import { SoftGreenPanel } from '@/components/layout/SoftGreenPanel'
 import { ImageIcon } from '@/components/icons/ImageIcon'
+import { ScanIcon } from '@/components/icons/ScanIcon'
 
 export const UploadPanel = () => {
   const inputRef = useRef<HTMLInputElement>(null)
@@ -20,29 +21,32 @@ export const UploadPanel = () => {
   const error = state.error as ScanErrorKind | null
 
   return (
-    <section className="relative overflow-hidden rounded-[28px] border border-[#DCEBE1] bg-[#F0F8F0] p-5 shadow-[0_12px_28px_rgba(40,122,85,0.07)] sm:p-6">
-      <span aria-hidden="true" className="absolute -right-8 -top-8 h-24 w-24 rounded-pill bg-soft-green" />
-      <span aria-hidden="true" className="absolute -bottom-12 -left-10 h-28 w-28 rounded-pill bg-[#E2F0D8]/70" />
-      <div className="flex items-start justify-between gap-4">
-        <div className="relative">
-          <p className="text-[13px] font-semibold text-primary">အစားအစာ label</p>
-          <h2 className="mt-1 text-[25px] leading-[34px] font-bold text-text">Label ပုံရွေးပါ</h2>
-          <p className="mt-2 text-[14px] leading-[22px] text-muted">ပါဝင်ပစ္စည်းတွေကို နားလည်ဖို့ ပုံတစ်ပုံရွေးပါ။</p>
+    <section aria-labelledby="upload-title">
+      <SoftGreenPanel>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-[13px] font-semibold leading-[20px] text-primary">အစားအစာ label</p>
+            <h2 id="upload-title" className="mt-1 text-[20px] font-bold leading-[28px] text-text">Label ပုံရွေးပါ</h2>
+            <p className="mt-2 max-w-[34ch] text-[16px] leading-[26px] text-text/70">ပါဝင်ပစ္စည်းတွေကို နားလည်ဖို့ ပုံတစ်ပုံရွေးပါ။</p>
+          </div>
+          <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-pill border border-border bg-surface text-primary shadow-[0_4px_12px_-6px_rgba(38,51,44,0.25)]">
+            <ScanIcon className="h-6 w-6" />
+            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-pill border-2 border-soft-green bg-food-accent" />
+          </span>
         </div>
-        <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-pill bg-white text-primary shadow-sm"><FoodIcon className="h-6 w-6" /></span>
-      </div>
-      <label htmlFor="scan-image" className="relative mt-5 flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-primary/25 bg-white/80 px-4 text-center transition-colors hover:border-primary hover:bg-white focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
-        <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-pill bg-soft-green text-primary"><ImageIcon /></span>
-        <span className="mt-2 text-[15px] leading-[22px] font-semibold text-primary">အစားအစာပုံ ရွေးရန်</span>
-        <span className="mt-1 text-[13px] leading-[20px] text-muted">JPG, JPEG, PNG</span>
-        <input ref={inputRef} id="scan-image" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" className="sr-only" onChange={(event) => void handleFile(event.target.files?.[0])} disabled={busy} aria-busy={busy} />
-      </label>
-      {busy && (
-        <p role="status" className="sr-only">
-          ပုံကို စစ်ဆေးနေပါသည်…
-        </p>
-      )}
-      {error && <ScanStatus error={error} />}
+        <label htmlFor="scan-image" className="relative mt-5 flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-panel border-2 border-dashed border-primary/25 bg-surface/85 px-4 text-center transition-colors hover:border-primary hover:bg-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
+          <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-pill bg-soft-green text-primary"><ImageIcon /></span>
+          <span className="mt-2 text-[15px] leading-[22px] font-semibold text-primary">အစားအစာပုံ ရွေးရန်</span>
+          <span className="mt-1 text-[13px] leading-[20px] text-muted">JPG, JPEG, PNG · ပုံတစ်ပုံ</span>
+          <input ref={inputRef} id="scan-image" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" className="sr-only" onChange={(event) => void handleFile(event.target.files?.[0])} disabled={busy} aria-busy={busy} />
+        </label>
+        {busy && (
+          <p role="status" className="sr-only">
+            ပုံကို စစ်ဆေးနေပါသည်…
+          </p>
+        )}
+        {error && <ScanStatus error={error} />}
+      </SoftGreenPanel>
     </section>
   )
 }

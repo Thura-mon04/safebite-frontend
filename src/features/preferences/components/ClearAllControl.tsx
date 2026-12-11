@@ -34,14 +34,15 @@ export const ClearAllControl = ({
 
   if (confirming) {
     return (
-      <div role="group" aria-labelledby={titleId} className="rounded-card border border-primary/20 bg-soft-green p-4">
+      <div role="group" aria-labelledby={titleId} className="rounded-card border border-border bg-surface p-4">
         <p id={titleId} className="text-[14px] leading-[20px] font-semibold text-text">နှစ်သက်မှုအားလုံးကို ဖျက်မည်လား။</p>
-        <p className="text-[13px] leading-[18px] text-muted">ရွေးချယ်မှုအားလုံးကို ဖျက်မည်လား။</p>
+        <p className="mt-1 text-[13px] leading-[18px] text-muted">ရွေးချယ်မှုအားလုံး ပျောက်ဆုံးပါမည်။</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button
             type="button"
+            variant="destructive"
             onClick={onConfirm}
-            className="rounded-pill shadow-none hover:translate-y-0"
+            className="rounded-input"
           >
             ဖျက်ရန်
           </Button>
@@ -50,7 +51,7 @@ export const ClearAllControl = ({
             type="button"
             variant="outline"
             onClick={onCancel}
-            className="rounded-pill hover:bg-surface"
+            className="rounded-input hover:bg-surface"
           >
             မဖျက်တော့ပါ
           </Button>

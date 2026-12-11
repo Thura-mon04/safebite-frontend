@@ -9,14 +9,16 @@ import { Slot } from "radix-ui";
  * Scan, Review, and Results.
  *
  * Audit-derived decisions:
- * - Radius: `rounded-pill` (the default) is reserved for prominent primary
- *   CTAs — Home scan/preferences CTAs, Scan analyze CTA, Review/Results
- *   progression CTAs, empty-state CTAs. Utility and secondary actions use
- *   `rounded-input`: Back (text and icon), Retry, Cancel, Confirm, Replace,
- *   other icon actions, and compact controls (sticky bars, confirmation
- *   panels, dialogs). `size="icon"` therefore carries `rounded-input`; the
- *   only documented exception is an icon button nested in a pill chip, which
- *   opts back in with `rounded-pill`.
+ * - Radius: `rounded-pill` (the default) is for prominent page-level actions,
+ *   including both peers in a paired action row — Home scan/preferences CTAs,
+ *   Scan analyze CTA, Review "နောက်သို့" / "ရလဒ်ကြည့်မည်", Results
+ *   "ပြန်ပြင်မည်" / "Scan အသစ်", and empty-state CTAs. Peer actions in one
+ *   row share a radius; fill and weight carry the primary/secondary hierarchy.
+ *   Compact and utility controls use `rounded-input`: Back (text and icon),
+ *   Retry, Replace, Cancel, Confirm, icon actions, inline form actions,
+ *   sticky bars, confirmation panels, and dialogs. `size="icon"` therefore
+ *   carries `rounded-input`; the only documented exception is an icon button
+ *   nested in a pill chip, which opts back in with `rounded-pill`.
  * - Focus: `outline-2 outline-offset-2 outline-primary` — the focus pattern
  *   used by every existing SafeBite control.
  * - Disabled: `opacity-60 cursor-not-allowed` (StickyActionBar).

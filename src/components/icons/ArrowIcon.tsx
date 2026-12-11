@@ -11,4 +11,4 @@ export const ArrowIcon = () => {
       <path strokeLinecap="round" strokeLinejoin="round" d="m7 4 6 6-6 6" />
     </svg>
   );
-}
+};
