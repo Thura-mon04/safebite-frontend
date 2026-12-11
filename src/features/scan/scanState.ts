@@ -85,8 +85,18 @@ export type ScanAction =
       reviewedIngredients: ReviewedIngredient[]
       uncertainFragments: string[]
       foodLabelData: FoodLabelData
+<<<<<<< Updated upstream
     }
   | { type: 'analysis-error'; error: ScanErrorKind; errorDetails?: string[]; retryAfter?: string | null }
+=======
+    }
+  | {
+      type: 'analysis-error'
+      error: ScanErrorKind
+      errorDetails?: string[]
+      retryAfter?: string | null
+    }
+>>>>>>> Stashed changes
   | { type: 'manual-review' }
   | { type: 'update-ingredient'; id: string; value: string }
   | { type: 'set-manual-input'; value: string }
@@ -107,7 +117,17 @@ export const scanReducer = (
         previewUrl: action.previewUrl,
       }
     case 'processing':
+<<<<<<< Updated upstream
       return { ...state, status: 'processing', error: null, errorDetails: [], retryAfter: null }
+=======
+      return {
+        ...state,
+        status: 'processing',
+        error: null,
+        errorDetails: [],
+        retryAfter: null,
+      }
+>>>>>>> Stashed changes
     case 'analysis-success':
       return {
         ...state,

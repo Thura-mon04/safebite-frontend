@@ -26,7 +26,11 @@ export const ScanStatus = ({
     'rate-limit': 'တစ်မိနစ်အတွင်း စမ်းသပ်မှုများလွန်းနေပါသည်။ ခဏစောင့်ပြီးမှ ပြန်စမ်းပါ။',
     'analysis-failure': 'Label ကို ယခုအချိန်တွင် မဖတ်နိုင်ပါ။ ခဏနေပြီး ပြန်စမ်းပါ။',
     'backend-config': 'Analysis service ကို ယာယီအသုံးမပြုနိုင်ပါ။ နောက်မှ ပြန်စမ်းပါ။',
+<<<<<<< Updated upstream
     'network-error': 'Backend server သို့ ချိတ်ဆက်၍မရပါ။ Laravel server ဖွင့်ထားပြီး VITE_API_BASE_URL မှန်ကန်ကြောင်း စစ်ဆေးပါ။',
+=======
+    'network-error': 'Backend သို့ ချိတ်ဆက်၍မရပါ။ အင်တာနက်နှင့် API လိပ်စာကို စစ်ဆေးပါ။',
+>>>>>>> Stashed changes
     'corrupt-image': 'ဒီပုံကို ဖတ်လို့မရပါ။ အခြားပုံတစ်ပုံကို ရွေးချယ်ပါ။',
     'unreadable-label': 'Label စာသားကို မဖတ်နိုင်ပါ။ ပြန်စမ်းပါ သို့မဟုတ် စာသားကို ကိုယ်တိုင်ထည့်ပါ။',
     'partial-extraction': 'အချက်အလက်အချို့သာ ဖတ်နိုင်ပါသည်။ ဆက်မလုပ်မီ စစ်ဆေးပါ။',
@@ -49,17 +53,29 @@ export const ScanStatus = ({
         <circle cx="10" cy="10" r="7.25" />
         <path strokeLinecap="round" d="M10 6.5v4M10 13.5h.01" />
       </svg>
+<<<<<<< Updated upstream
       <div className="min-w-0">
         <p>{copy}</p>
         {retryAfter && error === 'rate-limit' && (
           <p className="mt-1">ပြန်စမ်းနိုင်မည့်အချိန်: {/^\d+$/.test(retryAfter) ? `${retryAfter} စက္ကန့်အကြာ` : retryAfter}</p>
+=======
+      <span className="min-w-0">
+        {copy}
+        {retryAfter && error === 'rate-limit' && (
+          <span className="mt-1 block">ပြန်စမ်းနိုင်မည့်အချိန်: {retryAfter}</span>
+>>>>>>> Stashed changes
         )}
         {details.length > 0 && (
           <ul className="mt-1 list-inside list-disc space-y-0.5">
             {details.map((detail, index) => <li key={`${detail}-${index}`}>{detail}</li>)}
           </ul>
         )}
+<<<<<<< Updated upstream
       </div>
     </div>
+=======
+      </span>
+    </p>
+>>>>>>> Stashed changes
   )
 }

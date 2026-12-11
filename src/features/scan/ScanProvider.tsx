@@ -1,8 +1,11 @@
 import { useEffect, useReducer, useRef, type ReactNode } from 'react'
 import { ImageValidationError, validateAndPrepareImage } from '../../lib/image'
 import { AnalysisRequestError, analyzeFoodLabel } from '../../services/analysisService.http'
+<<<<<<< Updated upstream
 import { readPreferencesRecord } from '../../lib/storage'
 import { toScanPreferences } from '../preferences/scanPreferences'
+=======
+>>>>>>> Stashed changes
 import type { ScanErrorKind } from './scanState'
 import { createInitialScanState, scanReducer } from './scanState'
 import { ScanContext, type ScanContextValue } from './scanContext'
@@ -37,11 +40,15 @@ export const ScanProvider = ({ children }: { children: ReactNode }) => {
     requestInFlight.current = true
     dispatch({ type: 'processing' })
     try {
+<<<<<<< Updated upstream
       const preferencesRecord = readPreferencesRecord()
       const preferences = preferencesRecord.status === 'ok'
         ? toScanPreferences(preferencesRecord.record.preferences)
         : { dietaryPreferences: [], allergensToAvoid: [] }
       const foodLabelData = await analyzeFoodLabel(state.file, preferences)
+=======
+      const foodLabelData = await analyzeFoodLabel(state.file)
+>>>>>>> Stashed changes
       const reviewedIngredients = foodLabelData.ingredients.map((ingredient, index) => ({
         id: `backend-ingredient-${index}`,
         value: ingredient.original_name,
