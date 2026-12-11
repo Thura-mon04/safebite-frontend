@@ -118,18 +118,30 @@ export const PreferencesSetupPage = () => {
   return (
     <div className="min-h-dvh bg-background text-text">
       <main
-        className={`mx-auto w-full max-w-[640px] px-4 pt-6 sm:px-6 lg:px-8 ${
+        className={`mx-auto w-full max-w-180 px-4 pt-4 sm:px-6 sm:pt-8 ${
           saveStatus === 'error' ? 'pb-64' : 'pb-44'
         }`}
       >
+        <header className="mb-4 flex items-center">
+          <img
+            src="/logo.svg"
+            alt="SafeBite"
+            width={144}
+            height={40}
+            className="h-9 w-auto sm:h-10"
+          />
+        </header>
+
         <PreferencesHero isEditMode={isEditMode} />
 
-        <div className="mt-4 min-h-10">
-          <ClearAllControl anythingSelected={anythingSelected} confirming={showClearConfirm} onConfirm={handleClearAll} onCancel={() => setShowClearConfirm(false)} onRequest={() => setShowClearConfirm(true)} />
-        </div>
+        {(anythingSelected || showClearConfirm) && (
+          <div className="mt-4">
+            <ClearAllControl anythingSelected={anythingSelected} confirming={showClearConfirm} onConfirm={handleClearAll} onCancel={() => setShowClearConfirm(false)} onRequest={() => setShowClearConfirm(true)} />
+          </div>
+        )}
 
         {/* Four accordion sections, fixed order */}
-        <div className="mt-4 overflow-hidden rounded-panel border border-border bg-surface shadow-[0_8px_24px_rgba(38,51,44,0.05)]">
+        <div className="mt-4 overflow-hidden rounded-panel border border-border bg-surface">
           <div className="flex items-start justify-between gap-3 border-b border-border bg-background/70 px-5 py-4">
             <div>
               <p className="text-[14px] leading-[20px] font-semibold text-text">သင့်အစားအစာ profile</p>
@@ -161,7 +173,7 @@ export const PreferencesSetupPage = () => {
       {/* Sticky bottom actions + save error (always reachable on mobile) */}
       <div className="fixed inset-x-0 bottom-0 z-40">
         {saveStatus === 'error' && (
-          <div className="mx-auto w-full max-w-[640px] px-4 pb-2 sm:px-6">
+          <div className="mx-auto w-full max-w-180 px-4 pb-2 sm:px-6">
             <SaveErrorAlert onRetry={handleSave} />
           </div>
         )}

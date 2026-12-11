@@ -77,14 +77,18 @@ to edge.
 - Large radius (`rounded-panel`, `24px`) for hero surfaces and prominent upload
   areas, including modal dialog surfaces.
 - Pill radius (`rounded-pill`, `999px`) for chips, status badges, and prominent
-  primary CTAs (see the button radius rule in §5).
+  page-level actions (see the button radius rule in §5).
 
-Button radius is a hierarchy signal, not a decoration. The approved rule is:
+Button radius expresses action role, not decoration. The approved rule is:
 
 | Radius | Applies to |
 |---|---|
-| Pill | Prominent primary CTAs: Home scan CTA, Home preferences CTA, Scan "Ingredients ကို ဖတ်မည်", Review "ရလဒ်ကြည့်မည်", Results "Scan အသစ်", empty-state CTAs. Also preference chips and status badges. |
-| Input (`8px`) | Utility and secondary actions: Back (text and icon), Retry, Cancel, Confirm, Replace, other icon actions, and compact controls (sticky action bars, inline confirmation panels, dialogs). |
+| Pill | Prominent page-level actions, including primary CTAs and their paired secondary actions: Home scan CTA, Home preferences CTAs, Scan "Ingredients ကို ဖတ်မည်", Review "နောက်သို့" and "ရလဒ်ကြည့်မည်", Results "ပြန်ပြင်မည်" and "Scan အသစ်", empty-state CTAs. Also preference chips and status badges. |
+| Input (`8px`) | Compact and utility controls: Back (text and icon), Retry, Replace, Cancel, Confirm, other icon actions, inline form actions, sticky action bars, inline confirmation panels, dialogs, and custom-entry controls. |
+
+Peer actions in one page-level action row use the same radius. Keep the
+primary/secondary distinction in fill, border, and weight instead of mixing
+pill and input radii.
 
 Use subtle borders and soft surfaces before using shadows. Shadows should be
 light, never the primary separator.
@@ -136,9 +140,13 @@ re-implementing those rules:
 
 Button radius rule (approved and implemented):
 
-- `Button` defaults to the pill radius: prominent primary CTAs only.
-- Compact or utility actions add `rounded-input` (Back, Retry, Cancel, Confirm,
-  Replace, sticky-bar actions, confirmation panels, dialogs).
+- `Button` defaults to the pill radius: prominent page-level actions and both
+  actions in a paired page-level action row.
+- Peer actions in one row use the same radius. Hierarchy comes from fill,
+  border, and weight, not from mixing pill and input radii.
+- Compact or utility actions add `rounded-input` (Back, Retry, Replace, Cancel,
+  Confirm, icon actions, inline form actions, sticky-bar actions, confirmation
+  panels, dialogs, custom-entry controls).
 - `size="icon"` is a 44×44 utility control and carries the input radius.
   The only documented exception is an icon button nested inside a pill chip
   (custom-entry remove), which keeps the pill radius to match its host.

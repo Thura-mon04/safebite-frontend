@@ -13,4 +13,4 @@ export const SlidersIcon = () => {
       <circle cx="10" cy="17" r="2" />
     </svg>
   );
-}
+};

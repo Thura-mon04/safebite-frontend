@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { PAGE_METADATA, usePageMetadata } from '@/lib/pageMetadata'
+import { FlowShell } from '@/components/layout/FlowShell'
+import { SoftGreenPanel } from '@/components/layout/SoftGreenPanel'
 import { Button } from '@/components/ui/button'
-import { BackIcon } from '@/components/icons/BackIcon'
 import { CheckIcon } from '@/components/icons/CheckIcon'
+import { InfoIcon } from '@/components/icons/InfoIcon'
 import { LeafIcon } from '@/components/icons/LeafIcon'
 import { useScan } from '../../features/scan/scanContext'
 import { EmptyResults } from './components/EmptyResults'
@@ -18,38 +20,100 @@ export const ResultsPage = () => {
   if (!state.file || state.status !== 'results') return <EmptyResults />
 
   return (
-    <main className="min-h-dvh bg-background px-4 pb-8 pt-5 sm:px-6 sm:py-10">
-      <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4">
-        <header className="flex items-center gap-3 px-1">
-          <Button asChild variant="ghost" size="icon" className="rounded-pill bg-soft-green text-primary shadow-none hover:bg-primary hover:text-white"><Link to="/review" aria-label="ပြန်စစ်စာမျက်နှာသို့ ပြန်သွားရန်" data-scan-back-link><BackIcon /></Link></Button>
-          <div><p className="text-[13px] font-semibold leading-[20px] text-primary">SafeBite</p><h1 className="text-[20px] font-bold leading-[28px] text-text">အချက်အလက်ရလဒ်</h1></div>
-        </header>
-
-        <section className="relative overflow-hidden rounded-[28px] border border-[#DCEBE1] bg-[#F0F8F0] p-5 sm:p-6">
-          <span aria-hidden="true" className="absolute -right-10 -top-12 h-32 w-32 rounded-pill bg-white/60" />
-          <div className="relative flex items-start justify-between gap-4"><div><span className="inline-flex rounded-pill bg-white px-3 py-1 text-[12px] font-semibold leading-[18px] text-primary">နမူနာရလဒ်</span><h2 className="mt-3 text-[24px] font-bold leading-[33px] text-text">ပြန်စစ်ထားတဲ့<br />ပါဝင်ပစ္စည်းများ</h2><p className="mt-2 text-[14px] leading-[22px] text-muted">သင်ပြင်ဆင်ပြီးထားတဲ့ အချက်အလက်ကို အောက်မှာကြည့်နိုင်ပါတယ်။</p></div><span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-pill bg-white text-primary shadow-sm"><CheckIcon /></span></div>
-          {state.previewUrl && <img src={state.previewUrl} alt="စစ်ဆေးထားသော အစားအစာ label ပုံ" className="relative mt-5 h-28 w-full rounded-[16px] bg-white object-contain p-2 sm:h-36" />}
+    <FlowShell
+      title="အချက်အလက်ရလဒ်"
+      backTo="/review"
+      backLabel="ပြန်စစ်စာမျက်နှာသို့ ပြန်သွားရန်"
+    >
+      <div className="flex flex-col gap-4">
+        <section aria-labelledby="results-hero-title">
+          <SoftGreenPanel>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="inline-flex rounded-pill bg-surface px-3 py-1 text-[12px] font-semibold leading-[18px] text-primary">နမူနာရလဒ်</span>
+                <h2 id="results-hero-title" className="mt-3 text-[20px] font-bold leading-[28px] text-text">ပြန်စစ်ထားတဲ့<br />ပါဝင်ပစ္စည်းများ</h2>
+                <p className="mt-2 max-w-[34ch] text-[16px] leading-[26px] text-text/70">သင်ပြင်ဆင်ပြီးထားတဲ့ အချက်အလက်ကို အောက်မှာကြည့်နိုင်ပါတယ်။</p>
+              </div>
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-pill bg-surface text-primary shadow-sm">
+                <CheckIcon />
+              </span>
+            </div>
+            {state.previewUrl && <img src={state.previewUrl} alt="စစ်ဆေးထားသော အစားအစာ label ပုံ" className="relative mt-5 h-28 w-full rounded-card border border-border bg-surface object-contain p-2 sm:h-36" />}
+          </SoftGreenPanel>
         </section>
 
-        <section aria-label="ရလဒ်အကျဉ်းချုပ်" className="grid grid-cols-3 gap-2 rounded-[20px] border border-border bg-surface p-3 shadow-[0_6px_18px_rgba(38,51,44,0.04)] sm:gap-3 sm:p-4">
+        <section aria-label="ရလဒ်အကျဉ်းချုပ်" className="grid grid-cols-3 gap-2 rounded-card border border-border bg-surface p-3 sm:gap-3 sm:p-4">
           <ResultStat value={totalCount} label="စုစုပေါင်း" tone="green" />
-          <ResultStat value={uncertainCount} label="မသေချာ" tone="warm" />
-          <ResultStat value={editedCount} label="ပြင်ထား" tone="neutral" />
+          <ResultStat value={uncertainCount} label="မသေချာ" tone="subtle" />
+          <ResultStat value={editedCount} label="ပြင်ထား" tone="background" />
         </section>
 
-        <section className="rounded-[22px] border border-border bg-surface p-5 shadow-[0_6px_18px_rgba(38,51,44,0.04)] sm:p-6">
-          <div className="flex items-center justify-between gap-3"><div className="flex items-center gap-3"><span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-pill bg-soft-green text-primary"><LeafIcon /></span><div><h2 className="text-[18px] font-bold leading-[26px] text-text">ပါဝင်ပစ္စည်း {totalCount} မျိုး</h2><p className="text-[12px] leading-[18px] text-muted">ဒီ label ထဲမှာ တွေ့ရတာ</p></div></div><span className="rounded-pill bg-subtle px-2.5 py-1 text-[12px] font-semibold text-text">နမူနာဒေတာ</span></div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {state.reviewedIngredients.map((ingredient, index) => <article key={ingredient.id} className={`rounded-[18px] border p-4 ${ingredient.status === 'uncertain' ? 'border-[#EEDDBD] bg-[#FFF9EE]' : 'border-[#DCEBE1] bg-[#F7FBF7]'}`}><div className="flex items-start gap-3"><span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-pill bg-white text-[12px] font-bold text-primary shadow-sm">{String(index + 1).padStart(2, '0')}</span><div className="min-w-0 flex-1"><p className="text-[11px] font-semibold leading-[17px] text-muted">ပါဝင်ပစ္စည်းအမည်</p><p className="mt-1 break-words text-[16px] leading-[26px] text-text">{ingredient.value || 'မထည့်ရသေးပါ'}</p><span className="mt-2 inline-flex max-w-full items-center rounded-pill bg-white px-2.5 py-1 text-center text-[11px] font-semibold leading-[17px] text-muted shadow-sm">အခြေအနေ · {ingredient.source === 'user-edited' ? 'သင်ပြင်ထားသည်' : ingredient.source === 'manual' ? 'ကိုယ်တိုင်ထည့်ထားသည်' : ingredient.status === 'uncertain' ? 'မသေချာသေးပါ' : 'ဖတ်နိုင်သည်'}</span></div></div></article>)}
+        <section aria-labelledby="result-ingredients-title" className="rounded-card border border-border bg-surface p-5 sm:p-6">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-pill bg-soft-green text-primary"><LeafIcon /></span>
+            <div>
+              <h2 id="result-ingredients-title" className="text-[20px] font-bold leading-[28px] text-text">ပါဝင်ပစ္စည်း {totalCount} မျိုး</h2>
+              <p className="text-[12px] leading-[18px] text-muted">ဒီ label ထဲမှာ တွေ့ရတာ</p>
+            </div>
           </div>
-          {state.manualInput && <div className="mt-3 rounded-[15px] border border-food-accent/25 bg-[#FFF9EE] p-3"><p className="text-[13px] font-semibold text-text">ကိုယ်တိုင်ထည့်ထားသောစာသား</p><p className="mt-1 whitespace-pre-wrap text-[14px] leading-[22px] text-text">{state.manualInput}</p></div>}
-          {state.uncertainFragments.length > 0 && <div className="mt-3 flex gap-2 rounded-[15px] border border-[#EEDDBD] bg-[#FFF9EE] p-3 text-[13px] leading-[20px] text-muted"><span aria-hidden="true" className="font-bold text-food-accent">!</span><span>ဖတ်မရသေးသောစာသားရှိပါသည်။ အချက်အလက်ကို အတည်ပြုရန် လိုအပ်ပါသည်။</span></div>}
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {state.reviewedIngredients.map((ingredient, index) => {
+              const uncertain = ingredient.status === 'uncertain'
+              const status = ingredient.source === 'user-edited'
+                ? 'သင်ပြင်ထားသည်'
+                : ingredient.source === 'manual'
+                  ? 'ကိုယ်တိုင်ထည့်ထားသည်'
+                  : uncertain
+                    ? 'မသေချာ'
+                    : 'ဖတ်နိုင်သည်'
+              return (
+                <article key={ingredient.id} className={`rounded-card border p-4 ${uncertain ? 'border-dashed border-border bg-subtle/60' : 'border-border bg-surface'}`}>
+                  <div className="flex items-start gap-3">
+                    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-pill bg-soft-green text-[12px] font-bold text-primary">{String(index + 1).padStart(2, '0')}</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[12px] font-semibold leading-[18px] text-muted">ပါဝင်ပစ္စည်းအမည်</p>
+                      <p className="mt-1 break-words text-[16px] leading-[26px] text-text">{ingredient.value || 'မထည့်ရသေးပါ'}</p>
+                      <span className={`mt-2 inline-flex max-w-full items-center gap-1 rounded-pill px-2.5 py-1 text-center text-[12px] font-semibold leading-[18px] ${uncertain ? 'border border-border bg-surface text-text' : 'bg-soft-green text-primary'}`}>
+                        {uncertain && <InfoIcon className="mt-0 h-3.5 w-3.5 text-current" />}
+                        အခြေအနေ · {status}
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+
+          {state.manualInput && (
+            <div className="mt-3 rounded-card border border-border bg-subtle p-3">
+              <p className="text-[13px] font-semibold text-text">ကိုယ်တိုင်ထည့်ထားသောစာသား</p>
+              <p className="mt-1 whitespace-pre-wrap text-[14px] leading-[22px] text-text">{state.manualInput}</p>
+            </div>
+          )}
+          {state.uncertainFragments.length > 0 && (
+            <div role="status" className="mt-3 flex gap-2 rounded-card border border-border bg-subtle p-3 text-[13px] leading-[20px] text-text/70">
+              <InfoIcon />
+              <span>ဖတ်မရသေးသောစာသားရှိပါသည်။ အချက်အလက်ကို အတည်ပြုရန် လိုအပ်ပါသည်။</span>
+            </div>
+          )}
         </section>
 
-        <section className="rounded-[18px] border border-[#EEDDBD] bg-[#FFF9EE] px-4 py-3.5 text-[13px] leading-[21px] text-muted"><p className="font-semibold text-text">လုံခြုံမှုအခြေအနေကို မသတ်မှတ်ရသေးပါ</p><p className="mt-1">ဒီ demo မှာ ingredient အမည်တွေကိုသာ ပြထားပြီး ပမာဏ၊ ကျန်းမာရေးအကျိုးသက်ရောက်မှုနဲ့ အစားအစာဘေးကင်းမှုကို မသုံးသပ်ထားပါ။</p></section>
+        <aside className="flex gap-3 rounded-card border border-border bg-subtle px-4 py-3.5">
+          <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-pill bg-surface/80">
+            <InfoIcon />
+          </span>
+          <div>
+            <p className="text-[14px] font-semibold leading-[20px] text-text">လုံခြုံမှုအခြေအနေကို မသတ်မှတ်ရသေးပါ</p>
+            <p className="mt-1 text-[13px] leading-[21px] text-text/70">ဒီ demo မှာ ingredient အမည်တွေကိုသာ ပြထားပြီး ပမာဏ၊ ကျန်းမာရေးအကျိုးသက်ရောက်မှုနဲ့ အစားအစာဘေးကင်းမှုကို မသုံးသပ်ထားပါ။</p>
+          </div>
+        </aside>
 
-        <div className="flex gap-3"><Button asChild variant="outline" className="min-h-12 flex-1 items-center justify-center rounded-pill text-center leading-6"><Link to="/review">ပြန်ပြင်မည်</Link></Button><Button asChild size="lg" className="flex-1 items-center justify-center text-center leading-6"><Link to="/scan" onClick={resetScan}>Scan အသစ်</Link></Button></div>
+        <div className="flex gap-3">
+          <Button asChild variant="outline" className="min-h-12 flex-1 items-center justify-center text-center leading-6"><Link to="/review">ပြန်ပြင်မည်</Link></Button>
+          <Button asChild size="lg" className="flex-1 items-center justify-center text-center leading-6"><Link to="/scan" onClick={resetScan}>Scan အသစ်</Link></Button>
+        </div>
       </div>
-    </main>
+    </FlowShell>
   )
 }

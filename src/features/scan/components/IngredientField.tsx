@@ -23,7 +23,7 @@ export const IngredientField = ({
     .join(' ')
 
   return (
-    <label className="block rounded-[16px] border border-border bg-background p-3">
+    <label className="block rounded-card border border-border bg-background p-3">
       <span className="flex items-center justify-between gap-2 text-[13px] leading-[20px] text-muted">
         <span className="sr-only" id={labelId}>
           ပါဝင်ပစ္စည်း {index + 1}
@@ -31,7 +31,7 @@ export const IngredientField = ({
         <span id={statusId}>
           {ingredient.status === 'uncertain' ? 'မသေချာသေးပါ' : 'ဖတ်ထားသောစာသား'}
         </span>
-        {changed && <span className="rounded-pill bg-soft-green px-2 py-0.5 text-primary">ပြင်ထားသည်</span>}
+        {changed && <span className="rounded-pill bg-soft-green px-2 py-0.5 text-[12px] leading-[18px] font-semibold text-primary">ပြင်ထားသည်</span>}
       </span>
       <Input
         type="text"

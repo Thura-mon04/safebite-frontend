@@ -16,41 +16,43 @@ export const ScanPage = () => {
   const { state, analyze, resetScan, enterManualReview } = useScan()
 
   if (state.status === 'processing') {
-    return <ScanShell><AnalysisLoading /><ScanExitGuard /></ScanShell>
+    return <ScanShell centerContent><AnalysisLoading /><ScanExitGuard /></ScanShell>
   }
 
   const handleAnalyze = async () => {
     if (await analyze()) navigate({ to: '/review' })
   }
 
+  const showPreview = Boolean(state.file && state.previewUrl)
+
   return (
-    <ScanShell>
+    <ScanShell centerContent={!showPreview}>
       <ScanExitGuard />
       {state.file && state.previewUrl ? (
-        <section className="rounded-panel border border-border bg-surface p-5 shadow-sm sm:p-6">
-          <div className="flex items-center justify-between gap-3">
+        <section aria-labelledby="preview-title" className="rounded-panel border border-border bg-surface p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[13px] font-semibold text-primary">ပုံအဆင်သင့်ပါပြီ</p>
-              <h2 className="mt-1 text-[24px] leading-[32px] font-bold text-text">Label ကို စစ်ဆေးပါ</h2>
+              <p className="text-[13px] font-semibold leading-[20px] text-primary">ပုံအဆင်သင့်ပါပြီ</p>
+              <h2 id="preview-title" className="mt-1 text-[20px] font-bold leading-[28px] text-text">Label ကို စစ်ဆေးပါ</h2>
             </div>
-            <Button type="button" variant="outline" size="icon" onClick={resetScan} aria-label="ပုံပြန်ရွေးရန်" title="ပုံပြန်ရွေးရန်" className="shadow-sm text-muted hover:text-primary"><ReplaceIcon /></Button>
+            <Button type="button" variant="secondary" size="icon" onClick={resetScan} aria-label="ပုံပြန်ရွေးရန်" title="ပုံပြန်ရွေးရန်" className="shrink-0"><ReplaceIcon /></Button>
           </div>
-          <img src={state.previewUrl} alt="ရွေးချယ်ထားသော အစားအစာ label ပုံ" className="mt-5 max-h-[52vh] w-full rounded-card bg-subtle object-contain" />
+          <img src={state.previewUrl} alt="ရွေးချယ်ထားသော အစားအစာ label ပုံ" className="mt-5 max-h-[52vh] w-full rounded-card border border-border bg-subtle object-contain" />
           <p className="mt-3 text-[13px] leading-[20px] text-muted">ပုံမှန် label ကို ဖတ်နိုင်မလား စစ်ပြီးမှ ဆက်သွားပါ။</p>
           {state.error && <ScanStatus error={state.error} />}
           {state.error && (state.error === 'unreadable-label' || state.error === 'service-error') && (
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button type="button" variant="outline" onClick={() => void handleAnalyze()} className="rounded-pill px-3 hover:bg-surface">ထပ်စမ်းမည်</Button>
-              <Button type="button" variant="outline" onClick={() => { enterManualReview(); navigate({ to: '/review' }) }} className="rounded-pill border-primary/25 bg-soft-green px-3 text-primary hover:bg-soft-green">စာသားကို ကိုယ်တိုင်ထည့်မည်</Button>
+              <Button type="button" variant="outline" onClick={() => void handleAnalyze()} className="rounded-input px-3">ထပ်စမ်းမည်</Button>
+              <Button type="button" variant="secondary" onClick={() => { enterManualReview(); navigate({ to: '/review' }) }} className="rounded-input px-3">စာသားကို ကိုယ်တိုင်ထည့်မည်</Button>
             </div>
           )}
-          <Button type="button" onClick={() => void handleAnalyze()} className="mt-5 min-h-12 w-full text-[15px] hover:bg-primary/90 shadow-none hover:translate-y-0">Ingredients ကို ဖတ်မည်</Button>
+          <Button type="button" onClick={() => void handleAnalyze()} className="mt-5 min-h-12 w-full text-[15px]">Ingredients ကို ဖတ်မည်</Button>
         </section>
       ) : (
-        <>
+        <div className="flex flex-col gap-4">
           <UploadPanel />
           <ImageQualityTips />
-        </>
+        </div>
       )}
     </ScanShell>
   )

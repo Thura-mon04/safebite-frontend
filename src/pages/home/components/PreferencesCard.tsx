@@ -35,7 +35,7 @@ export const PreferencesCard = () => {
           asChild
           variant="secondary"
           size="lg"
-          className="whitespace-nowrap rounded-input px-5 text-[15px] leading-[22px]"
+          className="whitespace-nowrap px-5 text-[15px] leading-[22px]"
         >
           <Link to="/preferences">စတင်မည်</Link>
         </Button>
