@@ -28,7 +28,7 @@ export interface LabelDetails {
   allergens: string[]
   additives: string[]
   nutrition: Partial<Record<keyof typeof NUTRITION_FIELDS, string | null>>
-  healthConcerns: { message: string; evidence: string[] }[]
+  healthConcerns: { severity: 'review' | 'allergy-match'; message: string; evidence: string[] }[]
 }
 
 export interface AnalysisResult {

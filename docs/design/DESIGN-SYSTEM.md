@@ -45,6 +45,22 @@ never food-safety verdicts or ingredient judgments):
 Error copy must pair these tokens with an icon or an explicit textual
 indicator; color alone never communicates an error.
 
+Approved results alert tokens:
+
+| Token | Value | Use |
+|---|---|---|
+| Preference review text | `#854D0E` | Dietary preference notes and uncertain allergy evidence |
+| Preference review surface | `#FFFBEB` | Yellow background for preference review |
+| Preference review border | `#FACC15` | Yellow outline for preference review |
+| Allergy match text | `#991B1B` | A selected allergy with direct ingredient evidence |
+| Allergy match surface | `#FEF2F2` | Red background for a selected allergy match |
+| Allergy match border | `#FCA5A5` | Red outline for a selected allergy match |
+
+Use a visible Myanmar label and an icon with each treatment. Keep the original
+label evidence alongside the explanation. Use yellow for possible cross-contact
+or other uncertainty, and red when an ingredient listed on the label matches
+an allergy selected for the scan.
+
 ## 3. Typography
 
 Use `Noto Sans Myanmar` first for Myanmar UI copy and `Inter` for Latin text,

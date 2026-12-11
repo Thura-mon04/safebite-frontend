@@ -40,6 +40,13 @@
   --sb-danger-text: #b91c1c;
   --sb-danger-surface: #fef2f2;
   --sb-danger-border: #fecaca;
+  /* Results alerts use distinct treatments for review and allergy evidence. */
+  --sb-preference-review-text: #854d0e;
+  --sb-preference-review-surface: #fffbeb;
+  --sb-preference-review-border: #facc15;
+  --sb-allergy-match-text: #991b1b;
+  --sb-allergy-match-surface: #fef2f2;
+  --sb-allergy-match-border: #fca5a5;
 
   /* Typography — Myanmar-first (Noto Sans Myanmar) + Inter for Latin */
   --sb-font-my: 'Noto Sans Myanmar', 'Inter', system-ui, sans-serif;
@@ -68,6 +75,12 @@
   --color-danger-text: var(--sb-danger-text);
   --color-danger-surface: var(--sb-danger-surface);
   --color-danger-border: var(--sb-danger-border);
+  --color-preference-review-text: var(--sb-preference-review-text);
+  --color-preference-review-surface: var(--sb-preference-review-surface);
+  --color-preference-review-border: var(--sb-preference-review-border);
+  --color-allergy-match-text: var(--sb-allergy-match-text);
+  --color-allergy-match-surface: var(--sb-allergy-match-surface);
+  --color-allergy-match-border: var(--sb-allergy-match-border);
 
   --font-my: var(--sb-font-my);
   --font-en: var(--sb-font-en);

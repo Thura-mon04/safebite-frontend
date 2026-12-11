@@ -26,6 +26,7 @@ const appendPreferences = (form: FormData, preferences: PreferencesState) => {
 
   if (allergens.size > 20) throw new AnalysisError('preferences-rejected')
   for (const allergen of allergens) form.append('allergens_to_avoid[]', allergen)
+  return allergens
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -37,7 +38,54 @@ const isText = (value: unknown): value is string =>
 const readTextList = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter(isText) : []
 
-const readLabel = (data: Record<string, unknown>): LabelDetails => {
+const normalizeLabelText = (value: string): string =>
+  value.normalize('NFC').trim().toLowerCase().replace(/\s+/gu, ' ')
+
+const normalizeAllergyKey = (value: string): string =>
+  normalizeLabelText(value.replace(/[-_]+/gu, ' '))
+
+const readHealthConcerns = (
+  concerns: unknown[],
+  selectedAllergens: Set<string>,
+  ingredientNames: string[],
+): LabelDetails['healthConcerns'] => {
+  const selectedKeys = new Set([...selectedAllergens].map(normalizeAllergyKey))
+  const listedIngredients = new Map(ingredientNames.map((name) => [normalizeLabelText(name), name]))
+  const reportedMatches = new Set<string>()
+  const alerts = concerns.flatMap((concern): LabelDetails['healthConcerns'] => {
+    if (!isRecord(concern) || concern.status === 'no_conflict_detected' || !isText(concern.message_my)) {
+      return []
+    }
+
+    const key = isText(concern.preference_key) ? normalizeAllergyKey(concern.preference_key) : ''
+    const evidence = readTextList(concern.evidence)
+    const isAllergyMatch = concern.status === 'needs_review' && selectedKeys.has(key)
+      && evidence.some((item) => listedIngredients.has(normalizeLabelText(item)))
+
+    if (isAllergyMatch) reportedMatches.add(key)
+    return [{ severity: isAllergyMatch ? 'allergy-match' : 'review', message: concern.message_my, evidence }]
+  })
+
+  for (const name of listedIngredients.values()) {
+    const key = normalizeAllergyKey(name)
+    if (!selectedKeys.has(key) || reportedMatches.has(key)) continue
+
+    alerts.push({
+      severity: 'allergy-match',
+      message: 'သင့်ဓာတ်မတည့်မှုစာရင်းထဲက ပါဝင်ပစ္စည်းကို Label မှာ ဖော်ပြထားပါတယ်။',
+      evidence: [name],
+    })
+    reportedMatches.add(key)
+  }
+
+  return alerts
+}
+
+const readLabel = (
+  data: Record<string, unknown>,
+  selectedAllergens: Set<string>,
+  ingredientNames: string[],
+): LabelDetails => {
   if (!isRecord(data.nutrition) || !Array.isArray(data.health_concerns)) {
     throw new AnalysisError('service-error')
   }
@@ -56,11 +104,7 @@ const readLabel = (data: Record<string, unknown>): LabelDetails => {
     nutrition: Object.fromEntries(fields.map((field) => [
       field, isText(nutrition[field]) ? nutrition[field] : null,
     ])),
-    healthConcerns: data.health_concerns.flatMap((concern: unknown) =>
-      isRecord(concern) && concern.status !== 'no_conflict_detected' && isText(concern.message_my)
-        ? [{ message: concern.message_my, evidence: readTextList(concern.evidence) }]
-        : [],
-    ),
+    healthConcerns: readHealthConcerns(data.health_concerns, selectedAllergens, ingredientNames),
   }
 }
 
@@ -68,7 +112,7 @@ export const createHttpAnalysisService = (baseUrl: string): AnalysisService => (
   analyzeImage: async ({ image, preferences, signal }) => {
     const form = new FormData()
     form.append('image', image)
-    if (preferences) appendPreferences(form, preferences)
+    const selectedAllergens = preferences ? appendPreferences(form, preferences) : new Set<string>()
 
     let response: Response
     try {
@@ -110,7 +154,7 @@ export const createHttpAnalysisService = (baseUrl: string): AnalysisService => (
       }]
     })
 
-    const label = readLabel(data)
+    const label = readLabel(data, selectedAllergens, reviewedIngredients.map(({ originalValue }) => originalValue))
     const hasReadableFacts = reviewedIngredients.length > 0
       || [label.productName, label.brand, label.servingSize, label.servingsPerContainer, label.countryOfOrigin].some(isText)
       || Object.values(label.nutrition).some(isText)

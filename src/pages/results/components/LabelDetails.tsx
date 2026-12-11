@@ -1,7 +1,21 @@
+import { AlertCircle, TriangleAlert } from "lucide-react";
 import {
   NUTRITION_FIELDS,
   type LabelDetails as Label,
 } from "@/services/analysisService.interface";
+
+const concernAppearance = {
+  review: {
+    title: "ထပ်မံစစ်ဆေးရန်",
+    className: "border-preference-review-border bg-preference-review-surface text-preference-review-text",
+    Icon: TriangleAlert,
+  },
+  "allergy-match": {
+    title: "ရွေးထားသော ဓာတ်မတည့်မှုနှင့် ကိုက်ညီသည်",
+    className: "border-allergy-match-border bg-allergy-match-surface text-allergy-match-text",
+    Icon: AlertCircle,
+  },
+};
 
 export const LabelDetails = ({ label }: { label: Label }) => {
   const labelFacts = [
@@ -36,15 +50,21 @@ export const LabelDetails = ({ label }: { label: Label }) => {
           <h2 id="preference-notes-title" className="text-[20px] font-bold leading-7 text-text">
             သင့်ရွေးချယ်မှုများအတွက် စစ်ဆေးရန်
           </h2>
-          <ul className="mt-3 list-disc space-y-2 ps-5 text-[14px] leading-6 text-text">
-            {label.healthConcerns.map(({ message, evidence }, index) => (
-              <li key={index}>
-                {message}
-                {evidence.length > 0 && (
-                  <p className="mt-1 wrap-break-word text-muted">{evidence.join(" · ")}</p>
-                )}
-              </li>
-            ))}
+          <ul role="list" className="mt-3 space-y-2">
+            {label.healthConcerns.map(({ severity, message, evidence }, index) => {
+              const { title, className, Icon } = concernAppearance[severity];
+
+              return (
+                <li key={index} className={`flex items-start gap-2 rounded-card border px-3 py-2 text-[14px] leading-6 ${className}`}>
+                  <Icon aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                  <div className="min-w-0 wrap-break-word">
+                    <p className="font-bold">{title}</p>
+                    <p>{message}</p>
+                    {evidence.length > 0 && <p className="mt-1">{evidence.join(" · ")}</p>}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}
