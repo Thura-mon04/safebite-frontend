@@ -1,7 +1,7 @@
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
-import { AlertCircle } from "lucide-react"
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+import { AlertCircle } from "lucide-react";
 
 /**
  * SafeBite Alert — matches SaveErrorAlert: Surface + Border + 16px radius,
@@ -21,7 +21,7 @@ import { AlertCircle } from "lucide-react"
  * no icon unless one is provided.
  */
 const alertVariants = cva(
-  "relative flex w-full items-start gap-3 rounded-card border border-border px-4 py-3 text-[14px] leading-[20px]",
+  "relative flex w-full items-start gap-3 rounded-card border border-border px-4 py-3 text-[14px] leading-5",
   {
     variants: {
       variant: {
@@ -33,7 +33,7 @@ const alertVariants = cva(
       variant: "default",
     },
   },
-)
+);
 
 const Alert = ({
   className,
@@ -43,7 +43,7 @@ const Alert = ({
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof alertVariants> & {
-    icon?: React.ReactNode
+    icon?: React.ReactNode;
   }) => {
   // Destructive alerts ALWAYS carry an icon (C-2: icon + text, never color
   // alone) — an explicit null/undefined icon falls back to the default.
@@ -52,7 +52,7 @@ const Alert = ({
       <AlertCircle aria-hidden="true" className="h-4 w-4" />
     ) : (
       icon
-    )
+    );
 
   return (
     <div
@@ -74,18 +74,18 @@ const Alert = ({
         {children}
       </div>
     </div>
-  )
-}
+  );
+};
 
 const AlertTitle = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="alert-title"
-      className={cn("text-[14px] leading-[20px] font-semibold", className)}
+      className={cn("text-[14px] leading-5 font-semibold", className)}
       {...props}
     />
-  )
-}
+  );
+};
 
 const AlertDescription = ({
   className,
@@ -94,10 +94,10 @@ const AlertDescription = ({
   return (
     <div
       data-slot="alert-description"
-      className={cn("mt-1 text-[14px] leading-[20px]", className)}
+      className={cn("mt-1 text-[14px] leading-5", className)}
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Alert, AlertTitle, AlertDescription }
+export { Alert, AlertTitle, AlertDescription };

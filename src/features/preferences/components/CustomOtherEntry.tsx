@@ -93,7 +93,7 @@ export const CustomOtherEntry = ({
         <p
           id={errorId}
           role="alert"
-          className="mt-2 flex items-start gap-1.5 text-[13px] leading-[18px] font-semibold text-danger-text"
+          className="mt-2 flex items-start gap-1.5 text-[13px] leading-4.5 font-semibold text-danger-text"
         >
           <span>{error}</span>
         </p>
@@ -106,9 +106,7 @@ export const CustomOtherEntry = ({
               key={entry}
               className="flex min-h-11 items-center gap-1 rounded-pill border border-border bg-surface py-1 pr-1 pl-3"
             >
-              <span className="text-[14px] leading-[20px] text-text">
-                {entry}
-              </span>
+              <span className="text-[14px] leading-5 text-text">{entry}</span>
               <Button
                 type="button"
                 variant="ghost"
@@ -134,4 +132,4 @@ export const CustomOtherEntry = ({
       )}
     </div>
   );
-}
+};

@@ -31,7 +31,7 @@ import { Slot } from "radix-ui";
  *   Error communication must pair color with icon + text.
  */
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center cursor-pointer justify-center gap-2 rounded-pill text-[14px] leading-[20px] transition-[background-color,border-color,color,transform,translate] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60",
+  "inline-flex shrink-0 items-center cursor-pointer justify-center gap-2 rounded-pill text-[14px] leading-5 transition-[background-color,border-color,color,transform,translate] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60",
   {
     variants: {
       variant: {
@@ -76,6 +76,6 @@ const Button = ({
       {...props}
     />
   );
-}
+};
 
 export { Button, buttonVariants };

@@ -1,6 +1,6 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { Label as LabelPrimitive } from "radix-ui"
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Label as LabelPrimitive } from "radix-ui";
 
 /**
  * SafeBite Label — Radix Label primitive (renders a native <label>, so
@@ -15,12 +15,12 @@ const Label = ({
     <LabelPrimitive.Root
       data-slot="label"
       className={cn(
-        "block text-[14px] leading-[20px] font-semibold text-text",
+        "block text-[14px] leading-5 font-semibold text-text",
         className,
       )}
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Label }
+export { Label };

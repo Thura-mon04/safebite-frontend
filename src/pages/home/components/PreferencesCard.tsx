@@ -1,6 +1,6 @@
-import { Link } from '@tanstack/react-router'
-import { Button } from '@/components/ui/button'
-import { LeafIcon } from '@/components/icons/LeafIcon'
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { LeafIcon } from "@/components/icons/LeafIcon";
 
 export const PreferencesCard = () => {
   return (
@@ -22,24 +22,24 @@ export const PreferencesCard = () => {
           >
             သင့်အစားအစာ profile
           </h2>
-          <p className="mt-0.5 text-[13px] leading-[20px] text-muted">
+          <p className="mt-0.5 text-[13px] leading-5 text-muted">
             ရွေးထားရင် ရလဒ်မှာ သင့်လိုအပ်ချက်နဲ့ ကိုက်ညီမှုကို ပြပေးပါမယ်။
           </p>
         </div>
       </div>
       <div className="mt-4 flex items-center justify-between gap-3 rounded-input bg-subtle px-3 py-3">
-        <span className="min-w-0 flex-1 text-[13px] leading-[20px] text-text">
+        <span className="min-w-0 flex-1 text-[13px] leading-5 text-text">
           အစားအစာလိုအပ်ချက်တွေ စတင်ရွေးချယ်ပါ။
         </span>
         <Button
           asChild
           variant="secondary"
           size="lg"
-          className="whitespace-nowrap px-5 text-[15px] leading-[22px]"
+          className="whitespace-nowrap px-5 text-[15px] leading-5.5"
         >
           <Link to="/preferences">စတင်မည်</Link>
         </Button>
       </div>
     </section>
   );
-}
+};

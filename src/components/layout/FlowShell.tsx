@@ -37,7 +37,7 @@ export const FlowHeader = ({
         </Link>
       </Button>
       <div className="min-w-0">
-        <p className="text-[13px] font-semibold leading-[20px] text-primary">
+        <p className="text-[13px] font-semibold leading-5 text-primary">
           {eyebrow}
         </p>
         <h1 className="text-balance text-[24px] font-bold leading-[32px] text-text">

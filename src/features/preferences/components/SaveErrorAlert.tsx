@@ -1,7 +1,7 @@
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 
 interface SaveErrorAlertProps {
-  onRetry: () => void
+  onRetry: () => void;
 }
 
 /**
@@ -39,10 +39,10 @@ export const SaveErrorAlert = ({ onRetry }: SaveErrorAlertProps) => {
           </svg>
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[14px] leading-[20px] font-semibold text-text">
+          <p className="text-[14px] leading-5 font-semibold text-text">
             မသိမ်းနိုင်ပါ
           </p>
-          <p className="mt-1 text-[14px] leading-[20px] text-text">
+          <p className="mt-1 text-[14px] leading-5 text-text">
             သင့်ရွေးချယ်မှုအားလုံးကိုမဖျက်ပါ။ ထပ်စမ်းကြည့်ပါ။
           </p>
           <Button
@@ -56,5 +56,5 @@ export const SaveErrorAlert = ({ onRetry }: SaveErrorAlertProps) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

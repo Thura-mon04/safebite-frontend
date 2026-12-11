@@ -21,7 +21,7 @@ export const Hero = () => {
 
       <div className="relative grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_250px] sm:gap-8">
         <div className="order-last sm:order-first">
-          <p className="inline-flex items-center gap-2 rounded-pill border border-primary/15 bg-surface/85 px-3 py-1.5 text-[13px] font-semibold leading-[18px] text-primary backdrop-blur-sm">
+          <p className="inline-flex items-center gap-2 rounded-pill border border-primary/15 bg-surface/85 px-3 py-1.5 text-[13px] font-semibold leading-4.5 text-primary backdrop-blur-sm">
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-pill bg-food-accent"
@@ -40,7 +40,7 @@ export const Hero = () => {
             <br />
             စားစရာကို သိမယ်
           </h1>
-          <p className="mt-3 max-w-[38ch] text-[16px] leading-[26px] text-text/70">
+          <p className="mt-3 max-w-[38ch] text-[16px] leading-6.5 text-text/70">
             ပါဝင်ပစ္စည်းစာရင်း ပုံကို တင်လိုက်ရုံပါပဲ။ မြန်မာလို ရှင်းပြပေးပါမယ်။
           </p>
 
@@ -56,7 +56,7 @@ export const Hero = () => {
             </Link>
           </Button>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-[18px] text-text/70">
+          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-4.5 text-text/70">
             <span lang="en" className="font-en">
               JPG · JPEG · PNG
             </span>

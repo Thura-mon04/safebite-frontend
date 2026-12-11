@@ -6,11 +6,11 @@ export const HowItWorks = () => {
       <div className="flex items-center justify-between gap-3">
         <h2
           id="steps-title"
-          className="text-[20px] font-bold leading-[28px] text-text"
+          className="text-[20px] font-bold leading-7 text-text"
         >
           ဘယ်လို အလုပ်လုပ်လဲ
         </h2>
-        <span className="shrink-0 rounded-pill bg-soft-green px-2.5 py-1 text-[12px] font-semibold leading-[18px] text-primary">
+        <span className="shrink-0 rounded-pill bg-soft-green px-2.5 py-1 text-[12px] font-semibold leading-4.5 text-primary">
           ၃ ဆင့်
         </span>
       </div>
@@ -32,21 +32,16 @@ export const HowItWorks = () => {
               <span className="flex h-9 w-9 items-center justify-center rounded-pill bg-soft-green text-primary">
                 {step.icon}
               </span>
-              <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-pill border-2 border-background bg-food-accent" />
             </span>
 
             <div className="relative min-w-0 flex-1 overflow-hidden rounded-card border border-border bg-gradient-to-br from-surface to-soft-green/50 px-4 py-3.5">
-              <p className="flex items-center gap-1.5 text-[13px] font-semibold leading-[18px] text-primary">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-pill bg-food-accent"
-                />
+              <p className="flex items-center gap-1.5 text-[13px] font-semibold leading-4.5 text-primary">
                 {step.label}
               </p>
-              <h3 className="mt-1 text-[16px] font-bold leading-[26px] text-text">
+              <h3 className="mt-1 text-[16px] font-bold leading-6.5 text-text">
                 {step.title}
               </h3>
-              <p className="mt-0.5 text-[14px] leading-[22px] text-muted">
+              <p className="mt-0.5 text-[14px] leading-5.5 text-muted">
                 {step.body}
               </p>
             </div>

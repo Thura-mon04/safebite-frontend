@@ -25,10 +25,10 @@ export const SuccessToast = () => {
             d="M4.5 10.5l4 4 7-8"
           />
         </svg>
-        <p className="min-w-0 text-[14px] leading-[20px] font-semibold text-text">
+        <p className="min-w-0 text-[14px] leading-5 font-semibold text-text">
           သင့်နှစ်သက်မှုများ သိမ်းဆည်းပြီးပါပြီ
         </p>
       </div>
     </div>
-  )
-}
+  );
+};
