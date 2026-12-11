@@ -13,7 +13,7 @@ import { ScanShell } from './components/ScanShell'
 export const ScanPage = () => {
   usePageMetadata(PAGE_METADATA.scan)
   const navigate = useNavigate()
-  const { state, analyze, resetScan, enterManualReview } = useScan()
+  const { state, analyze, resetScan } = useScan()
 
   if (state.status === 'processing') {
     return <ScanShell><AnalysisLoading /><ScanExitGuard /></ScanShell>
@@ -37,11 +37,12 @@ export const ScanPage = () => {
           </div>
           <img src={state.previewUrl} alt="ရွေးချယ်ထားသော အစားအစာ label ပုံ" className="mt-5 max-h-[52vh] w-full rounded-card bg-subtle object-contain" />
           <p className="mt-3 text-[13px] leading-[20px] text-muted">ပုံမှန် label ကို ဖတ်နိုင်မလား စစ်ပြီးမှ ဆက်သွားပါ။</p>
-          {state.error && <ScanStatus error={state.error} />}
-          {state.error && (state.error === 'unreadable-label' || state.error === 'service-error') && (
+          {state.error && <ScanStatus error={state.error} details={state.errorDetails} retryAfter={state.retryAfter} />}
+          {state.error && (
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button type="button" variant="outline" onClick={() => void handleAnalyze()} className="rounded-pill px-3 hover:bg-surface">ထပ်စမ်းမည်</Button>
-              <Button type="button" variant="outline" onClick={() => { enterManualReview(); navigate({ to: '/review' }) }} className="rounded-pill border-primary/25 bg-soft-green px-3 text-primary hover:bg-soft-green">စာသားကို ကိုယ်တိုင်ထည့်မည်</Button>
+              {state.error !== 'invalid-image' && state.error !== 'file-too-large' && state.error !== 'corrupt-image' && (
+                <Button type="button" variant="outline" onClick={() => void handleAnalyze()} className="rounded-input px-3 hover:bg-surface">ထပ်စမ်းမည်</Button>
+              )}
             </div>
           )}
           <Button type="button" onClick={() => void handleAnalyze()} className="mt-5 min-h-12 w-full text-[15px] hover:bg-primary/90 shadow-none hover:translate-y-0">Ingredients ကို ဖတ်မည်</Button>

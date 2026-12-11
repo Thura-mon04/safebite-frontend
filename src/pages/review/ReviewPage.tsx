@@ -33,8 +33,11 @@ export const ReviewPage = () => {
           {state.previewUrl && <img src={state.previewUrl} alt="ပြန်စစ်ရန် ရွေးထားသော အစားအစာ label ပုံ" className="relative mt-5 h-32 w-full rounded-[18px] bg-white object-contain p-2 sm:h-40" />}
         </section>
         <section className="rounded-[20px] border border-border bg-surface p-5 shadow-[0_6px_18px_rgba(38,51,44,0.04)] sm:p-6">
-          <div className="flex items-center gap-3"><span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-pill bg-subtle text-muted"><TextIcon /></span><div><p className="text-[14px] font-bold leading-[21px] text-text">မူရင်းဖတ်ထားသောစာသား</p><p className="text-[12px] leading-[18px] text-muted">မူရင်းစာသားကို မပြောင်းဘဲ သိမ်းထားပါတယ်။</p></div></div>
-          <pre className="mt-4 max-h-44 overflow-auto whitespace-pre-wrap break-words rounded-[14px] bg-subtle px-3 py-3 font-my text-[14px] leading-[24px] text-text">{state.originalExtractedText || 'မူရင်းစာသား မရရှိပါ။ ကိုယ်တိုင်ထည့်သွင်းနိုင်ပါတယ်။'}</pre>
+          <div className="flex items-center gap-3"><span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-pill bg-subtle text-muted"><TextIcon /></span><div><p className="text-[14px] font-bold leading-[21px] text-text">ထုတ်ကုန်အချက်အလက်</p><p className="text-[12px] leading-[18px] text-muted">Label ပေါ်ရှိ ဖတ်ရှုထားသော အချက်အလက်</p></div></div>
+          <dl className="mt-4 grid gap-3 rounded-[14px] bg-subtle p-3 text-[14px] leading-[22px] sm:grid-cols-2">
+            <div><dt className="text-[12px] text-muted">ထုတ်ကုန်အမည်</dt><dd className="break-words font-semibold text-text">{state.foodLabelData?.product_name ?? 'မရရှိပါ'}</dd></div>
+            <div><dt className="text-[12px] text-muted">အမှတ်တံဆိပ်</dt><dd className="break-words font-semibold text-text">{state.foodLabelData?.brand ?? 'မရရှိပါ'}</dd></div>
+          </dl>
         </section>
         <IngredientReview ingredients={state.reviewedIngredients} onChange={updateIngredient} />
         <ManualIngredientInput value={state.manualInput} onChange={setManualInput} />

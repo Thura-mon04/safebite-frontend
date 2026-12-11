@@ -34,15 +34,15 @@ export const UploadPanel = () => {
       <label htmlFor="scan-image" className="relative mt-5 flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-primary/25 bg-white/80 px-4 text-center transition-colors hover:border-primary hover:bg-white focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
         <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-pill bg-soft-green text-primary"><ImageIcon /></span>
         <span className="mt-2 text-[15px] leading-[22px] font-semibold text-primary">အစားအစာပုံ ရွေးရန်</span>
-        <span className="mt-1 text-[13px] leading-[20px] text-muted">JPG, JPEG, PNG</span>
-        <input ref={inputRef} id="scan-image" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" className="sr-only" onChange={(event) => void handleFile(event.target.files?.[0])} disabled={busy} aria-busy={busy} />
+        <span className="mt-1 text-[13px] leading-[20px] text-muted">JPG, JPEG, PNG, WEBP · 10 MB အထိ</span>
+        <input ref={inputRef} id="scan-image" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" className="sr-only" onChange={(event) => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void handleFile(file) }} disabled={busy} aria-busy={busy} />
       </label>
       {busy && (
         <p role="status" className="sr-only">
           ပုံကို စစ်ဆေးနေပါသည်…
         </p>
       )}
-      {error && <ScanStatus error={error} />}
+      {error && <ScanStatus error={error} details={state.errorDetails} retryAfter={state.retryAfter} />}
     </section>
   )
 }

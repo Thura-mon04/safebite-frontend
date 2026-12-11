@@ -1,8 +1,9 @@
-export const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png'] as const
-export const ACCEPTED_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png'] as const
+export const MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024
+export const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const
+export const ACCEPTED_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'] as const
 
 export class ImageValidationError extends Error {
-  constructor(public readonly kind: 'invalid-image' | 'corrupt-image') {
+  constructor(public readonly kind: 'invalid-image' | 'file-too-large' | 'corrupt-image') {
     super(kind)
   }
 }
@@ -28,7 +29,11 @@ const decodeImage = (url: string): Promise<void> =>
 export const validateAndPrepareImage = async (
   file: File,
 ): Promise<{ file: File; previewUrl: string }> => {
-  if (!ACCEPTED_IMAGE_TYPES.includes(file.type as 'image/jpeg' | 'image/png') || !hasAcceptedExtension(file)) {
+  if (file.size > MAX_IMAGE_SIZE_BYTES) {
+    throw new ImageValidationError('file-too-large')
+  }
+
+  if (!ACCEPTED_IMAGE_TYPES.includes(file.type as (typeof ACCEPTED_IMAGE_TYPES)[number]) || !hasAcceptedExtension(file)) {
     throw new ImageValidationError('invalid-image')
   }
 

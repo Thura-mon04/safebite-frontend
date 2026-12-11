@@ -1,12 +1,15 @@
-import { useEffect, useReducer, type ReactNode } from 'react'
-import { validateAndPrepareImage } from '../../lib/image'
-import { mockAnalysisService } from '../../services/analysisService.mock'
+import { useEffect, useReducer, useRef, type ReactNode } from 'react'
+import { ImageValidationError, validateAndPrepareImage } from '../../lib/image'
+import { AnalysisRequestError, analyzeFoodLabel } from '../../services/analysisService.http'
+import { readPreferencesRecord } from '../../lib/storage'
+import { toScanPreferences } from '../preferences/scanPreferences'
 import type { ScanErrorKind } from './scanState'
 import { createInitialScanState, scanReducer } from './scanState'
 import { ScanContext, type ScanContextValue } from './scanContext'
 
 export const ScanProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(scanReducer, undefined, createInitialScanState)
+  const requestInFlight = useRef(false)
 
   useEffect(() => {
     return () => {
@@ -21,25 +24,60 @@ export const ScanProvider = ({ children }: { children: ReactNode }) => {
       dispatch({ type: 'image-ready', ...prepared })
       return true
     } catch (error) {
-      const kind: ScanErrorKind =
-        error instanceof Error && error.message === 'corrupt-image'
-          ? 'corrupt-image'
-          : 'invalid-image'
+      const kind: ScanErrorKind = error instanceof ImageValidationError
+        ? error.kind
+        : 'invalid-image'
       dispatch({ type: 'analysis-error', error: kind })
       return false
     }
   }
 
   const analyze = async (): Promise<boolean> => {
-    if (!state.file) return false
+    if (!state.file || requestInFlight.current || state.status === 'processing') return false
+    requestInFlight.current = true
     dispatch({ type: 'processing' })
     try {
-      const result = await mockAnalysisService.analyzeImage({ image: state.file })
-      dispatch({ type: 'analysis-success', ...result })
+      const preferencesRecord = readPreferencesRecord()
+      const preferences = preferencesRecord.status === 'ok'
+        ? toScanPreferences(preferencesRecord.record.preferences)
+        : { dietaryPreferences: [], allergensToAvoid: [] }
+      const foodLabelData = await analyzeFoodLabel(state.file, preferences)
+      const reviewedIngredients = foodLabelData.ingredients.map((ingredient, index) => ({
+        id: `backend-ingredient-${index}`,
+        value: ingredient.original_name,
+        originalValue: ingredient.original_name,
+        myanmarExplanation: ingredient.myanmar_explanation,
+        source: 'extracted' as const,
+        status: 'extracted' as const,
+      }))
+      const extractedIngredients = reviewedIngredients.map((ingredient) => ({
+        id: ingredient.id,
+        originalName: ingredient.originalValue ?? ingredient.value,
+        status: 'extracted' as const,
+      }))
+      dispatch({
+        type: 'analysis-success',
+        originalExtractedText: '',
+        extractedIngredients,
+        reviewedIngredients,
+        uncertainFragments: foodLabelData.unreadable_fields,
+        foodLabelData,
+      })
       return true
     } catch (error) {
-      dispatch({ type: 'analysis-error', error: error instanceof Error && error.message === 'mock-unreadable-label' ? 'unreadable-label' : 'service-error' })
+      if (error instanceof AnalysisRequestError) {
+        dispatch({
+          type: 'analysis-error',
+          error: error.kind,
+          errorDetails: error.details,
+          retryAfter: error.retryAfter,
+        })
+      } else {
+        dispatch({ type: 'analysis-error', error: 'service-error' })
+      }
       return false
+    } finally {
+      requestInFlight.current = false
     }
   }
 

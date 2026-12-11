@@ -1,3 +1,5 @@
+import type { FoodLabelData } from '../../services/foodLabelTypes'
+
 export type ScanStatus =
   | 'idle'
   | 'image-selected'
@@ -8,6 +10,13 @@ export type ScanStatus =
 
 export type ScanErrorKind =
   | 'invalid-image'
+  | 'file-too-large'
+  | 'api-config'
+  | 'validation-error'
+  | 'rate-limit'
+  | 'analysis-failure'
+  | 'backend-config'
+  | 'network-error'
   | 'corrupt-image'
   | 'unreadable-label'
   | 'partial-extraction'
@@ -30,6 +39,7 @@ export interface ReviewedIngredient {
   value: string
   source: 'extracted' | 'user-edited' | 'manual'
   originalValue?: string
+  myanmarExplanation?: string | null
   status: IngredientReviewStatus
 }
 
@@ -43,6 +53,9 @@ export interface ScanState {
   manualInput: string
   uncertainFragments: string[]
   error: ScanErrorKind | null
+  errorDetails: string[]
+  retryAfter: string | null
+  foodLabelData: FoodLabelData | null
   hasUnsavedChanges: boolean
 }
 
@@ -56,6 +69,9 @@ export const createInitialScanState = (): ScanState => ({
   manualInput: '',
   uncertainFragments: [],
   error: null,
+  errorDetails: [],
+  retryAfter: null,
+  foodLabelData: null,
   hasUnsavedChanges: false,
 })
 
@@ -68,8 +84,9 @@ export type ScanAction =
       extractedIngredients: ExtractedIngredient[]
       reviewedIngredients: ReviewedIngredient[]
       uncertainFragments: string[]
+      foodLabelData: FoodLabelData
     }
-  | { type: 'analysis-error'; error: ScanErrorKind }
+  | { type: 'analysis-error'; error: ScanErrorKind; errorDetails?: string[]; retryAfter?: string | null }
   | { type: 'manual-review' }
   | { type: 'update-ingredient'; id: string; value: string }
   | { type: 'set-manual-input'; value: string }
@@ -90,7 +107,7 @@ export const scanReducer = (
         previewUrl: action.previewUrl,
       }
     case 'processing':
-      return { ...state, status: 'processing', error: null }
+      return { ...state, status: 'processing', error: null, errorDetails: [], retryAfter: null }
     case 'analysis-success':
       return {
         ...state,
@@ -99,11 +116,20 @@ export const scanReducer = (
         extractedIngredients: action.extractedIngredients,
         reviewedIngredients: action.reviewedIngredients,
         uncertainFragments: action.uncertainFragments,
+        foodLabelData: action.foodLabelData,
         error: null,
+        errorDetails: [],
+        retryAfter: null,
         hasUnsavedChanges: false,
       }
     case 'analysis-error':
-      return { ...state, status: 'error', error: action.error }
+      return {
+        ...state,
+        status: 'error',
+        error: action.error,
+        errorDetails: action.errorDetails ?? [],
+        retryAfter: action.retryAfter ?? null,
+      }
     case 'manual-review':
       return { ...state, status: 'review', error: null, hasUnsavedChanges: true }
     case 'update-ingredient':
@@ -127,7 +153,7 @@ export const scanReducer = (
     case 'set-results':
       return { ...state, status: 'results', hasUnsavedChanges: false }
     case 'clear-error':
-      return { ...state, error: null, status: 'image-selected' }
+      return { ...state, error: null, errorDetails: [], retryAfter: null, status: 'image-selected' }
     case 'reset':
       return createInitialScanState()
     default:

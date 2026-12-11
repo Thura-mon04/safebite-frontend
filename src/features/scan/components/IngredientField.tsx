@@ -14,10 +14,12 @@ export const IngredientField = ({
   const labelId = useId()
   const statusId = useId()
   const originalId = useId()
+  const explanationId = useId()
   const changed = ingredient.source === 'user-edited'
   const descriptionIds = [
     statusId,
     changed && ingredient.originalValue ? originalId : null,
+    ingredient.myanmarExplanation !== undefined ? explanationId : null,
   ]
     .filter(Boolean)
     .join(' ')
@@ -42,6 +44,12 @@ export const IngredientField = ({
         className="mt-2"
       />
       {changed && ingredient.originalValue && <span id={originalId} className="mt-1 block text-[12px] leading-[18px] text-muted">မူရင်း: {ingredient.originalValue}</span>}
+      {ingredient.myanmarExplanation !== undefined && (
+        <span id={explanationId} className="mt-2 block rounded-input bg-soft-green px-3 py-2 text-[13px] leading-[20px] text-text">
+          <span className="font-semibold">မြန်မာရှင်းလင်းချက်: </span>
+          {ingredient.myanmarExplanation ?? 'မရရှိပါ'}
+        </span>
+      )}
     </label>
   )
 }
