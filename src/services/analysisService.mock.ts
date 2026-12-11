@@ -1,4 +1,4 @@
-import type { AnalysisService } from './analysisService.interface'
+import { AnalysisError, type AnalysisService } from './analysisService.interface'
 import type { ReviewedIngredient } from '../features/scan/scanState'
 
 const getScenario = (): 'success' | 'partial' | 'unreadable' | 'error' => {
@@ -39,8 +39,8 @@ export const mockAnalysisService: AnalysisService = {
     await new Promise((resolve) => window.setTimeout(resolve, 900))
     const scenario = getScenario()
 
-    if (scenario === 'error') throw new Error('mock-service-error')
-    if (scenario === 'unreadable') throw new Error('mock-unreadable-label')
+    if (scenario === 'error') throw new AnalysisError('service-error')
+    if (scenario === 'unreadable') throw new AnalysisError('unreadable-label')
 
     const reviewedIngredients = demoIngredients()
     const partial = scenario === 'partial'
@@ -54,7 +54,6 @@ export const mockAnalysisService: AnalysisService = {
         status: status === 'manual' ? 'uncertain' : status,
       })),
       reviewedIngredients,
-      uncertainFragments: partial ? ['[နမူနာ မသေချာသောစာသား]'] : [],
     }
   },
 }

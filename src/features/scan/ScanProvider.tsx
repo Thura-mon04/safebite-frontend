@@ -1,12 +1,21 @@
-import { useEffect, useReducer, type ReactNode } from 'react'
+import { useEffect, useReducer, useRef, type ReactNode } from 'react'
 import { validateAndPrepareImage } from '../../lib/image'
+import { readPreferencesRecord } from '../../lib/storage'
+import { AnalysisError } from '../../services/analysisService.interface'
+import { createHttpAnalysisService } from '../../services/analysisService.http'
 import { mockAnalysisService } from '../../services/analysisService.mock'
 import type { ScanErrorKind } from './scanState'
 import { createInitialScanState, scanReducer } from './scanState'
 import { ScanContext, type ScanContextValue } from './scanContext'
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim()
+const analysisService = apiBaseUrl ? createHttpAnalysisService(apiBaseUrl) : mockAnalysisService
+
 export const ScanProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(scanReducer, undefined, createInitialScanState)
+  const activeAnalysis = useRef<AbortController | null>(null)
+
+  useEffect(() => () => activeAnalysis.current?.abort(), [])
 
   useEffect(() => {
     return () => {
@@ -31,19 +40,39 @@ export const ScanProvider = ({ children }: { children: ReactNode }) => {
   }
 
   const analyze = async (): Promise<boolean> => {
-    if (!state.file) return false
+    if (!state.file || activeAnalysis.current) return false
+
+    const request = new AbortController()
+    activeAnalysis.current = request
+    const stored = readPreferencesRecord()
+    const preferences = stored.status === 'ok' ? stored.record.preferences : undefined
+
     dispatch({ type: 'processing' })
     try {
-      const result = await mockAnalysisService.analyzeImage({ image: state.file })
-      dispatch({ type: 'analysis-success', ...result })
+      const result = await analysisService.analyzeImage({
+        image: state.file,
+        preferences,
+        signal: request.signal,
+      })
+      if (request.signal.aborted) return false
+      dispatch({ type: 'analysis-success', result })
       return true
     } catch (error) {
-      dispatch({ type: 'analysis-error', error: error instanceof Error && error.message === 'mock-unreadable-label' ? 'unreadable-label' : 'service-error' })
+      if (!request.signal.aborted) {
+        dispatch({
+          type: 'analysis-error',
+          error: error instanceof AnalysisError ? error.kind : 'service-error',
+        })
+      }
       return false
+    } finally {
+      if (activeAnalysis.current === request) activeAnalysis.current = null
     }
   }
 
   const resetScan = () => {
+    activeAnalysis.current?.abort()
+    activeAnalysis.current = null
     if (state.previewUrl) URL.revokeObjectURL(state.previewUrl)
     dispatch({ type: 'reset' })
   }

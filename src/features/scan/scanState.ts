@@ -1,3 +1,5 @@
+import type { AnalysisResult } from '../../services/analysisService.interface'
+
 export type ScanStatus =
   | 'idle'
   | 'image-selected'
@@ -10,7 +12,10 @@ export type ScanErrorKind =
   | 'invalid-image'
   | 'corrupt-image'
   | 'unreadable-label'
-  | 'partial-extraction'
+  | 'network-error'
+  | 'quota-error'
+  | 'upload-rejected'
+  | 'preferences-rejected'
   | 'service-error'
 
 export type IngredientReviewStatus =
@@ -30,31 +35,32 @@ export interface ReviewedIngredient {
   value: string
   source: 'extracted' | 'user-edited' | 'manual'
   originalValue?: string
+  myanmarExplanation?: string | null
   status: IngredientReviewStatus
 }
 
 export interface ScanState {
   status: ScanStatus
+  analysis: Pick<AnalysisResult, 'source' | 'coverage' | 'label'> | null
   file: File | null
   previewUrl: string | null
   originalExtractedText: string
   extractedIngredients: ExtractedIngredient[]
   reviewedIngredients: ReviewedIngredient[]
   manualInput: string
-  uncertainFragments: string[]
   error: ScanErrorKind | null
   hasUnsavedChanges: boolean
 }
 
 export const createInitialScanState = (): ScanState => ({
   status: 'idle',
+  analysis: null,
   file: null,
   previewUrl: null,
   originalExtractedText: '',
   extractedIngredients: [],
   reviewedIngredients: [],
   manualInput: '',
-  uncertainFragments: [],
   error: null,
   hasUnsavedChanges: false,
 })
@@ -62,13 +68,7 @@ export const createInitialScanState = (): ScanState => ({
 export type ScanAction =
   | { type: 'image-ready'; file: File; previewUrl: string }
   | { type: 'processing' }
-  | {
-      type: 'analysis-success'
-      originalExtractedText: string
-      extractedIngredients: ExtractedIngredient[]
-      reviewedIngredients: ReviewedIngredient[]
-      uncertainFragments: string[]
-    }
+  | { type: 'analysis-success'; result: AnalysisResult }
   | { type: 'analysis-error'; error: ScanErrorKind }
   | { type: 'manual-review' }
   | { type: 'update-ingredient'; id: string; value: string }
@@ -91,17 +91,19 @@ export const scanReducer = (
       }
     case 'processing':
       return { ...state, status: 'processing', error: null }
-    case 'analysis-success':
+    case 'analysis-success': {
+      const { source, coverage, label, originalExtractedText, extractedIngredients, reviewedIngredients } = action.result
       return {
         ...state,
         status: 'review',
-        originalExtractedText: action.originalExtractedText,
-        extractedIngredients: action.extractedIngredients,
-        reviewedIngredients: action.reviewedIngredients,
-        uncertainFragments: action.uncertainFragments,
+        analysis: { source, coverage, label },
+        originalExtractedText,
+        extractedIngredients,
+        reviewedIngredients,
         error: null,
         hasUnsavedChanges: false,
       }
+    }
     case 'analysis-error':
       return { ...state, status: 'error', error: action.error }
     case 'manual-review':

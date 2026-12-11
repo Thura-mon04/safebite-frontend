@@ -1,22 +1,49 @@
+import type { PreferencesState } from '../features/preferences/preferencesState'
 import type {
   ExtractedIngredient,
   ReviewedIngredient,
   ScanErrorKind,
 } from '../features/scan/scanState'
 
+export const NUTRITION_FIELDS = {
+  calories: 'ကယ်လိုရီ',
+  total_fat: 'စုစုပေါင်း အဆီ',
+  saturated_fat: 'ပြည့်ဝဆီ',
+  trans_fat: 'ထရန်စ်အဆီ',
+  cholesterol: 'ကိုလက်စထရော',
+  sodium: 'ဆိုဒီယမ်',
+  total_carbohydrates: 'စုစုပေါင်း ကာဗိုဟိုက်ဒရိတ်',
+  dietary_fiber: 'အမျှင်ဓာတ်',
+  total_sugars: 'စုစုပေါင်း သကြား',
+  added_sugars: 'ထည့်ထားသော သကြား',
+  protein: 'ပရိုတင်း',
+}
+
+export interface LabelDetails {
+  productName: string | null
+  brand: string | null
+  servingSize: string | null
+  servingsPerContainer: string | null
+  countryOfOrigin: string | null
+  allergens: string[]
+  additives: string[]
+  nutrition: Partial<Record<keyof typeof NUTRITION_FIELDS, string | null>>
+  healthConcerns: { message: string; evidence: string[] }[]
+}
+
 export interface AnalysisResult {
-  source: 'mock-demo'
-  coverage: 'complete' | 'partial' | 'unreadable'
+  source: 'mock-demo' | 'laravel'
+  coverage: 'complete' | 'partial'
+  label?: LabelDetails
   originalExtractedText: string
   extractedIngredients: ExtractedIngredient[]
   reviewedIngredients: ReviewedIngredient[]
-  uncertainFragments: string[]
 }
 
 export interface AnalysisInput {
   image: File
-  reviewedIngredients?: ReviewedIngredient[]
-  manualText?: string
+  preferences?: PreferencesState
+  signal?: AbortSignal
 }
 
 export interface AnalysisService {
@@ -25,5 +52,11 @@ export interface AnalysisService {
 
 export type AnalysisFailure = Extract<
   ScanErrorKind,
-  'unreadable-label' | 'service-error'
+  'unreadable-label' | 'network-error' | 'quota-error' | 'service-error' | 'upload-rejected' | 'preferences-rejected'
 >
+
+export class AnalysisError extends Error {
+  constructor(public readonly kind: AnalysisFailure) {
+    super(kind)
+  }
+}
