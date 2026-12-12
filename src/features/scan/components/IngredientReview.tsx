@@ -6,6 +6,10 @@ interface IngredientReviewProps {
   onChange: (id: string, value: string) => void;
 }
 
+/**
+ * Editable ingredient list on the paper canvas. Each row is a white field
+ * separated by space, not a nested card, so the page keeps one flat rhythm.
+ */
 export const IngredientReview = ({
   ingredients,
   onChange,
@@ -13,21 +17,18 @@ export const IngredientReview = ({
   return (
     <section
       aria-labelledby="ingredients-title"
-      className="rounded-card border border-border bg-surface p-5 sm:p-6"
+      className="border-t border-text/10 pt-5"
     >
-      <div>
-        <p className="text-[13px] font-semibold text-primary">သင်ပြင်နိုင်ပါတယ်</p>
-        <h2
-          id="ingredients-title"
-          className="mt-1 text-[20px] leading-7 font-bold text-text"
-        >
-          ပါဝင်ပစ္စည်းများ
-        </h2>
-        <p className="mt-2 text-[14px] leading-5.5 text-muted">
-          မသေချာတာရှိရင် ပြင်ဆင်နိုင်ပါတယ်။ သင်ပြင်ထားတာကို မဖျက်ပါ။
-        </p>
-      </div>
-      <div className="mt-5 space-y-3">
+      <h2
+        id="ingredients-title"
+        className="text-[13px] leading-5 font-semibold text-text/80"
+      >
+        ပါဝင်ပစ္စည်းများ
+      </h2>
+      <p className="mt-1 text-[13px] leading-5 text-muted">
+        မသေချာတာရှိရင် ပြင်ဆင်နိုင်ပါတယ်။ သင်ပြင်ထားတာကို မဖျက်ပါ။
+      </p>
+      <div className="mt-4 space-y-3">
         {ingredients.map((ingredient, index) => (
           <IngredientField
             key={ingredient.id}
