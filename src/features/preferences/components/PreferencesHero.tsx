@@ -9,7 +9,7 @@ export const PreferencesHero = ({ isEditMode }: PreferencesHeroProps) => {
   return (
     <section aria-labelledby="preferences-title">
       <SoftGreenPanel className="p-5 sm:p-7">
-        <p className="inline-flex items-center gap-2 rounded-pill border border-primary/15 bg-surface/85 px-3 py-1.5 text-[13px] font-semibold leading-4.5 text-primary backdrop-blur-sm">
+        <p className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface px-3 py-1.5 text-[13px] font-semibold leading-4.5 text-primary">
           <span
             aria-hidden="true"
             className="h-1.5 w-1.5 rounded-pill bg-food-accent"

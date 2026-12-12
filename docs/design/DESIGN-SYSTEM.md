@@ -21,16 +21,42 @@
 |---|---|---|
 | Primary Green | `#287A55` | Primary actions, links, focus accents |
 | Soft Green | `#EAF5EE` | Selected states, positive supporting surfaces |
-| Background | `#F6F8F3` | App/page background |
-| Surface | `#FFFFFF` | Cards, dialogs, input backgrounds |
+| Mint Surface | `#49CB9D` | Retained Fresh & Friendly brand surface; not the current Home canvas; never an action or status color |
+| Paper | `#F3EADB` | Home canvas only; pair with Text, never small Muted text |
+| Tomato | `#D65A3A` | Decorative Home photo block and step numerals only; never an action or status color |
+| Background | `#F6F8F3` | App/page background behind non-Home screens |
+| Surface | `#FFFFFF` | Cards, dialogs, input backgrounds, photo frames, tab bar |
 | Text | `#26332C` | Main text and headings |
-| Muted | `#66736B` | Supporting text, metadata, instructions |
+| Muted | `#66736B` | Supporting text, metadata, instructions on Background/Surface |
 | Border | `#E5EAE5` | Dividers, card and input borders |
 | Subtle | `#F1F3EF` | Secondary surfaces and skeleton backgrounds |
+| Food Accent | `#C99043` | Decorative Home highlight and tape only; never a safety or analysis signal |
 
 Error, warning, and informational states must remain distinguishable by text,
 icon, and layout—not color alone. Do not introduce a new semantic color without
 design review. Check contrast for every text/background pairing.
+
+Home uses the Paper canvas. Use Text at 80% opacity or higher on Paper (Text at
+80% is about 6.25:1); do not use small Muted text there. Tomato is a flat
+decorative block and step-numeral color only. Food Accent is the flat headline
+highlight and `ဥပမာ` tape only. None of these decorative colors may communicate
+food safety, health, or an analysis result. Green is reserved for the Scan action
+and the scan-frame motif on Home; do not turn the page into a green-dominant
+hero.
+
+Mint Surface is retained for approved brand surfaces, but it is not the current
+Home field. It is a large decorative brand surface, not a button fill or a safety
+status. Use Text (`#26332C`) on it (6.48:1); white on Mint Surface is only
+2.04:1 and must not be used. Secondary text may use Text at 85% opacity or
+higher (about 4.6:1 at 85%); do not fade small text below that. Controls placed
+on the mint field keep the shared focus pattern but use the Text outline color
+so the focus remains visible; controls on Paper use Primary Green.
+
+The full-screen camera and scan preview may use the approved Text color as a
+functional dark backdrop with white controls and white text. This is a camera
+surface, not a new brand surface or a safety signal. Camera controls keep the
+same 44×44px targets and visible focus treatment (white outlines on the dark
+surface).
 
 Approved danger tokens (system errors and destructive-action feedback only —
 never food-safety verdicts or ingredient judgments):
@@ -79,7 +105,8 @@ Myanmar text.
 
 Myanmar copy needs comfortable line height and must not be forced into tight
 single-line layouts. Avoid all-caps transformations and decorative condensed
-fonts.
+fonts. The Home hero may scale from 32/42 at 320px to 40/48 at `md`; this is an
+intentional Home composition exception, not a new type token.
 
 ## 4. Spacing, shape, and layout
 
@@ -90,8 +117,8 @@ to edge.
 
 - Small radius (`rounded-input`, `8px`) for inputs and compact controls.
 - Medium radius (`rounded-card`, `16px`) for cards and primary containers.
-- Large radius (`rounded-panel`, `24px`) for hero surfaces and prominent upload
-  areas, including modal dialog surfaces.
+- Large radius (`rounded-panel`, `24px`) for hero surfaces, camera error panels,
+  and preview sheets, including modal dialog surfaces.
 - Pill radius (`rounded-pill`, `999px`) for chips, status badges, and prominent
   page-level actions (see the button radius rule in §5).
 
@@ -99,7 +126,7 @@ Button radius expresses action role, not decoration. The approved rule is:
 
 | Radius | Applies to |
 |---|---|
-| Pill | Prominent page-level actions, including primary CTAs and their paired secondary actions: Home scan CTA, Home preferences CTAs, Scan "Ingredients ကို ဖတ်မည်", Review "နောက်သို့" and "ရလဒ်ကြည့်မည်", Results "ပြန်ပြင်မည်" and "Scan အသစ်", empty-state CTAs. Also preference chips and status badges. |
+| Pill | Prominent page-level actions, including primary CTAs and their paired secondary actions: center Scan action in the Home tab bar, Preferences save/skip, Scan "Ingredients ကို ဖတ်မည်", Review "နောက်သို့" and "ရလဒ်ကြည့်မည်", Results "ပြန်ပြင်မည်" and "Scan အသစ်", empty-state CTAs. Also preference chips and status badges. |
 | Input (`8px`) | Compact and utility controls: Back (text and icon), Retry, Replace, Cancel, Confirm, other icon actions, inline form actions, sticky action bars, inline confirmation panels, dialogs, and custom-entry controls. |
 
 Peer actions in one page-level action row use the same radius. Keep the
@@ -134,7 +161,31 @@ Touch targets are at least 44×44px.
   action. Error and uncertainty alerts must never imply a successful analysis.
 - **Loading:** Use a spinner or skeleton plus honest named stages. Never show a
   fake percentage or claim work that is not happening.
-- **Navigation:** Keep mobile navigation simple and preserve a clear Back path.
+- **Navigation:** Home carries exactly three destinations: Home, Scan, and
+  Settings. Side-tab labels use English; the center Scan action is a 64px
+  Primary Green circle with a white scan icon and no visible label. Its English
+  accessible name remains `Scan food label`. The rest of the Home copy remains
+  Myanmar-first. The center action sits inside the bar and does not protrude or
+  cut the bar outline. The two side tabs are text-only, and the active side tab
+  uses Text-colored text plus a small Primary Green dot with
+  `aria-current="page"`; inactive side tabs use muted text. The bar is fixed,
+  safe-area aware, uses a solid surface, and never stacks above the preferences
+  Save/Skip bar. The center Scan action is the single scan entry on Home; the
+  hero does not add a second scan CTA. Scan is a focused full-screen camera with
+  a clear Back path; Review and Results keep their in-flow Back path and never
+  show the tab bar.
+- **Home visual:** The Home page uses Paper, not a mint field or a white card
+  sheet. The hero pairs one short Myanmar-first instruction with a real licensed
+  label/pantry photo, a green scan-corner motif, a decorative tomato block, a
+  `ဥပမာ` tape tag, and two overlapping ingredient circles. Keep one image per
+  scan; the circles are not additional upload slots. The three steps are a
+  compact horizontal strip, and the disclaimer is a quiet footnote. Do not add
+  delivery/cart/map patterns, health claims, nutrition dashboards, or generated
+  labels.
+- **Camera view:** Use the approved Text surface for the full-screen camera and
+  preview, white camera controls, a visible framing guide, and a large shutter.
+  Stop camera tracks on capture, close, navigation, and unmount. If camera
+  access fails, show an icon + text error and a gallery fallback.
 
 ### Shared UI primitives
 
@@ -174,12 +225,19 @@ or state model does not match a primitive. Do not re-wrap an existing custom
 control in a primitive only to raise adoption, and never edit a primitive to
 serve one feature. Current intentional custom components:
 
-- `UploadPanel` — dashed upload target with a hidden native file input.
+- `BottomNav` — fixed three-destination Home navigation with an inset 64px Scan
+  circle and text-only side tabs; it is not a general page shell.
+- `CameraView` — full-screen camera surface with framing corners, a shutter,
+  gallery fallback, and camera lifecycle/error handling.
+- `ScanPreview` — photo-first review surface with a white bottom action sheet.
+- `HeroPhoto` — licensed editorial label/pantry photo group with green scan
+  corners, overlapping ingredient circles, and an example marker.
 - `OptionChip` — multi-select toggle with `aria-pressed` and selected states.
 - `AccordionSection` — full-width disclosure header with summary pills.
 - `AnalysisLoading` — named analysis stages plus the illustration animation.
-- `ScanStatus` — compact inline error inside the preview panel (danger tokens
-  and an icon, but inline geometry rather than a full Alert block).
+- `ScanStatus` — compact inline scan error in the camera fallback and preview
+  sheet (danger tokens and an icon, but inline geometry rather than a full Alert
+  block).
 - `SaveErrorAlert` — alert with an inline recovery action in the page flow.
 - `StickyActionBar` and `ClearAllControl` confirmation — compact panel layouts.
 - `SuccessToast` — bottom-center status toast.
@@ -189,7 +247,9 @@ targets.
 
 ## 6. Accessibility and content rules
 
-- Myanmar-first labels and instructions; use plain, respectful language.
+- Myanmar-first body copy, labels, and instructions; use plain, respectful
+  language. The three Home navigation destinations are the approved English
+  exception: `Home`, `Scan`, `Settings`.
 - Every input and button has an accessible name.
 - Preserve logical keyboard order and provide a visible focus state. The
   shared focus pattern is a 2px Primary Green outline with a 2px offset;

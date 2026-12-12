@@ -19,13 +19,14 @@ instead of restating rationale.
 | D3 | Persist dietary preferences in localStorage | Accepted |
 | D4 | Defer scan history from MVP | Accepted |
 | D5 | Fresh & Friendly direction with approved Fresh Green palette and typography | Accepted |
-| D6 | Mock-first service boundary; Laravel API contract remains TBD | Accepted (API details TBD) |
+| D6 | Mock-first service boundary; Laravel analysis contract confirmed | Accepted |
 | D7 | HashRouter as the initial routing choice | Accepted |
 | D8 | Tailwind CSS for styling | Accepted |
 | D9 | Feature branches and PR workflow; no direct pushes to `main` | Accepted |
 | D10 | MVP verification = lint + build + manual QA | Accepted |
 | D11 | Create a junior-friendly `DEVELOPMENT-GUIDE.md` in a later task | Accepted (timing TBD) |
 | D12 | npm as package manager; exact Node version TBD | Accepted (version TBD) |
+| D13 | In-app camera capture (getUserMedia) for one-image scans | Accepted |
 
 ---
 
@@ -106,20 +107,35 @@ instead of restating rationale.
   an implementation detail subject to design review; they must not change the
   approved palette tokens above.
 
-## D6 — Mock-first service boundary
+## D6 — Analysis service boundary and confirmed API contract
 
-- **Status:** Accepted (API details TBD)
-- **Context:** The Laravel backend does not exist. Gemini Free Tier is the
-  *planned* AI provider — **not an implemented integration**. No API contract exists.
-- **Decision:** All analysis flows run against a mock service behind a single
-  interface (planned `src/services/`). The Laravel API contract remains **TBD**.
-- **Rationale:** UI can be built and demoed now; the mock implementation is later
-  swapped for a real one without rewriting UI components.
+- **Status:** Accepted
+- **Updated:** 2026-12-12 (API contract confirmed)
+- **Context:** The UI was built against a mock analysis service while the
+  Laravel backend did not exist. A Laravel analysis endpoint is now available;
+  Gemini Free Tier remains the *planned* AI provider behind that backend — no
+  Gemini call exists in this repository.
+- **Decision:** Keep a single analysis interface (`src/services/`). The UI imports
+  only that boundary. `ScanProvider` selects the HTTP adapter when
+  `VITE_API_BASE_URL` is set and the demo mock otherwise. The confirmed
+  contract is:
+  - `POST {VITE_API_BASE_URL}/api/analyze-food-label`
+  - `multipart/form-data` fields: `image`, `dietary_preferences[]`,
+    `allergens_to_avoid[]`
+  - accepted response: `{ "success": true, "data": { … } }`, where `data`
+    includes `ingredients`, `unreadable_fields`, `nutrition`,
+    `health_concerns`, and the optional label fields parsed by
+    `analysisService.http.ts`
+  - `429` maps to quota, `413`/`422` to upload rejection, and other failures to
+    network/service errors.
+- **Rationale:** UI can swap implementations without component rewrites while
+  keeping the real contract in one adapter.
 - **Implications:** UI components import only the interface; mock fixtures must
-  model all required states (success, partial, unreadable, network, quota, server).
-  **No backend endpoint, payload, or URL may be assumed or invented.**
-- **Open questions:** Laravel endpoint paths, payload/response schema, auth,
-  rate limits — all TBD until the backend exists.
+  model all required states (success, partial, unreadable, network, quota,
+  server). Additional endpoints, payload fields, auth, rate limits, and
+  upload-size limits must not be assumed; extend this contract only with
+  explicit approval. The API key stays server-side.
+- **Open questions:** Auth, rate limits, and server-side upload limits are TBD.
 
 ## D7 — Routing choice
 
@@ -199,6 +215,29 @@ instead of restating rationale.
   be added until the version is verified and approved. Verification is tracked as
   a Phase 0 task in `TASKS.md`.
 
+## D13 — In-app camera capture
+
+- **Status:** Accepted
+- **Recorded:** 2026-12-12
+- **Context:** The MVP originally deferred camera capture (F4). Labels are
+  usually photographed, and the first implementation used a native
+  file-capture input; product direction requires an in-app camera rather than
+  a file picker.
+- **Decision:** Add an in-app camera viewfinder on the scanner using
+  `navigator.mediaDevices.getUserMedia` with an environment-facing video
+  stream. A shutter button draws the current frame to a canvas and sends the
+  resulting JPEG `File` through the existing single-image validation, preview,
+  and analysis path. The gallery input remains available as a fallback.
+- **Rationale:** Keeps the user in SafeBite while framing the label; captured
+  files reuse the existing scan state machine and service boundary; the gallery
+  remains a reliable fallback.
+- **Implications:** Camera access requires a secure context (HTTPS in
+  production; `localhost` in development) and user permission. Permission
+  denied, missing camera, busy camera, and unsupported-browser states explain
+  the problem in Myanmar and fall back to the gallery. The media stream is
+  stopped on close, capture, and unmount. One image per scan still holds (D2).
+  Supersedes future task F4.
+
 ---
 
 ## Important qualifications
@@ -206,8 +245,9 @@ instead of restating rationale.
 1. **The Fresh & Friendly direction, Fresh Green palette, and typography are
    approved (D5).** The exact tokens and font choices are recorded in D5 and
    `docs/design/DESIGN-SYSTEM.md`.
-2. **The Laravel backend and API contract do not exist** (D6). Never assume or
-   invent endpoints, payloads, or URLs.
+2. **The Laravel analysis contract is confirmed for one endpoint** (D6).
+   Additional endpoints, payload fields, auth, and upload-size limits remain
+   TBD; never assume or invent them.
 3. **Node version must remain TBD** (D12) until verified and agreed.
 4. **Gemini Free Tier is the planned AI provider, not an implemented
    integration.** No Gemini call exists in the codebase, and an API key must
@@ -224,7 +264,7 @@ instead of restating rationale.
 | Q1 | Exact semantic danger/success/warning treatments | Design token & branding tasks | D5 |
 | Q2 | Typography scale application and Myanmar readability QA | DESIGN-SYSTEM.md | D5 |
 | Q3 | Exact Node version (verify `node -v`, then agree) | Setup docs / `.nvmrc` | D12 |
-| Q4 | Laravel endpoint, payload, response schema | Real integration (Future) | D6 |
+| Q4 | ~~Laravel endpoint, payload, response schema~~ — **resolved 2026-12-12**, see D6 | — | D6 |
 | Q5 | `lang` attribute value and any bilingual labels | Branding / UI copy | D1 |
 | Q6 | Stored-preferences schema/version key | Preferences implementation | D3 |
 | Q7 | Whether to add an automated lint/test CI gate | Deploy config change | D9, D10 |

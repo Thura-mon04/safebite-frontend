@@ -22,12 +22,20 @@
   /* Approved SafeBite colors (Fresh Green) */
   --sb-primary: #287a55;
   --sb-soft-green: #eaf5ee;
+  /* Fresh & Friendly brand mint, retained for approved brand surfaces. It is
+     not the current Home canvas; green stays reserved for the scan action and
+     scan-frame motif. Pair mint with --sb-text (6.48:1), never white. */
+  --sb-mint: #49cb9d;
   --sb-background: #f6f8f3;
   --sb-surface: #ffffff;
   --sb-text: #26332c;
   --sb-muted: #66736b;
   --sb-border: #e5eae5;
   --sb-subtle: #f1f3ef;
+  /* Pantry Paper Home canvas: warm, editorial paper. */
+  --sb-paper: #f3eadb;
+  /* Tomato is a decorative Home accent only; never an action or safety status. */
+  --sb-tomato: #d65a3a;
   /* Approved warm food accent: decorative only, never safety status. */
   --sb-food-accent: #c99043;
   /* Approved danger tokens (C-1): system errors and destructive-action
@@ -63,12 +71,15 @@
   /* SafeBite utility names — existing classes keep working unchanged */
   --color-primary: var(--sb-primary);
   --color-soft-green: var(--sb-soft-green);
+  --color-mint: var(--sb-mint);
   --color-background: var(--sb-background);
   --color-surface: var(--sb-surface);
   --color-text: var(--sb-text);
   --color-muted: var(--sb-muted); /* secondary TEXT — see muted rule above */
   --color-border: var(--sb-border);
   --color-subtle: var(--sb-subtle); /* muted SURFACE */
+  --color-paper: var(--sb-paper);
+  --color-tomato: var(--sb-tomato);
   --color-food-accent: var(--sb-food-accent);
   /* Approved danger utilities (C-1) — system errors/destructive only (C-2) */
   --color-danger: var(--sb-danger);
