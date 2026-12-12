@@ -24,10 +24,14 @@ new scan; do not add scan history or account UI in MVP.
 
 ### Scanner Upload
 
-Accept exactly one image. Provide a prominent **Choose Image** action and a
-clear supported-format note: JPG, JPEG, and PNG. Camera capture and multi-image
-selection are outside this MVP specification. Validation feedback must be near
-the control and written in Myanmar.
+Accept exactly one image. Provide a **Take Photo** action that opens an in-app
+camera viewfinder and a **Choose Image** action for files. The camera requests
+device access, shows a live preview, and captures one frame as the scan image;
+closing or capturing stops the camera. If camera access is unsupported, denied,
+or unavailable (including an insecure context), explain the problem in Myanmar
+and fall back to Choose Image. Multi-image selection remains outside this MVP
+specification. Show a clear supported-format note (JPG, JPEG, PNG). Validation
+feedback must be near the controls and written in Myanmar.
 
 ### Image Preview
 
@@ -88,7 +92,7 @@ error by itself and uses `Not available` in the result table.
 |---|---|---|---|---|
 | DS-01 | P0 | Implement Design System V1 tokens, type, spacing, radius, and components | Screens use approved tokens, responsive layout, Myanmar typography, and 44px touch targets | Junior developer |
 | DS-02 | P0 | Implement Preferences Setup and local persistence boundary | Preferences are editable, accessible, and persist locally without accounts | Junior developer |
-| DS-03 | P0 | Implement Home, Upload, and Preview flow | One image only; supported formats are clear; replace/analyze/back behavior matches this spec | Junior developer |
+| DS-03 | P0 | Implement Home, Upload, and Preview flow | One image only; camera and gallery inputs; supported formats are clear; replace/analyze/back behavior matches this spec | Junior developer |
 | DS-04 | P0 | Implement Loading and Result states | Honest stage feedback; summary, original names, Myanmar explanations, matching, nutrition, and disclaimer render correctly | Junior developer |
 | DS-05 | P0 | Implement all incomplete/error states | Partial, unreadable, network, quota, and server states are distinct, safe, and recoverable | Junior developer |
 | DS-06 | P1 | Verify responsive and accessible behavior | 320/375/768/1024px checks pass; keyboard focus, live updates, contrast, and reduced motion are addressed | Junior developer |

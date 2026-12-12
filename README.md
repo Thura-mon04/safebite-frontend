@@ -19,7 +19,7 @@ AI output must not be treated as a guarantee that a product is safe to consume.
 
 ## MVP flow
 
-Preferences Setup → Home → Upload Label Image → Preview → Analyze → Result
+Preferences Setup → Home → Take or Upload Label Image → Preview → Analyze → Result
 
 The MVP supports one image per scan. Results may be complete or partial/uncertain.
 Unreadable labels, network failures, API quota failures, and server failures must
@@ -30,7 +30,7 @@ provide clear explanations and retry or re-upload guidance.
 Included:
 
 - Local dietary preferences.
-- Single-image upload.
+- Single-image camera capture or upload.
 - Image preview and replacement.
 - Ingredient analysis with Myanmar explanations.
 - Informational dietary-preference matching.
@@ -58,14 +58,15 @@ Not included in MVP:
 
 ## Current technical status
 
-- Frontend: React + Vite.
+- Frontend: React + Vite + Tailwind CSS.
 - Package manager: npm.
-- Styling: the current repository uses its existing CSS implementation. Tailwind
-  is an approved future direction but is not installed or configured yet.
-- Analysis: the approved architecture is a mock-first service boundary; the
-  current repository does not yet contain the backend integration.
-- Backend: Laravel integration is not implemented.
-- API contract: TBD.
+- Analysis: the UI uses the mock-first service boundary. When
+  `VITE_API_BASE_URL` is configured, scans are sent to the Laravel analysis API;
+  otherwise the built-in demo mock is used.
+- Backend: the Laravel analysis integration is implemented in
+  `src/services/analysisService.http.ts`.
+- API contract: `POST /api/analyze-food-label` (multipart) as implemented in
+  that adapter; see `docs/engineering/DECISIONS.md` (D6).
 
 ## Prerequisites and setup
 
@@ -78,6 +79,20 @@ Install dependencies from the lockfile:
 ```bash
 npm ci
 ```
+
+Create a local environment file for the analysis API:
+
+```bash
+cp .env.example .env.local
+```
+
+Set `VITE_API_BASE_URL` to the Laravel backend origin. Vite embeds this value at
+build time, so restart the dev server or rebuild after changing it. Leave it
+empty to use the demo mock service.
+
+The in-app camera uses `getUserMedia`, so production must be served over HTTPS;
+`localhost` works for development. If camera access is unavailable, the gallery
+fallback remains available.
 
 Start the development server:
 

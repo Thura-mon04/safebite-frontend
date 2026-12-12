@@ -17,9 +17,9 @@ may only be marked `Done` when it is genuinely completed **and verified**
 
 ## MVP constraints reflected in this board
 
-- Frontend-only repository; **the Laravel backend does not exist** — mock data/services until integration (D6).
+- Frontend-only repository; the Laravel analysis API is consumed through the HTTP service adapter when `VITE_API_BASE_URL` is configured, with mock data otherwise (D6).
 - **The Gemini API key must never be exposed in the Vite frontend** — Gemini runs server-side, post-MVP (planned, not implemented).
-- Image **upload** is the primary input; **camera capture is not an MVP priority**.
+- Image **capture and upload** are supported; camera capture uses an in-app `getUserMedia` viewfinder with a gallery fallback (D13).
 - **One image per scan** (D2).
 - Screens: dietary preferences · home/scanner · image preview · loading · results · personalized warnings/nutrition when available.
 - **Dedicated unreadable-label error UI** required.
@@ -80,8 +80,9 @@ may only be marked `Done` when it is genuinely completed **and verified**
 |---|---|---|---|---|---|
 | T4.1 | `src/lib/image.js` — validation + object-URL lifecycle | P0 | Not Started | T1.6, D2 | Type/size validation with clear Myanmar error messages; `createObjectURL`/`revokeObjectURL` on replace/unmount; strictly one image |
 | T4.2 | `ScanProvider` state machine | P0 | Not Started | T2.5, D2 | States `idle → image-selected → analyzing → result \| error`; single image held; full reset between scans; lint + build pass |
-| T4.3 | Home / scanner screen (upload only) | P0 | Not Started | T2.6, T4.1, D4 | `<input type="file" accept="image/*">` (no `capture`); validation feedback; empty state with upload CTA (no history per D4); informational disclaimer placement per UX-FLOWS; works at 320px |
+| T4.3 | Scanner screen — in-app camera capture and upload | P0 | In Progress | T2.6, T4.1, D4, D13 | In-app camera viewfinder (`getUserMedia`) plus gallery input; permission-denied and unsupported states fall back to gallery; JPEG/PNG validation feedback; single image only; empty state with both actions (no history per D4); informational disclaimer placement per UX-FLOWS; works at 320px |
 | T4.4 | Image preview + replace screen | P0 | Not Started | T4.3 | Preview selected image; "choose another image" and "analyze" actions; safe back navigation; object URL revoked correctly |
+| T4.5 | In-app camera capture via `getUserMedia` | P0 | In Progress | T4.1, D13 | Live viewfinder opens on mobile and desktop; canvas capture produces a JPEG through the existing scan path; permission denied/unsupported/insecure-context states show Myanmar guidance with gallery fallback; stream stops on close, capture, and unmount; lint + build pass; real-device QA recorded |
 
 ## Phase 5 — Mock analysis service and result experience
 
@@ -118,26 +119,27 @@ may only be marked `Done` when it is genuinely completed **and verified**
 | F1 | Laravel backend + real API contract | P2 | Not Started | Q4, D6 | Contract explicitly approved first; http service wired through the swap point; **no UI component rewrite** |
 | F2 | Real Gemini integration (server-side) | P2 | Not Started | F1 | API key lives **only** on the server — never in the Vite frontend; quota/error behavior verified against the real API |
 | F3 | Automated tests (vitest + testing-library, Playwright, axe) | P2 | Not Started | T6.8, D10 evolution | Runner installed with approval; core-flow tests green in CI |
-| F4 | Camera capture input | P2 | Not Started | T4.1 | Permission-denied fallback to upload; not part of MVP |
 | F5 | Scan history (local → server) | P2 | Not Started | D4 reversal approval, F1 | Scope approved before start; CRUD per approved design |
 | F6 | Accounts & cloud sync of preferences | P2 | Not Started | F1, D3 evolution | Migration path from localStorage without data loss |
 | F7 | Automated lint/test gate before deploy | P2 | Not Started | Q7, deploy-config approval | Workflow gates merge; deploy behavior otherwise unchanged |
+
+> Camera capture (former F4) moved to MVP as T4.5 (D13).
 
 ---
 
 ## Status summary
 
-| Phase | Total | Done | Blocked | Not Started |
-|---|---|---|---|---|
-| Phase 0 — Environment | 2 | 0 | 0 | 2 |
-| Phase 1 — Documentation | 10 | **2** (T1.1, T1.2) | 0 | 8 |
-| Phase 2 — Shell & UI | 7 | 0 | 0 | 7 |
-| Phase 3 — Preferences | 4 | 0 | 0 | 4 |
-| Phase 4 — Scanner | 4 | 0 | 0 | 4 |
-| Phase 5 — Mock analysis & results | 9 | 0 | 0 | 9 |
-| Phase 6 — Errors, a11y, QA | 9 | 0 | 0 | 9 |
-| Future | 7 | 0 | 0 | 7 |
-| **Total** | **52** | **2** | **0** | **50** |
+| Phase | Total | Done | In Progress | Blocked | Not Started |
+|---|---|---|---|---|---|
+| Phase 0 — Environment | 2 | 0 | 0 | 0 | 2 |
+| Phase 1 — Documentation | 10 | **2** (T1.1, T1.2) | 0 | 0 | 8 |
+| Phase 2 — Shell & UI | 7 | 0 | 0 | 0 | 7 |
+| Phase 3 — Preferences | 4 | 0 | 0 | 0 | 4 |
+| Phase 4 — Scanner | 5 | 0 | **2** (T4.3, T4.5) | 0 | 3 |
+| Phase 5 — Mock analysis & results | 9 | 0 | 0 | 0 | 9 |
+| Phase 6 — Errors, a11y, QA | 9 | 0 | 0 | 0 | 9 |
+| Future | 6 | 0 | 0 | 0 | 6 |
+| **Total** | **52** | **2** | **2** | **0** | **48** |
 
 **Design status:** The Fresh Green palette and Noto Sans Myanmar + Inter typography
 are approved in `DECISIONS.md`. Q1 remains open for semantic danger/success/warning
