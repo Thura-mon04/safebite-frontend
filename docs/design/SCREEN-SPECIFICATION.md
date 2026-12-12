@@ -16,29 +16,70 @@ and the user can return to edit preferences. Do not present medical claims.
 
 ### Home Screen
 
-Use a minimal logo and settings/preferences control in the header. The hero has
-an illustration, a concise Myanmar-first explanation, and one prominent upload
-CTA. Below it, show a vertical three-step explanation of the flow: upload a
-label, review the analysis, understand the result. Keep the page focused on a
-new scan; do not add scan history or account UI in MVP.
+Use the warm Paper canvas with the full `logo.svg` lockup in a minimal brand
+header. The header sits directly on the paper; do not add a mint field, a white
+content sheet, or a card around the hero. Use dark text on the paper.
+Inside the hero, show one concise Myanmar-first headline and instruction, plus a
+real licensed label/pantry photo group. The primary photo is a 4:5 label example
+with a green scan-corner motif and a visible `ဥပမာ` tape tag. A flat tomato block
+sits behind the photo frame, and two overlapping circular fresh-ingredient
+photos support it. The group is illustrative, not a scan result. The fixed Scan
+destination in the bottom navigation is the single scan action; do not duplicate
+it with a second scan CTA in the hero, and do not stack a separate format/spec
+block under the headline. Keep the instruction at one image per scan and do not
+imply multi-image upload. The photos must not carry an invented ingredient
+translation, nutrition value, or product endorsement.
+Below the hero, use a compact horizontal three-step strip—not a large card:
+take or choose one label photo, read the ingredients, and understand them in
+Myanmar. Keep the labels short. Follow it with the informational disclaimer as a
+quiet footnote, not a bordered card. Keep the page focused on a new scan; do not
+add scan history or account UI in MVP. Do not add nutrition scores, daily
+tracking, meal suggestions, or safety verdicts.
 
-### Scanner Upload
+### Home navigation
 
-Accept exactly one image. Provide a **Take Photo** action that opens an in-app
-camera viewfinder and a **Choose Image** action for files. The camera requests
-device access, shows a live preview, and captures one frame as the scan image;
-closing or capturing stops the camera. If camera access is unsupported, denied,
-or unavailable (including an insecure context), explain the problem in Myanmar
-and fall back to Choose Image. Multi-image selection remains outside this MVP
-specification. Show a clear supported-format note (JPG, JPEG, PNG). Validation
-feedback must be near the controls and written in Myanmar.
+Home carries exactly three navigation destinations: **Home** (`/`), **Scan**
+(`/scan`), and **Settings** (`/preferences`). Side-tab labels use English and
+are text-only; the center Scan action is a 64px Primary Green circle with a
+white scan icon and no visible label. Its English accessible name remains
+`Scan food label`. The rest of the Home copy remains Myanmar-first. The center
+action sits inside the bar and does not protrude or break the bar outline. The
+active side tab uses Text-colored text plus a small Primary Green dot with
+`aria-current="page"`; inactive side tabs use muted text. The tab bar is fixed,
+safe-area aware, and every target is at least 44×44px.
+
+The bar renders on Home only in this pass. The center Scan action opens the
+full-screen camera view described below; the camera keeps a clear Back path
+instead of a tab bar. The hero does not repeat this action with a second scan
+button. **Settings** opens the existing preferences form, which keeps its own
+sticky Save/Skip
+actions instead of stacking a second bottom bar. Review and Results never show
+the tab bar. Do not add History, Account, or Favorites destinations in MVP.
+
+### Scanner Camera
+
+Accept exactly one image. The primary scanner is a full-screen, in-app camera
+view, not a native file-capture input. It requests a rear-facing live stream,
+shows a viewfinder and framing corners, and captures one JPEG frame as the scan
+image. Provide a large shutter control, plus clear Back and gallery controls.
+Closing the view, capturing a frame, navigating away, or unmounting stops the
+camera tracks.
+
+If camera access is unsupported, denied, or unavailable (including an insecure
+context), explain the problem in Myanmar and fall back to inspecting/choosing an
+image. Gallery input accepts JPG, JPEG, and PNG only. Multi-image selection
+remains outside this MVP specification. Show a clear supported-format note and
+keep validation feedback in Myanmar near the controls.
 
 ### Image Preview
 
-Show a large preview while preserving the original aspect ratio. Provide
-**Replace Image** and **Analyze Ingredients** actions. Back to Home discards the
-current selection and returns to the empty home flow; the UI should make that
-consequence predictable. Replacing an image also replaces the prior selection.
+After capture or gallery selection, show the selected image large on the dark
+camera surface with a white bottom sheet for the next action. Preserve the
+original aspect ratio. Provide **Replace Image** and **Analyze Ingredients**
+actions. Back to Home triggers the existing unfinished-scan guard so the
+consequence is predictable. Replacing an image returns to the camera and clears
+the prior selection. The white sheet may also surface scan errors and the
+manual-entry option when the label is unreadable.
 
 ### Analysis Loading
 
@@ -92,7 +133,7 @@ error by itself and uses `Not available` in the result table.
 |---|---|---|---|---|
 | DS-01 | P0 | Implement Design System V1 tokens, type, spacing, radius, and components | Screens use approved tokens, responsive layout, Myanmar typography, and 44px touch targets | Junior developer |
 | DS-02 | P0 | Implement Preferences Setup and local persistence boundary | Preferences are editable, accessible, and persist locally without accounts | Junior developer |
-| DS-03 | P0 | Implement Home, Upload, and Preview flow | One image only; camera and gallery inputs; supported formats are clear; replace/analyze/back behavior matches this spec | Junior developer |
+| DS-03 | P0 | Implement Home, Scanner Camera, and Preview flow | One image only; camera-first full-screen view with gallery fallback; supported formats are clear; three Home destinations; replace/analyze/back behavior matches this spec | Junior developer |
 | DS-04 | P0 | Implement Loading and Result states | Honest stage feedback; summary, original names, Myanmar explanations, matching, nutrition, and disclaimer render correctly | Junior developer |
 | DS-05 | P0 | Implement all incomplete/error states | Partial, unreadable, network, quota, and server states are distinct, safe, and recoverable | Junior developer |
 | DS-06 | P1 | Verify responsive and accessible behavior | 320/375/768/1024px checks pass; keyboard focus, live updates, contrast, and reduced motion are addressed | Junior developer |
