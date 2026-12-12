@@ -15,8 +15,7 @@ interface FlowHeaderProps {
 
 /**
  * Shared back/title header for the Scan → Review → Results flow.
- * The back control is a utility action, so it keeps the approved input radius
- * (the Home preferences pill is a separate, approved header CTA).
+ * The back control is a utility action, so it keeps the approved input radius.
  */
 export const FlowHeader = ({
   title,
@@ -52,7 +51,7 @@ interface FlowShellProps extends FlowHeaderProps {
   children: ReactNode;
   /**
    * Vertically centers the content in the space below the header. Use this for
-   * focused single-panel states such as upload and analysis loading; long,
+   * focused single-panel states such as camera errors and analysis loading; long,
    * scrollable flow pages keep the default top alignment.
    */
   centerContent?: boolean;

@@ -14,7 +14,7 @@ export const HowItWorks = () => {
         id="steps-title"
         className="text-[13px] font-semibold leading-5 text-text/80"
       >
-        လုပ်ပုံ
+        အလုပ်လုပ်ပုံ
       </h2>
 
       <ol className="mt-3 grid grid-cols-3 gap-3 sm:gap-5">

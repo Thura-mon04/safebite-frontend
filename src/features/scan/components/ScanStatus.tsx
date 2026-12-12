@@ -6,9 +6,9 @@ import type { ScanErrorKind } from "../scanState";
  *
  * Uses the approved danger tokens (C-1) for system errors and pairs the color
  * with the shared InfoIcon + text (C-2). It intentionally stays an inline block
- * inside the preview panel: the shared Alert's card geometry and icon slot
- * would change this screen's established layout, so only the tokens and the
- * icon rule are applied here.
+ * in the camera fallback and preview sheet: the shared Alert's card geometry and
+ * icon slot would change this screen's established layout, so only the tokens
+ * and the icon rule are applied here.
  */
 export const ScanStatus = ({ error }: { error: ScanErrorKind }) => {
   const copy = {
@@ -17,7 +17,7 @@ export const ScanStatus = ({ error }: { error: ScanErrorKind }) => {
     "unreadable-label": "Label စာသားကို မဖတ်နိုင်ပါ။ ပြန်စမ်းပါ သို့မဟုတ် စာသားကို ကိုယ်တိုင်ထည့်ပါ။",
     "network-error": "စစ်ဆေးပေးသည့် ဝန်ဆောင်မှုကို ချိတ်ဆက်၍ မရပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်စမ်းပါ။",
     "quota-error": "ယာယီ အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပါပြီ။ ခဏစောင့်ပြီးမှ ထပ်စမ်းပါ။",
-    "upload-rejected": "ဒီပုံကို လက်မခံနိုင်ပါ။ JPG၊ JPEG သို့မဟုတ် PNG ပုံဖိုင် (10 MB အထိ) ရွေးပါ။",
+    "upload-rejected": "ဒီပုံကို လက်မခံနိုင်ပါ။ JPG၊ JPEG သို့မဟုတ် PNG ပုံဖိုင်တစ်ခု ရွေးပါ။",
     "preferences-rejected": "ဓာတ်မတည့်သည့် အစားအစာများကို ၂၀ မျိုးအထိသာ ပေးပို့နိုင်ပါသည်။ ရွေးချယ်မှုကို ပြင်ပါ။",
     "service-error": "ခဏတာ ပြဿနာဖြစ်နေပါသည်။ ထပ်စမ်းကြည့်ပါ။",
   }[error];
