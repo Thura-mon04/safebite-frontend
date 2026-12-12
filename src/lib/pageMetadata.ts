@@ -17,7 +17,7 @@ export const PAGE_METADATA = {
     title: 'သင့်အစားအသောက် နှစ်သက်မှုများ — SafeBite',
     description:
       'သင့်အစားအသောက် နှစ်သက်မှုများကို ရွေးချယ်ပြီး SafeBite ကို စတင်အသုံးပြုပါ။',
-    themeColor: '#F6F8F3',
+    themeColor: '#F3EADB',
   },
   scan: {
     title: 'Label ပုံစစ်ဆေးရန် — SafeBite',

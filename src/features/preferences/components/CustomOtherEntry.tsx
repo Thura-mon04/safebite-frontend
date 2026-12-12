@@ -61,7 +61,7 @@ export const CustomOtherEntry = ({
   };
 
   return (
-    <div className="mt-4 rounded-input border border-border bg-background p-3">
+    <div className="mt-4 rounded-input border border-text/15 bg-surface p-3">
       <Label htmlFor={inputId}>{config.label.my}</Label>
       <div className="mt-2 flex flex-wrap gap-2">
         <Input

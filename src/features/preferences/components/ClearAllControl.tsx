@@ -37,7 +37,7 @@ export const ClearAllControl = ({
       <div
         role="group"
         aria-labelledby={titleId}
-        className="rounded-card border border-border bg-surface p-4"
+        className="rounded-card border border-text/15 bg-surface p-4"
       >
         <p
           id={titleId}
@@ -72,7 +72,7 @@ export const ClearAllControl = ({
   }
 
   return (
-    <div className="flex min-h-10 items-center justify-between gap-3 px-1">
+    <div className="flex min-h-10 items-center justify-between gap-3">
       <p className="text-[13px] leading-4.5 text-muted">ရွေးထားသောအရာများ</p>
       {anythingSelected && (
         <Button
@@ -83,7 +83,7 @@ export const ClearAllControl = ({
           onClick={onRequest}
           aria-label="ရွေးချယ်မှုအားလုံးကို ဖျက်ရန်"
           title="ရွေးချယ်မှုအားလုံးကို ဖျက်ရန်"
-          className="text-muted hover:border-danger-border hover:bg-danger-surface hover:text-danger-text"
+          className="border-text/15 text-muted hover:border-danger-border hover:bg-danger-surface hover:text-danger-text"
         >
           <svg
             aria-hidden="true"

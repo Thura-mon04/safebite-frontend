@@ -50,22 +50,15 @@ export const PreferenceOptionsPanel = ({
           />
         )}
       {section.disclaimer && (
-        <aside className="mt-5 rounded-input border border-primary/15 bg-soft-green/45 p-4">
-          <div className="flex items-start gap-2.5">
-            <span
-              aria-hidden="true"
-              className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-pill bg-surface text-primary"
-            >
-              <InfoIcon className="mt-0 h-4 w-4 text-primary" />
-            </span>
-            <div>
-              <p className="text-[14px] leading-5 font-semibold text-text">
-                အထူးသတိပြုရန်
-              </p>
-              <p className="mt-2 text-[13px] leading-5 text-text">
-                {section.disclaimer.my}
-              </p>
-            </div>
+        <aside className="mt-5 flex gap-2.5 border-t border-text/10 pt-4">
+          <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <div className="min-w-0">
+            <p className="text-[13px] leading-5 font-semibold text-text">
+              အထူးသတိပြုရန်
+            </p>
+            <p className="mt-1 text-[13px] leading-5 text-text/80">
+              {section.disclaimer.my}
+            </p>
           </div>
         </aside>
       )}
