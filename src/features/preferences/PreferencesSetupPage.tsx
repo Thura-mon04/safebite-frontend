@@ -23,6 +23,7 @@ import { PreferencesHero } from "./components/PreferencesHero";
 import { ClearAllControl } from "./components/ClearAllControl";
 import { PreferenceOptionsPanel } from "./components/PreferenceOptionsPanel";
 import { PAGE_METADATA, usePageMetadata } from "../../lib/pageMetadata";
+import { InfoIcon } from "../../components/icons/InfoIcon";
 
 const SAVE_SUCCESS_TOAST_MS = 1600;
 
@@ -115,26 +116,26 @@ export const PreferencesSetupPage = () => {
   const actionsLocked = saveStatus === "saving" || saveStatus === "success";
 
   return (
-    <div className="min-h-dvh bg-background text-text">
+    <div className="min-h-dvh bg-paper text-text">
       <main
-        className={`mx-auto w-full max-w-180 px-4 pt-4 sm:px-6 sm:pt-8 ${
+        className={`mx-auto w-full max-w-180 px-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-6 sm:pt-8 ${
           saveStatus === "error" ? "pb-64" : "pb-44"
         }`}
       >
-        <header className="mb-4 flex items-center">
+        <header className="flex items-center">
           <img
             src="/logo.svg"
             alt="SafeBite"
-            width={144}
-            height={40}
-            className="h-9 w-auto sm:h-10"
+            width={1102}
+            height={304}
+            className="h-10 w-auto sm:h-11"
           />
         </header>
 
         <PreferencesHero isEditMode={isEditMode} />
 
         {(anythingSelected || showClearConfirm) && (
-          <div className="mt-4">
+          <div className="mt-5">
             <ClearAllControl
               anythingSelected={anythingSelected}
               confirming={showClearConfirm}
@@ -146,55 +147,73 @@ export const PreferencesSetupPage = () => {
         )}
 
         {/* Four accordion sections, fixed order */}
-        <div className="mt-4 overflow-hidden rounded-panel border border-border bg-surface">
-          <div className="flex items-start justify-between gap-3 border-b border-border bg-background/70 px-5 py-4">
-            <div>
-              <p className="text-[14px] leading-5 font-semibold text-text">
-                သင့်အစားအစာ profile
-              </p>
-              <p className="mt-1 text-[13px] leading-5 text-muted">
-                {isEditMode
-                  ? "သင့်အတွက် အရေးကြီးတာတွေကို ပြန်ရွေးပြီး သိမ်းနိုင်ပါတယ်။"
-                  : "သင့်အတွက် အရေးကြီးတာတွေကို ရွေးပါ။ မရွေးထားတဲ့အပိုင်းတွေကို ကျော်နိုင်ပါတယ်။"}
-              </p>
-            </div>
-            <span className="shrink-0 rounded-pill bg-soft-green px-2.5 py-1 text-[12px] leading-4.5 font-semibold text-primary">
-              ၄ အုပ်စု
-            </span>
-          </div>
-          {PREFERENCE_SECTIONS.map((section, index) => (
-            <AccordionSection
-              key={section.id}
-              section={section}
-              summary={getSectionSummary(state, section.id)}
-              open={openSections.has(section.id)}
-              isLast={index === PREFERENCE_SECTIONS.length - 1}
-              onToggle={() => toggleSection(section.id)}
+        <section
+          aria-labelledby="preference-sections-title"
+          className="mt-7 border-y border-text/10 py-5"
+        >
+          <div className="flex items-baseline justify-between gap-3">
+            <h2
+              id="preference-sections-title"
+              className="text-[13px] leading-5 font-semibold text-text/80"
             >
-              <PreferenceOptionsPanel
+              သင့်အစားအစာ profile
+            </h2>
+            <p className="text-[13px] leading-5 text-muted">၄ အုပ်စု</p>
+          </div>
+          <p className="mt-1 max-w-[46ch] text-[13px] leading-5 text-muted">
+            {isEditMode
+              ? "သင့်အတွက် အရေးကြီးတာတွေကို ပြန်ရွေးပြီး သိမ်းနိုင်ပါတယ်။"
+              : "သင့်အတွက် အရေးကြီးတာတွေကို ရွေးပါ။ မရွေးထားတဲ့အပိုင်းတွေကို ကျော်နိုင်ပါတယ်။"}
+          </p>
+
+          <div className="mt-2">
+            {PREFERENCE_SECTIONS.map((section, index) => (
+              <AccordionSection
+                key={section.id}
                 section={section}
-                state={state}
-                onToggle={(optionId) =>
-                  dispatch({
-                    type: "toggle-option",
-                    sectionId: section.id,
-                    optionId,
-                  })
-                }
-                onAddCustom={(value) =>
-                  dispatch({ type: "add-custom", sectionId: section.id, value })
-                }
-                onRemoveCustom={(value) =>
-                  dispatch({
-                    type: "remove-custom",
-                    sectionId: section.id,
-                    value,
-                  })
-                }
-              />
-            </AccordionSection>
-          ))}
-        </div>
+                summary={getSectionSummary(state, section.id)}
+                number={String(index + 1).padStart(2, "0")}
+                open={openSections.has(section.id)}
+                isLast={index === PREFERENCE_SECTIONS.length - 1}
+                onToggle={() => toggleSection(section.id)}
+              >
+                <PreferenceOptionsPanel
+                  section={section}
+                  state={state}
+                  onToggle={(optionId) =>
+                    dispatch({
+                      type: "toggle-option",
+                      sectionId: section.id,
+                      optionId,
+                    })
+                  }
+                  onAddCustom={(value) =>
+                    dispatch({
+                      type: "add-custom",
+                      sectionId: section.id,
+                      value,
+                    })
+                  }
+                  onRemoveCustom={(value) =>
+                    dispatch({
+                      type: "remove-custom",
+                      sectionId: section.id,
+                      value,
+                    })
+                  }
+                />
+              </AccordionSection>
+            ))}
+          </div>
+        </section>
+
+        <aside aria-label="သိမ်းဆည်းမှု သတိပြုရန်" className="mt-6 flex gap-3">
+          <InfoIcon className="text-primary" />
+          <p className="max-w-[62ch] text-[13px] leading-5 text-text/80">
+            ရွေးချယ်မှုများကို ဤစက်ပစ္စည်းပေါ်တွင်သာ သိမ်းဆည်းပါသည်။
+            အကောင့် မလိုအပ်ပါ။ နောက်မှ ပြန်ပြင်နိုင်ပါသည်။
+          </p>
+        </aside>
       </main>
 
       {/* Sticky bottom actions + save error (always reachable on mobile) */}

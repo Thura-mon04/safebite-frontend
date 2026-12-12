@@ -1,12 +1,12 @@
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { TextIcon } from "@/components/icons/TextIcon";
 
 interface ManualIngredientInputProps {
   value: string;
   onChange: (value: string) => void;
 }
 
+/** Optional manual text entry, kept as a quiet paper section. */
 export const ManualIngredientInput = ({
   value,
   onChange,
@@ -14,27 +14,20 @@ export const ManualIngredientInput = ({
   return (
     <section
       aria-labelledby="manual-input-title"
-      className="rounded-card border border-border bg-surface p-5 sm:p-6"
+      className="border-t border-text/10 pt-5"
     >
-      <div className="flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-pill bg-soft-green text-primary"
-        >
-          <TextIcon />
-        </span>
-        <div>
-          <p className="text-[13px] font-semibold text-primary">မဖတ်ရသေးရင်</p>
-          <h2
-            id="manual-input-title"
-            className="mt-1 text-[20px] leading-7 font-bold text-text"
-          >
-            ဖတ်မရတဲ့စာသားရှိပါသလား။
-          </h2>
-        </div>
-      </div>
-      <p className="mt-3 text-[14px] leading-5.5 text-muted">
-        သင်သိထားတဲ့စာသားကို ထည့်နိုင်ပါတယ်။ ဒီစာသားက သင်ထည့်ထားတာဖြစ်ကြောင်း သီးခြားပြထားပါမယ်။
+      <p className="text-[13px] leading-5 font-semibold text-primary">
+        မဖတ်ရသေးရင်
+      </p>
+      <h2
+        id="manual-input-title"
+        className="mt-1 text-[18px] leading-7 font-bold text-text"
+      >
+        ဖတ်မရတဲ့စာသားရှိပါသလား။
+      </h2>
+      <p className="mt-1 text-[13px] leading-5 text-muted">
+        သင်သိထားတဲ့စာသားကို ထည့်နိုင်ပါတယ်။ ဒီစာသားက သင်ထည့်ထားတာဖြစ်ကြောင်း
+        သီးခြားပြထားပါမယ်။
       </p>
       <Label htmlFor="manual-ingredients" className="sr-only">
         ကိုယ်တိုင်ထည့်သော ပါဝင်ပစ္စည်းစာသား
@@ -45,7 +38,7 @@ export const ManualIngredientInput = ({
         onChange={(event) => onChange(event.target.value)}
         rows={4}
         placeholder="ဥပမာ - label ပေါ်က ဖတ်ရသောစာသား"
-        className="mt-4"
+        className="mt-3 border-text/15 bg-surface"
       />
     </section>
   );
