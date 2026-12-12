@@ -5,18 +5,20 @@ export const ResultStat = ({
 }: {
   value: number;
   label: string;
-  tone: "green" | "subtle" | "background";
+  tone: "primary" | "muted";
 }) => {
-  const surface =
-    tone === "green"
-      ? "bg-soft-green text-primary"
-      : tone === "subtle"
-        ? "bg-subtle text-text"
-        : "bg-background text-text";
   return (
-    <div className={`rounded-input px-2 py-2.5 text-center ${surface}`}>
-      <p className="text-[20px] font-bold leading-7">{value}</p>
-      <p className="mt-0.5 text-[12px] font-semibold leading-4.5">{label}</p>
+    <div className="px-2 text-center">
+      <p
+        className={`text-[22px] leading-7 font-bold tabular-nums ${
+          tone === "primary" ? "text-primary" : "text-text"
+        }`}
+      >
+        {value}
+      </p>
+      <p className="mt-0.5 text-[12px] leading-4.5 font-semibold text-muted">
+        {label}
+      </p>
     </div>
   );
 };

@@ -17,7 +17,7 @@ export const PAGE_METADATA = {
     title: 'သင့်အစားအသောက် နှစ်သက်မှုများ — SafeBite',
     description:
       'သင့်အစားအသောက် နှစ်သက်မှုများကို ရွေးချယ်ပြီး SafeBite ကို စတင်အသုံးပြုပါ။',
-    themeColor: '#F6F8F3',
+    themeColor: '#F3EADB',
   },
   scan: {
     title: 'Label ပုံစစ်ဆေးရန် — SafeBite',
@@ -29,13 +29,13 @@ export const PAGE_METADATA = {
     title: 'ပါဝင်ပစ္စည်း ပြန်စစ်ရန် — SafeBite',
     description:
       'ဖတ်ထားသော ပါဝင်ပစ္စည်းများကို ပြန်စစ်ပြီး မသေချာသည့်အချက်များကို ပြင်ဆင်ပါ။',
-    themeColor: '#F6F8F3',
+    themeColor: '#F3EADB',
   },
   results: {
     title: 'အချက်အလက်ရလဒ် — SafeBite',
     description:
       'ပြန်စစ်ထားသော ပါဝင်ပစ္စည်းများနှင့် မသေချာသေးသည့်အချက်များကို ကြည့်ရှုပါ။',
-    themeColor: '#F6F8F3',
+    themeColor: '#F3EADB',
   },
 } as const
 

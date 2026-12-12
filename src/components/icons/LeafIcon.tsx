@@ -1,4 +1,6 @@
-export const LeafIcon = () => {
+import { cn } from "@/lib/utils";
+
+export const LeafIcon = ({ className }: { className?: string }) => {
   return (
     <svg
       aria-hidden="true"
@@ -6,7 +8,7 @@ export const LeafIcon = () => {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
-      className="h-5 w-5"
+      className={cn("h-5 w-5", className)}
     >
       <path
         strokeLinecap="round"
@@ -16,4 +18,4 @@ export const LeafIcon = () => {
       <path strokeLinecap="round" d="M5 20c2-4 5-6 9-8" />
     </svg>
   );
-}
+};
