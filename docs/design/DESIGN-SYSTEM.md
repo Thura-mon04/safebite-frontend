@@ -22,27 +22,30 @@
 | Primary Green | `#287A55` | Primary actions, links, focus accents |
 | Soft Green | `#EAF5EE` | Selected states, positive supporting surfaces |
 | Mint Surface | `#49CB9D` | Retained Fresh & Friendly brand surface; not the current Home canvas; never an action or status color |
-| Paper | `#F3EADB` | Home canvas only; pair with Text, never small Muted text |
-| Tomato | `#D65A3A` | Decorative Home photo block and step numerals only; never an action or status color |
-| Background | `#F6F8F3` | App/page background behind non-Home screens |
+| Paper | `#F3EADB` | Home, Preferences, and flow-screen canvas; pair with Text, never small Muted text |
+| Tomato | `#D65A3A` | Decorative Home photo block, step numerals, and Preferences hero stack only; never an action or status color |
+| Background | `#F6F8F3` | Supporting app background behind primitives where Paper is not used |
 | Surface | `#FFFFFF` | Cards, dialogs, input backgrounds, photo frames, tab bar |
 | Text | `#26332C` | Main text and headings |
 | Muted | `#66736B` | Supporting text, metadata, instructions on Background/Surface |
 | Border | `#E5EAE5` | Dividers, card and input borders |
 | Subtle | `#F1F3EF` | Secondary surfaces and skeleton backgrounds |
-| Food Accent | `#C99043` | Decorative Home highlight and tape only; never a safety or analysis signal |
+| Food Accent | `#C99043` | Decorative Home highlight/tape, Preferences hero kicker, and preference sticker-tile wash only; never a safety or analysis signal |
 
 Error, warning, and informational states must remain distinguishable by text,
 icon, and layout—not color alone. Do not introduce a new semantic color without
 design review. Check contrast for every text/background pairing.
 
-Home uses the Paper canvas. Use Text at 80% opacity or higher on Paper (Text at
-80% is about 6.25:1); do not use small Muted text there. Tomato is a flat
-decorative block and step-numeral color only. Food Accent is the flat headline
-highlight and `ဥပမာ` tape only. None of these decorative colors may communicate
-food safety, health, or an analysis result. Green is reserved for the Scan action
-and the scan-frame motif on Home; do not turn the page into a green-dominant
-hero.
+Home, Preferences, and the Scan → Review → Results flow use the Paper canvas.
+Use Text at 80% opacity or higher on Paper (Text at 80% is about 6.25:1); do
+not use small Muted text there. Tomato is a flat decorative block, step-numeral
+color, and Preferences hero-stack color only. Food Accent is the flat headline
+highlight, `ဥပမာ` tape, Preferences kicker, and preference sticker-tile wash
+only. None of these decorative
+colors may communicate food safety, health, or an analysis result. On Home,
+green stays reserved for the Scan action and scan-frame motif; do not turn Home
+into a green-dominant hero. On Preferences, green may appear in selected chips,
+primary actions, and focus treatment, but never as a large decorative field.
 
 Mint Surface is retained for approved brand surfaces, but it is not the current
 Home field. It is a large decorative brand surface, not a button fill or a safety
@@ -182,6 +185,30 @@ Touch targets are at least 44×44px.
   compact horizontal strip, and the disclaimer is a quiet footnote. Do not add
   delivery/cart/map patterns, health claims, nutrition dashboards, or generated
   labels.
+- **Preferences visual:** Use a compact Pantry Profile composition on Paper:
+  a short tape-style kicker, a two-line Myanmar-first headline, one instruction,
+  and four always-visible Surface profile cards in one column on mobile and a
+  2×2 grid from `sm` up. Each card carries a custom pantry-sticker icon, the
+  section title, a count and short selected-name preview when populated, a quiet
+  empty state, and an explicit `ရွေးမည်` / `ပြင်မည်` action. The whole card is one
+  button that opens the focused editor; do not use accordions, chevron headers,
+  numbered editorial rows, or full-width hairlines. Keep descriptions inside the
+  editor, not on the summary card.
+
+  The editor is one Radix modal: bottom sheet on mobile, centered dialog from
+  `sm` up. It carries the section description, option chips, custom entry, and
+  the health disclaimer where applicable. Its neutral outline `ပြီးပါပြီ` closes
+  the editor only; the sticky green `သိမ်းမည်` remains the sole local-storage
+  save. Restore focus to the card that opened the sheet. Selected chips use Soft
+  Green, a Primary Green border, a check icon, and `aria-pressed`. Keep a
+  stable-height selection-tally card above the cards with the total count,
+  four group-progress segments and selected-group count from `sm` up, and a
+  clear-all action when populated; the empty and populated states must not
+  change the page layout. Clear-all confirmation is a centered modal, not an
+  inline expansion. Use the custom pantry basket and trash icons, with visible
+  text carrying the meaning. Keep the health disclaimer inside the Health
+  Conditions editor, keep the local-storage note above the actions, and keep
+  Save/Skip in a sticky Surface sheet. Do not add the Home tab bar to this form.
 - **Camera view:** Use the approved Text surface for the full-screen camera and
   preview, white camera controls, a visible framing guide, and a large shutter.
   Stop camera tracks on capture, close, navigation, and unmount. If camera
@@ -232,14 +259,26 @@ serve one feature. Current intentional custom components:
 - `ScanPreview` — photo-first review surface with a white bottom action sheet.
 - `HeroPhoto` — licensed editorial label/pantry photo group with green scan
   corners, overlapping ingredient circles, and an example marker.
-- `OptionChip` — multi-select toggle with `aria-pressed` and selected states.
-- `AccordionSection` — full-width disclosure header with summary pills.
+- `OptionChip` — multi-select toggle with `aria-pressed`; selected chips pair
+  Soft Green, a Primary Green border, and a check icon.
+- `PreferenceProfileCard` — full-card button for one fixed preference group;
+  shows the sticker icon, title, count, selected-name preview or empty state,
+  and opens the focused editor. Not an accordion.
+- `PreferenceEditorDialog` — one Radix modal editor for a preference group;
+  bottom sheet on mobile, centered dialog from `sm` up, with a Done-only close
+  action and a paper body for the chips, custom entry, and disclaimer.
+- `PreferenceStickerIcon` — decorative peanut, fork-and-leaf, sparkle, and heart
+  pantry stickers; the adjacent section title always carries the meaning.
+- `PreferenceSummaryIcon` — decorative pantry basket and trash for the selection
+  tally; the adjacent count, group text, and visible clear action carry meaning.
 - `AnalysisLoading` — named analysis stages plus the illustration animation.
 - `ScanStatus` — compact inline scan error in the camera fallback and preview
   sheet (danger tokens and an icon, but inline geometry rather than a full Alert
   block).
 - `SaveErrorAlert` — alert with an inline recovery action in the page flow.
-- `StickyActionBar` and `ClearAllControl` confirmation — compact panel layouts.
+- `StickyActionBar` — sticky Surface action sheet with safe-area padding.
+- `ClearAllControl` — stable-height selection tally with total count, group
+  progress, and clear-all action; confirmation is a centered modal.
 - `SuccessToast` — bottom-center status toast.
 
 These still use approved tokens, the shared focus pattern, and ≥44×44px touch

@@ -15,13 +15,13 @@ import {
   readPreferencesRecord,
   writePreferencesRecord,
 } from "../../lib/storage";
-import { AccordionSection } from "./components/AccordionSection";
 import { StickyActionBar } from "./components/StickyActionBar";
 import { SuccessToast } from "./components/SuccessToast";
 import { SaveErrorAlert } from "./components/SaveErrorAlert";
 import { PreferencesHero } from "./components/PreferencesHero";
 import { ClearAllControl } from "./components/ClearAllControl";
-import { PreferenceOptionsPanel } from "./components/PreferenceOptionsPanel";
+import { PreferenceEditorDialog } from "./components/PreferenceEditorDialog";
+import { PreferenceProfileCard } from "./components/PreferenceProfileCard";
 import { PAGE_METADATA, usePageMetadata } from "../../lib/pageMetadata";
 import { InfoIcon } from "../../components/icons/InfoIcon";
 
@@ -47,13 +47,15 @@ export const PreferencesSetupPage = () => {
       ? initialRead.record.preferences
       : createInitialState(),
   );
-  const [openSections, setOpenSections] = useState<Set<SectionId>>(
-    () => new Set<SectionId>(["allergies"]),
+  const [activeSectionId, setActiveSectionId] = useState<SectionId | null>(
+    null,
   );
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [showToast, setShowToast] = useState(false);
   const isMountedRef = useRef(false);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const shouldRestoreFocusRef = useRef(false);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -62,16 +64,31 @@ export const PreferencesSetupPage = () => {
     };
   }, []);
 
-  const toggleSection = (sectionId: SectionId) =>
-    setOpenSections((prev) => {
-      const next = new Set(prev);
-      if (next.has(sectionId)) {
-        next.delete(sectionId);
-      } else {
-        next.add(sectionId);
-      }
-      return next;
+  useEffect(() => {
+    if (activeSectionId || !shouldRestoreFocusRef.current) return;
+
+    shouldRestoreFocusRef.current = false;
+    const frame = window.requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
     });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeSectionId]);
+
+  const handleOpenSection = (
+    sectionId: SectionId,
+    trigger: HTMLButtonElement,
+  ) => {
+    lastTriggerRef.current = trigger;
+    setActiveSectionId(sectionId);
+  };
+
+  const handleEditorOpenChange = (open: boolean) => {
+    if (open) return;
+
+    shouldRestoreFocusRef.current = true;
+    setActiveSectionId(null);
+  };
 
   const handleClearAll = () => {
     dispatch({ type: "clear-all" });
@@ -113,6 +130,17 @@ export const PreferencesSetupPage = () => {
   };
 
   const anythingSelected = hasAnySelection(state);
+  const selectedCount = PREFERENCE_SECTIONS.reduce(
+    (total, section) => total + getSectionSummary(state, section.id).count,
+    0,
+  );
+  const selectedSectionIds = PREFERENCE_SECTIONS.filter(
+    (section) => !getSectionSummary(state, section.id).isEmpty,
+  ).map((section) => section.id);
+  const activeSection = activeSectionId
+    ? (PREFERENCE_SECTIONS.find((section) => section.id === activeSectionId) ??
+      null)
+    : null;
   const actionsLocked = saveStatus === "saving" || saveStatus === "success";
 
   return (
@@ -134,84 +162,51 @@ export const PreferencesSetupPage = () => {
 
         <PreferencesHero isEditMode={isEditMode} />
 
-        {(anythingSelected || showClearConfirm) && (
-          <div className="mt-5">
-            <ClearAllControl
-              anythingSelected={anythingSelected}
-              confirming={showClearConfirm}
-              onConfirm={handleClearAll}
-              onCancel={() => setShowClearConfirm(false)}
-              onRequest={() => setShowClearConfirm(true)}
-            />
-          </div>
-        )}
+        <div className="mt-5">
+          <ClearAllControl
+            anythingSelected={anythingSelected}
+            selectedCount={selectedCount}
+            selectedSectionIds={selectedSectionIds}
+            confirming={showClearConfirm}
+            onConfirm={handleClearAll}
+            onCancel={() => setShowClearConfirm(false)}
+            onRequest={() => setShowClearConfirm(true)}
+          />
+        </div>
 
-        {/* Four accordion sections, fixed order */}
-        <section
-          aria-labelledby="preference-sections-title"
-          className="mt-7 border-y border-text/10 py-5"
-        >
-          <div className="flex items-baseline justify-between gap-3">
+        {/* Four always-visible profile cards, fixed order */}
+        <section aria-labelledby="preference-sections-title" className="mt-7">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h2
               id="preference-sections-title"
-              className="text-[13px] leading-5 font-semibold text-text/80"
+              className="text-[16px] leading-6 font-bold text-text"
             >
-              သင့်အစားအစာ profile
+              ရွေးချယ်ရန်
             </h2>
-            <p className="text-[13px] leading-5 text-muted">၄ အုပ်စု</p>
+            <p className="text-[13px] leading-5 text-text/80">
+              ၄ အုပ်စု · မရွေးလည်း ရပါတယ်
+            </p>
           </div>
-          <p className="mt-1 max-w-[46ch] text-[13px] leading-5 text-muted">
-            {isEditMode
-              ? "သင့်အတွက် အရေးကြီးတာတွေကို ပြန်ရွေးပြီး သိမ်းနိုင်ပါတယ်။"
-              : "သင့်အတွက် အရေးကြီးတာတွေကို ရွေးပါ။ မရွေးထားတဲ့အပိုင်းတွေကို ကျော်နိုင်ပါတယ်။"}
-          </p>
 
-          <div className="mt-2">
-            {PREFERENCE_SECTIONS.map((section, index) => (
-              <AccordionSection
+          <div className="mt-3 grid items-stretch gap-3 sm:grid-cols-2">
+            {PREFERENCE_SECTIONS.map((section) => (
+              <PreferenceProfileCard
                 key={section.id}
                 section={section}
                 summary={getSectionSummary(state, section.id)}
-                number={String(index + 1).padStart(2, "0")}
-                open={openSections.has(section.id)}
-                isLast={index === PREFERENCE_SECTIONS.length - 1}
-                onToggle={() => toggleSection(section.id)}
-              >
-                <PreferenceOptionsPanel
-                  section={section}
-                  state={state}
-                  onToggle={(optionId) =>
-                    dispatch({
-                      type: "toggle-option",
-                      sectionId: section.id,
-                      optionId,
-                    })
-                  }
-                  onAddCustom={(value) =>
-                    dispatch({
-                      type: "add-custom",
-                      sectionId: section.id,
-                      value,
-                    })
-                  }
-                  onRemoveCustom={(value) =>
-                    dispatch({
-                      type: "remove-custom",
-                      sectionId: section.id,
-                      value,
-                    })
-                  }
-                />
-              </AccordionSection>
+                onOpen={(trigger) => handleOpenSection(section.id, trigger)}
+              />
             ))}
           </div>
         </section>
 
-        <aside aria-label="သိမ်းဆည်းမှု သတိပြုရန်" className="mt-6 flex gap-3">
-          <InfoIcon className="text-primary" />
+        <aside
+          aria-label="သိမ်းဆည်းမှု သတိပြုရန်"
+          className="mt-6 flex gap-2.5 px-1"
+        >
+          <InfoIcon className="mt-0.5 h-4 w-4 text-text/60" />
           <p className="max-w-[62ch] text-[13px] leading-5 text-text/80">
-            ရွေးချယ်မှုများကို ဤစက်ပစ္စည်းပေါ်တွင်သာ သိမ်းဆည်းပါသည်။
-            အကောင့် မလိုအပ်ပါ။ နောက်မှ ပြန်ပြင်နိုင်ပါသည်။
+            ရွေးချယ်မှုများကို ဤစက်ပစ္စည်းပေါ်တွင်သာ သိမ်းထားပါသည်။
           </p>
         </aside>
       </main>
@@ -231,6 +226,22 @@ export const PreferencesSetupPage = () => {
           onSave={handleSave}
         />
       </div>
+
+      <PreferenceEditorDialog
+        section={activeSection}
+        open={activeSection !== null}
+        state={state}
+        onOpenChange={handleEditorOpenChange}
+        onToggleOption={(sectionId, optionId) =>
+          dispatch({ type: "toggle-option", sectionId, optionId })
+        }
+        onAddCustom={(sectionId, value) =>
+          dispatch({ type: "add-custom", sectionId, value })
+        }
+        onRemoveCustom={(sectionId, value) =>
+          dispatch({ type: "remove-custom", sectionId, value })
+        }
+      />
 
       {showToast && <SuccessToast />}
     </div>

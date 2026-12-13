@@ -50,8 +50,8 @@ export const PreferenceOptionsPanel = ({
           />
         )}
       {section.disclaimer && (
-        <aside className="mt-5 flex gap-2.5 border-t border-text/10 pt-4">
-          <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+        <aside className="mt-4 flex gap-2.5 rounded-card border border-text/10 bg-surface p-3">
+          <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-text/60" />
           <div className="min-w-0">
             <p className="text-[13px] leading-5 font-semibold text-text">
               အထူးသတိပြုရန်

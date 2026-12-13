@@ -14,6 +14,45 @@ equivalent accessible controls. Explain that preferences are saved on this
 device with `localStorage`; no account is required. Continue/save must be clear,
 and the user can return to edit preferences. Do not present medical claims.
 
+Use the Pantry Paper canvas as a compact, friendly profile-card layout rather
+than a newspaper-style list. Keep the brand header, then a short hero with one
+tape-style kicker, a two-line Myanmar-first headline, and one instruction. The
+four fixed preference groups are always-visible Surface summary cards in a
+single column on mobile and a 2×2 grid from `sm` up. Each card has a custom
+pantry-sticker icon, the section title, a selection count, a short selected-name
+preview or quiet empty state, and an explicit `ရွေးမည်` / `ပြင်မည်` action. The
+whole card is one accessible button with `aria-haspopup="dialog"`; do not use
+accordions, chevron headers, numbered editorial rows, or full-width hairline
+lists.
+
+Opening a card launches one focused editor: a bottom sheet on mobile and a
+centered dialog from `sm` up. The editor contains the section description, all
+option chips, custom-entry controls, and the existing health-condition
+disclaimer where applicable. The sheet uses Radix focus trapping, Escape,
+background inertness, and restores focus to the card that opened it. The
+editor's `ပြီးပါပြီ` action only closes the editor; the sticky `သိမ်းမည်`
+action remains the only local-storage save. Changes update the draft immediately
+while the editor is open.
+
+Keep a compact selection-tally card above the cards in both empty and populated
+states. It shows the total selected count and, from `sm` up, four group-progress
+segments with a selected-group count; it shows a clear-all action when something
+is selected. Reserve its height so selecting the first preference never moves
+the cards. The tally uses the custom pantry basket and trash icons; the count,
+progress text, and visible `ဖျက်မည်` label carry the meaning. Clear-all
+confirmation is a centered Radix modal with its destructive action paired with
+icon and text, so confirming or cancelling does not push the page. Selected chips
+use a Soft Green fill, Primary Green border, a check icon, and `aria-pressed`;
+color alone must never communicate selection. Keep the health disclaimer inside the Health
+Conditions editor and keep the one-line local-storage note above the sticky
+actions.
+
+Save and Skip remain in a sticky Surface sheet with a rounded top edge and
+safe-area padding. Do not add the Home bottom navigation to this screen; the
+form's Save/Skip bar is its only bottom action surface. All existing option
+labels, English secondary names, custom-entry behavior, local persistence, and
+medical-safety boundaries stay unchanged.
+
 ### Home Screen
 
 Use the warm Paper canvas with the full `logo.svg` lockup in a minimal brand
