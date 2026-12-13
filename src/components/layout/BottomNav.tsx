@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { HomeIcon } from "@/components/icons/HomeIcon";
-import { SettingsIcon } from "@/components/icons/SettingsIcon";
 import { ScanIcon } from "@/components/icons/ScanIcon";
+import { SlidersIcon } from "@/components/icons/SlidersIcon";
 import { cn } from "@/lib/utils";
 
 type NavTabProps = {
@@ -19,7 +19,7 @@ const NavTab = ({ to, active, label, icon }: NavTabProps) => {
       aria-label={label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex min-w-0 items-center justify-center rounded-pill py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        "flex min-h-11 min-w-0 items-center justify-center rounded-pill py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         active ? "text-primary" : "text-muted hover:text-text",
       )}
     >
@@ -70,7 +70,7 @@ export const BottomNav = () => {
           to="/preferences"
           active={pathname === "/preferences"}
           label="Settings"
-          icon={<SettingsIcon />}
+          icon={<SlidersIcon />}
         />
       </div>
     </nav>
