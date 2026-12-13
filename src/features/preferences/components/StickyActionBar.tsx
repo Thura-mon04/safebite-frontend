@@ -9,11 +9,11 @@ interface StickyActionBarProps {
 }
 
 /**
- * Sticky bottom action bar: Skip (secondary) + Save (primary), side by side.
- * It sits on the paper canvas with a hairline top edge, so it reads as part of
- * the page instead of a second white sheet. Safe-area aware; content padding
- * must account for it. Both actions are locked while saving to prevent repeated
- * submissions and accidental loss of the in-progress draft.
+ * Sticky bottom action sheet: Skip (secondary) + Save (primary), side by side.
+ * A solid Surface sheet with a rounded top edge separates the actions from the
+ * Paper page. Safe-area aware; content padding must account for its height.
+ * Both actions are locked while saving to prevent repeated submissions and
+ * accidental loss of the in-progress draft.
  */
 export const StickyActionBar = ({
   isEditMode,
@@ -23,7 +23,7 @@ export const StickyActionBar = ({
   onSave,
 }: StickyActionBarProps) => {
   return (
-    <div className="border-t border-text/10 bg-paper/95 backdrop-blur-sm">
+    <div className="rounded-t-panel border-t border-text/10 bg-surface shadow-[0_-14px_30px_-24px_rgba(38,51,44,0.45)]">
       <div
         className="mx-auto flex w-full max-w-180 gap-3 px-4 pt-3 sm:px-6"
         style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}
@@ -34,7 +34,7 @@ export const StickyActionBar = ({
           onClick={onSkip}
           disabled={locked}
           aria-label={isEditMode ? "မသိမ်းဘဲ ထွက်မည်" : undefined}
-          className="flex-1 border-text/15 bg-surface"
+          className="flex-1 border-text/15 bg-surface hover:bg-surface"
         >
           {isEditMode ? "မသိမ်းဘဲ ထွက်" : "ကျော်မည်"}
         </Button>

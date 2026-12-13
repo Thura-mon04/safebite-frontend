@@ -175,15 +175,15 @@ Implementation boundary:
 
 | Role | Value | Rule |
 |---|---|---|
-| Paper | `#F3EADB` | Home canvas only; keep text at 80% Text or higher; no small muted text |
-| Tomato | `#D65A3A` | Decorative photo block and step numerals only; never action/status |
+| Paper | `#F3EADB` | Home and Preferences canvas; keep text at 80% Text or higher; no small muted text |
+| Tomato | `#D65A3A` | Decorative photo block, step numerals, and Preferences hero stack only; never action/status |
 | Primary action | `#287A55` | Center Scan circle, focus, green scan corners; white icon |
 | Text | `#26332C` | Headlines, body, step labels; 6.25:1 at 80% on Paper |
-| Surface | `#FFFFFF` | Photo frame, ingredient-circle borders, tab bar |
+| Surface | `#FFFFFF` | Photo frame, ingredient-circle borders, card, tab bar |
 | Border | `#E5EAE5` | Tab bar outline and separators on white surfaces |
 | Paper rule | `#26332C` at 10% | Thin rules for the compact step strip |
-| Warm accent | `#C99043` | Flat headline highlight and `ဥပမာ` tape; decorative only |
-| Background | `#F6F8F3` | Background behind other screens; not the Home canvas |
+| Warm accent | `#C99043` | Flat headline highlight, `ဥပမာ` tape, and preference sticker-tile wash; decorative only |
+| Background | `#F6F8F3` | Supporting background where Paper is not used |
 | Mint Surface | `#49CB9D` | Retained brand token; not the current Home canvas; never action/status |
 
 Do not add gradients, glows, glass effects, or a second brand color. The
