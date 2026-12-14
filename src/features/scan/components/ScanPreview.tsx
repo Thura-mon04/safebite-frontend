@@ -36,7 +36,7 @@ export const ScanPreview = ({
             to="/"
             data-scan-back-link
             aria-label="ပင်မစာမျက်နှာသို့ ပြန်သွားရန်"
-            className="flex h-11 w-11 items-center justify-center rounded-pill border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="flex h-11 w-11 items-center justify-center rounded-input border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <BackIcon />
           </Link>
@@ -49,7 +49,7 @@ export const ScanPreview = ({
             type="button"
             onClick={onReplace}
             aria-label="ပုံပြန်ရွေးရန်"
-            className="flex h-11 w-11 items-center justify-center rounded-pill border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="flex h-11 w-11 items-center justify-center rounded-input border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ReplaceIcon />
           </button>

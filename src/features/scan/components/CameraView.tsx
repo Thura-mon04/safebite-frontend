@@ -273,7 +273,7 @@ export const CameraView = ({ onCapture, scanError }: CameraViewProps) => {
             onClick={stopStream}
             data-scan-back-link
             aria-label="ပင်မစာမျက်နှာသို့ ပြန်သွားရန်"
-            className="flex h-11 w-11 items-center justify-center rounded-pill border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="flex h-11 w-11 items-center justify-center rounded-input border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <BackIcon />
           </Link>
@@ -283,7 +283,7 @@ export const CameraView = ({ onCapture, scanError }: CameraViewProps) => {
             onClick={openGallery}
             disabled={status === "starting" || status === "capturing"}
             aria-label="ပုံရွေးမည်"
-            className="flex h-11 w-11 items-center justify-center rounded-pill border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
+            className="flex h-11 w-11 items-center justify-center rounded-input border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
           >
             <ImageIcon className="h-5 w-5" />
           </button>
