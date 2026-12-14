@@ -312,6 +312,11 @@ serve one feature. Current intentional custom components:
 - `PreferenceSummaryIcon` — decorative pantry basket and trash for the selection
   tally; the adjacent count, group text, and visible clear action carry meaning.
 - `AnalysisLoading` — named analysis stages plus the illustration animation.
+- `RouteLoadingPage` — branded lazy-route pending state with an indeterminate
+  indicator and decorative skeleton rows.
+- `NotFoundPage` — shared centered 404 page with a Home action.
+- `ServerErrorPage` — shared centered 500 page with Retry and Home actions;
+  reserved for unexpected app errors, never food-safety judgments.
 - `ScanStatus` — compact inline scan error in the camera fallback and preview
   sheet (danger tokens and an icon, but inline geometry rather than a full Alert
   block).

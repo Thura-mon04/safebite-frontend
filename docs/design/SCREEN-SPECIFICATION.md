@@ -141,6 +141,20 @@ label, and organizing the result only when those stages reflect real product
 work. Use a spinner/skeleton and an accessible live announcement. Never display
 a fake percentage, countdown, or fabricated intermediate ingredient data.
 
+### Route Loading
+
+When a lazy route chunk is being fetched, show a branded full-page loading state
+with an indeterminate indicator and a polite live announcement. Keep it short
+and do not add fake progress or fabricated analysis content.
+
+### Empty and Error Pages
+
+Empty Review and Results states, unknown routes (404), and unexpected app errors
+(500) share the same centered Pantry Paper composition: SafeBite lockup, one
+supporting icon, a clear Myanmar-first heading, a short explanation, and the next
+useful action. The 500 page uses the approved danger tokens for its icon only;
+the heading and explanation carry the meaning. Never expose raw stack traces.
+
 ### Analysis Result
 
 Start with one product header built from the single scan image, product name,
@@ -181,6 +195,8 @@ offer the next useful action (retry, replace image, or return home).
 | Network error | Explain that the connection failed, preserve the selected image when safe, and offer Retry plus a route to replace the image. |
 | API quota error | Explain that the analysis service is temporarily unavailable due to usage limits. Do not imply user error; offer retry later and return home. |
 | Server error | Explain that SafeBite could not complete the analysis. Offer Retry and Replace Image/Back to Home. |
+| Unknown route | Explain that the page could not be found without blaming the user. Offer a clear return to Home. |
+| Unexpected app error | Explain that SafeBite could not render the page. Offer Retry and a return to Home; never expose a stack trace or raw error payload. |
 
 The error state must be visually distinct through structure, icon, copy, and
 accessible labels; color alone is insufficient. Missing nutrition is not an

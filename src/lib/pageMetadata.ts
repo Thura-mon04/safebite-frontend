@@ -37,6 +37,23 @@ export const PAGE_METADATA = {
       'ပြန်စစ်ထားသော ပါဝင်ပစ္စည်းများနှင့် မသေချာသေးသည့်အချက်များကို ကြည့်ရှုပါ။',
     themeColor: '#F3EADB',
   },
+  notFound: {
+    title: 'စာမျက်နှာ မတွေ့ပါ — SafeBite',
+    description:
+      'သင်ရှာနေသော စာမျက်နှာကို ရှာမတွေ့ပါ။ SafeBite ပင်မစာမျက်နှာသို့ ပြန်သွားပါ။',
+    themeColor: '#F3EADB',
+  },
+  serverError: {
+    title: 'တစ်ခုခု မှားယွင်းနေပါသည် — SafeBite',
+    description:
+      'SafeBite က ဒီစာမျက်နှာကို မပြသနိုင်သေးပါ။ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် ပင်မသို့ ပြန်သွားပါ။',
+    themeColor: '#F3EADB',
+  },
+  routeLoading: {
+    title: 'စာမျက်နှာ ဖွင့်နေပါသည် — SafeBite',
+    description: 'SafeBite စာမျက်နှာကို ဖွင့်နေပါသည်။ ခဏစောင့်ပါ။',
+    themeColor: '#F3EADB',
+  },
 } as const
 
 interface PageMetadata {
