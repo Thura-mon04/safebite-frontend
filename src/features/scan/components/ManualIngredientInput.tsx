@@ -6,7 +6,7 @@ interface ManualIngredientInputProps {
   onChange: (value: string) => void;
 }
 
-/** Optional manual text entry, kept as a quiet paper section. */
+/** Optional manual text entry in the same Soft Green supporting card as Results. */
 export const ManualIngredientInput = ({
   value,
   onChange,
@@ -14,7 +14,7 @@ export const ManualIngredientInput = ({
   return (
     <section
       aria-labelledby="manual-input-title"
-      className="border-t border-text/10 pt-5"
+      className="rounded-panel border border-primary/15 bg-soft-green/60 p-4 sm:p-5"
     >
       <p className="text-[13px] leading-5 font-semibold text-primary">
         မဖတ်ရသေးရင်
@@ -38,7 +38,7 @@ export const ManualIngredientInput = ({
         onChange={(event) => onChange(event.target.value)}
         rows={4}
         placeholder="ဥပမာ - label ပေါ်က ဖတ်ရသောစာသား"
-        className="mt-3 border-text/15 bg-surface"
+        className="mt-3 border-primary/15 bg-surface"
       />
     </section>
   );

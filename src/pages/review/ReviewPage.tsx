@@ -6,13 +6,16 @@ import { InfoIcon } from "@/components/icons/InfoIcon";
 import { useScan } from "../../features/scan/scanContext";
 import { ScanExitGuard } from "../../features/scan/components/ScanExitGuard";
 import { IngredientReview } from "../../features/scan/components/IngredientReview";
+import { IngredientStatusSummary } from "../../features/scan/components/IngredientStatusSummary";
 import { ManualIngredientInput } from "../../features/scan/components/ManualIngredientInput";
 import { EmptyReview } from "./components/EmptyReview";
+import { ReviewHeader } from "./components/ReviewHeader";
 
 export const ReviewPage = () => {
   usePageMetadata(PAGE_METADATA.review);
   const navigate = useNavigate();
   const { state, updateIngredient, setManualInput, setResults } = useScan();
+  const label = state.analysis?.label;
 
   if (!state.file || !["review", "results"].includes(state.status)) {
     return <EmptyReview />;
@@ -26,28 +29,14 @@ export const ReviewPage = () => {
     >
       <ScanExitGuard />
 
-      <section aria-labelledby="review-hero-title">
-        <p className="text-[13px] leading-5 font-semibold text-primary">
-          အဆင့် ၂ · ပြန်စစ်ရန်
-        </p>
-        <h2
-          id="review-hero-title"
-          className="mt-2 text-[26px] leading-9 font-bold tracking-[-0.02em] text-text"
-        >
-          ဖတ်ထားတာ မှန်ရဲ့လား
-        </h2>
-        <p className="mt-2 max-w-[38ch] text-[16px] leading-6.5 text-text/90">
-          မသေချာတာတွေကို ပြင်ပြီးမှ ရလဒ်ကို ဆက်ကြည့်ပါ။
-        </p>
-
-        {state.previewUrl && (
-          <img
-            src={state.previewUrl}
-            alt="ပြန်စစ်ရန် ရွေးထားသော အစားအစာ label ပုံ"
-            className="mt-4 h-40 w-full rounded-card border border-text/15 bg-surface object-contain p-2 sm:h-48"
-          />
-        )}
-      </section>
+      <ReviewHeader
+        previewUrl={state.previewUrl}
+        productName={label?.productName}
+        brand={label?.brand}
+        servingSize={label?.servingSize}
+        servingsPerContainer={label?.servingsPerContainer}
+        isDemo={state.analysis?.source === "mock-demo"}
+      />
 
       {state.analysis?.coverage === "partial" && (
         <p
@@ -62,21 +51,36 @@ export const ReviewPage = () => {
         </p>
       )}
 
-      <section aria-labelledby="original-text-title">
-        <h2
-          id="original-text-title"
-          className="text-[13px] leading-5 font-semibold text-text/80"
-        >
-          မူရင်းပါဝင်ပစ္စည်းအမည်များ
-        </h2>
-        <p className="mt-1 text-[13px] leading-5 text-muted">
-          မူရင်းစာသားကို မပြောင်းဘဲ သိမ်းထားပါတယ်။
-        </p>
-        <pre className="mt-3 max-h-44 overflow-auto rounded-input border border-text/15 bg-surface px-3 py-3 font-my text-[14px] leading-6 whitespace-pre-wrap wrap-break-word text-text">
+      <section
+        aria-labelledby="original-text-title"
+        className="rounded-card border border-primary/15 bg-surface p-4"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2
+              id="original-text-title"
+              className="text-[13px] leading-5 font-semibold text-text/80"
+            >
+              မူရင်းပါဝင်ပစ္စည်းအမည်များ
+            </h2>
+            <p className="mt-1 text-[13px] leading-5 text-muted">
+              မူရင်းစာသားကို မပြောင်းဘဲ သိမ်းထားပါတယ်။
+            </p>
+          </div>
+          <span className="shrink-0 rounded-pill bg-soft-green px-2.5 py-1 text-[11px] leading-4 font-semibold text-primary">
+            မူရင်း
+          </span>
+        </div>
+        <pre className="mt-3 max-h-44 overflow-auto rounded-input border border-primary/10 bg-soft-green/40 px-3 py-3 font-my text-[14px] leading-6 whitespace-pre-wrap wrap-break-word text-text">
           {state.originalExtractedText ||
             "မူရင်းစာသား မရရှိပါ။ ကိုယ်တိုင်ထည့်သွင်းနိုင်ပါတယ်။"}
         </pre>
       </section>
+
+      <IngredientStatusSummary
+        ingredients={state.reviewedIngredients}
+        variant="review"
+      />
 
       <IngredientReview
         ingredients={state.reviewedIngredients}

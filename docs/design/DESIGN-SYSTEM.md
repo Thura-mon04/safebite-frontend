@@ -209,6 +209,42 @@ Touch targets are at least 44×44px.
   text carrying the meaning. Keep the health disclaimer inside the Health
   Conditions editor, keep the local-storage note above the actions, and keep
   Save/Skip in a sticky Surface sheet. Do not add the Home tab bar to this form.
+- **Ingredient status summary:** Review and Results share one hairline
+  composition band above the ingredient detail. It shows the total count, a
+  segmented status bar, and a text-and-icon legend for readable, uncertain, and
+  edited ingredients (plus manual entries only when present). Derive every
+  segment from the actual `ReviewedIngredient` statuses; each ingredient belongs
+  to exactly one segment, and a user edit takes precedence over the original
+  extraction state. Never add a percentage, confidence score, health/safety
+  rating, or fabricated category. Use Primary Green for readable, neutral
+  hatching for uncertain, and a distinct lighter hatched treatment for edited;
+  the labeled counts repeat every visual distinction so color is never the only
+  signal. Hide the band when no structured ingredients exist; manual-only text
+  must not produce a zero chart. In Results, ingredient cards may repeat the
+  status as a 4px left accent while keeping the text badge.
+- **Result product header and preference check:** Results starts with one Surface
+  card for the single scan image, product name, brand, serving size, and the
+  visible `နမူနာရလဒ်` badge when the result is mock data. Use a Soft Green image
+  frame and a Primary Green-tinted card outline to connect the header to the
+  result palette. Do not add a gallery, rating, favorite, shop CTA, or a general
+  "fit / not fit" verdict. Follow it only with actual `healthConcerns`
+  (`allergy-match` and `review`); the absence of a concern must never be
+  presented as a safety claim.
+- **Review product context:** Review reuses the Results product card for scan
+  continuity, without nutrition or preference modules. Keep the same Soft Green
+  image frame, Primary Green-tinted outline, and visible demo badge.
+- **Result macro composition:** Results may show one derived macro-energy band
+  only when total fat, total carbohydrates, and protein are all declared in
+  parseable grams. Calculate relative energy shares from the label amounts and
+  show a segmented bar with a text, gram, and percent legend. Place it on a Soft
+  Green supporting card with a white calorie chip when the label provides a
+  calorie value. Label it as derived from the label values, not a health rating.
+  Use approved green tonal segments without red/green good-bad semantics, and
+  hide the band when any macro is missing or approximate. Do not add
+  per-nutrient progress bars, daily-value percentages, health scores, or
+  healthy/unhealthy categories until an approved reference source exists.
+  Nutrition group headings may use a Soft Green pill and Primary Green dot; keep
+  the row labels and values readable on Paper.
 - **Camera view:** Use the approved Text surface for the full-screen camera and
   preview, white camera controls, a visible framing guide, and a large shutter.
   Stop camera tracks on capture, close, navigation, and unmount. If camera

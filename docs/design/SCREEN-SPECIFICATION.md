@@ -120,6 +120,19 @@ consequence is predictable. Replacing an image returns to the camera and clears
 the prior selection. The white sheet may also surface scan errors and the
 manual-entry option when the label is unreadable.
 
+### Ingredient Review
+
+After analysis, start with the same single product context card as Results:
+scan image, product name, brand, serving details, and the visible
+`နမူနာရလဒ်` badge when the result is mock data. It is context only; do not add
+nutrition, preference checks, or a verdict before the editable fields. Preserve
+the original extracted text. Show the editable ingredient fields and place one
+compact ingredient-status summary above them. The summary is a composition of the actual review state:
+total ingredients plus readable, uncertain, and edited counts (manual entries
+only when present). It must expose the same information as text, not color
+alone, and it must update as the user edits. Do not add a confidence score,
+safety verdict, nutrition chart, or invented category.
+
 ### Analysis Loading
 
 Show honest progress feedback using named stages such as preparing, reading the
@@ -129,13 +142,31 @@ a fake percentage, countdown, or fabricated intermediate ingredient data.
 
 ### Analysis Result
 
-Present a concise summary first, followed by the original ingredient names and
-Myanmar explanations. Clearly identify uncertainty or partial coverage. Show
+Start with one product header built from the single scan image, product name,
+brand, serving size, and the visible `နမူနာရလဒ်` badge when the result is mock
+data. Do not show a gallery, rating, favorite, shop affordance, or general
+fit/unfit verdict. Follow it with actual preference checks from `healthConcerns`
+(`allergy-match` or `review`); the absence of a concern is not a safety claim.
+Show partial coverage near the product header so it is not buried below the
+ingredient list.
+
+Show the nutrition section next. When total fat, total carbohydrates, and
+protein are all declared in parseable grams, render the derived macro-energy
+composition band with a text, gram, and percent legend and a note that it is
+calculated from the label amounts, not a health rating. Hide the band if any
+macro is missing or approximate. Group the nutrition fields and keep every
+missing field as **Not available**, never zero or a guessed value. Do not add
+per-nutrient bars, daily-value percentages, health scores, or invented
+categories until an approved reference source exists.
+
+Then include the shared ingredient-status summary before the ingredient detail:
+total count, a segmented composition bar, and labeled counts for readable,
+uncertain, and edited ingredients (manual entries only when present). This is a
+summary of the actual review state, not a confidence score or safety verdict.
+Follow with the original ingredient names and Myanmar explanations. Show
 preference matching with a readable status and explanation, not a certification
-claim. Show nutrition information when provided; every missing field must read
-**Not available**, never zero or a guessed value. Keep the informational-only
-disclaimer visible: the result is not medical advice and not food-safety
-certification.
+claim. Keep the informational-only disclaimer visible: the result is not medical
+advice and not food-safety certification.
 
 ## Error and incomplete states
 

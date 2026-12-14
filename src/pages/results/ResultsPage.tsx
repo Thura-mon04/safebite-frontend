@@ -4,20 +4,22 @@ import { FlowShell } from "@/components/layout/FlowShell";
 import { Button } from "@/components/ui/button";
 import { InfoIcon } from "@/components/icons/InfoIcon";
 import { useScan } from "../../features/scan/scanContext";
+import {
+  getIngredientDisplayStatus,
+  INGREDIENT_STATUS_ACCENT,
+  INGREDIENT_STATUS_COPY,
+} from "../../features/scan/ingredientSummary";
+import { IngredientStatusSummary } from "../../features/scan/components/IngredientStatusSummary";
 import { EmptyResults } from "./components/EmptyResults";
-import { LabelDetails } from "./components/LabelDetails";
-import { ResultStat } from "./components/ResultStat";
+import { LabelFacts } from "./components/LabelFacts";
+import { MacroSummary } from "./components/MacroSummary";
+import { NutritionDetails } from "./components/NutritionDetails";
+import { PreferenceCheck } from "./components/PreferenceCheck";
+import { ResultHeader } from "./components/ResultHeader";
 
 export const ResultsPage = () => {
   usePageMetadata(PAGE_METADATA.results);
   const { state, resetScan } = useScan();
-  const uncertainCount = state.reviewedIngredients.filter(
-    (ingredient) => ingredient.status === "uncertain",
-  ).length;
-  const editedCount = state.reviewedIngredients.filter(
-    (ingredient) => ingredient.source === "user-edited",
-  ).length;
-  const totalCount = state.reviewedIngredients.length;
   const label = state.analysis?.label;
 
   if (!state.file || state.status !== "results") return <EmptyResults />;
@@ -28,70 +30,60 @@ export const ResultsPage = () => {
       backTo="/review"
       backLabel="ပြန်စစ်စာမျက်နှာသို့ ပြန်သွားရန်"
     >
-      <section aria-labelledby="results-hero-title">
-        {state.analysis?.source === "mock-demo" && (
-          <p className="inline-flex items-center gap-2 rounded-pill border border-text/15 bg-surface px-3 py-1 text-[12px] leading-4.5 font-semibold text-primary">
-            နမူနာရလဒ်
-          </p>
-        )}
-        <h2
-          id="results-hero-title"
-          className="mt-2 text-[26px] leading-9 font-bold tracking-[-0.02em] text-text"
+      <ResultHeader
+        previewUrl={state.previewUrl}
+        productName={label?.productName}
+        brand={label?.brand}
+        servingSize={label?.servingSize}
+        servingsPerContainer={label?.servingsPerContainer}
+        isDemo={state.analysis?.source === "mock-demo"}
+      />
+
+      {state.analysis?.coverage === "partial" && (
+        <p
+          role="status"
+          className="flex gap-2.5 border-y border-text/10 py-3 text-[13px] leading-5 text-text/80"
         >
-          {label?.productName ?? "ပြန်စစ်ထားတဲ့ ပါဝင်ပစ္စည်းများ"}
-        </h2>
-        <p className="mt-2 max-w-[38ch] text-[16px] leading-6.5 text-text/90">
-          သင်ပြင်ဆင်ပြီးထားတဲ့ အချက်အလက်ကို အောက်မှာကြည့်နိုင်ပါတယ်။
+          <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <span>
+            ဖတ်မရသေးသောစာသားရှိပါသည်။ အချက်အလက်ကို အတည်ပြုရန် လိုအပ်ပါသည်။
+          </span>
         </p>
+      )}
 
-        {state.previewUrl && (
-          <img
-            src={state.previewUrl}
-            alt="စစ်ဆေးထားသော အစားအစာ label ပုံ"
-            className="mt-4 h-36 w-full rounded-card border border-text/15 bg-surface object-contain p-2 sm:h-44"
-          />
-        )}
-      </section>
+      {label && <PreferenceCheck concerns={label.healthConcerns} />}
+      {label && <MacroSummary nutrition={label.nutrition} />}
+      {label && <NutritionDetails nutrition={label.nutrition} />}
 
-      <section
-        aria-label="ရလဒ်အကျဉ်းချုပ်"
-        className="grid grid-cols-3 divide-x divide-text/10 border-y border-text/10 py-3"
-      >
-        <ResultStat value={totalCount} label="စုစုပေါင်း" tone="primary" />
-        <ResultStat value={uncertainCount} label="မသေချာ" tone="muted" />
-        <ResultStat value={editedCount} label="ပြင်ထား" tone="muted" />
-      </section>
+      <IngredientStatusSummary
+        ingredients={state.reviewedIngredients}
+        variant="results"
+      />
 
       <section aria-labelledby="result-ingredients-title">
         <h2
           id="result-ingredients-title"
           className="text-[13px] leading-5 font-semibold text-text/80"
         >
-          ပါဝင်ပစ္စည်း {totalCount} မျိုး
+          ပါဝင်ပစ္စည်းများ
         </h2>
-        <p className="mt-1 text-[13px] leading-5 text-muted">
+        <p className="mt-1 text-[13px] leading-5 text-text/80">
           ဒီ label ထဲမှာ တွေ့ရတဲ့ ပါဝင်ပစ္စည်းအမည်တွေကို အောက်မှာ ပြထားပါတယ်။
         </p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {state.reviewedIngredients.map((ingredient, index) => {
-            const uncertain = ingredient.status === "uncertain";
-            const status =
-              ingredient.source === "user-edited"
-                ? "သင်ပြင်ထားသည်"
-                : ingredient.source === "manual"
-                  ? "ကိုယ်တိုင်ထည့်ထားသည်"
-                  : uncertain
-                    ? "မသေချာ"
-                    : "ဖတ်နိုင်သည်";
+            const status = getIngredientDisplayStatus(ingredient);
+            const uncertain = status === "uncertain";
+            const accent = INGREDIENT_STATUS_ACCENT[status];
             return (
               <article
                 key={ingredient.id}
-                className={`rounded-card border p-4 ${
+                className={`rounded-card border border-l-4 p-4 ${
                   uncertain
                     ? "border-dashed border-text/25 bg-surface/60"
                     : "border-text/15 bg-surface"
-                }`}
+                } ${accent}`}
               >
                 <div className="flex items-start gap-3">
                   <span
@@ -129,7 +121,7 @@ export const ResultsPage = () => {
                       {uncertain && (
                         <InfoIcon className="mt-0 h-3.5 w-3.5 text-current" />
                       )}
-                      အခြေအနေ · {status}
+                      အခြေအနေ · {INGREDIENT_STATUS_COPY[status]}
                     </span>
                   </div>
                 </div>
@@ -148,21 +140,9 @@ export const ResultsPage = () => {
             </p>
           </div>
         )}
-
-        {state.analysis?.coverage === "partial" && (
-          <div
-            role="status"
-            className="mt-3 flex gap-2.5 border-t border-text/10 pt-3 text-[13px] leading-5 text-text/80"
-          >
-            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-            <span>
-              ဖတ်မရသေးသောစာသားရှိပါသည်။ အချက်အလက်ကို အတည်ပြုရန် လိုအပ်ပါသည်။
-            </span>
-          </div>
-        )}
       </section>
 
-      {label && <LabelDetails label={label} />}
+      {label && <LabelFacts label={label} />}
 
       <aside aria-label="အချက်အလက် သတိပြုရန်" className="flex gap-3">
         <InfoIcon className="text-primary" />
