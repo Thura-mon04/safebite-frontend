@@ -39,11 +39,32 @@ export const AnalysisLoading = () => {
         ပုံထဲက စာသားကို စုစည်းပြီး ပြန်စစ်နိုင်အောင် ပြင်ဆင်နေပါတယ်။
       </p>
 
-      <div aria-hidden="true" className="mx-auto mt-8 w-full max-w-sm space-y-2">
-        <Skeleton className="h-3.5 w-2/5 rounded-pill" />
-        <Skeleton className="h-12 w-full rounded-card" />
-        <Skeleton className="h-12 w-full rounded-card" />
-        <Skeleton className="h-12 w-4/5 rounded-card" />
+      {/*
+       * Placeholders follow the real result shapes: a label photo, a product
+       * line, then hairline ingredient rows. They use a warm text tint instead
+       * of `bg-subtle`, which reads as cold grey on the Paper canvas.
+       */}
+      <div aria-hidden="true" className="mx-auto mt-8 w-full max-w-sm">
+        <div className="flex items-center gap-3">
+          <Skeleton className="h-16 w-16 shrink-0 rounded-card bg-text/10" />
+          <div className="min-w-0 flex-1 space-y-2">
+            <Skeleton className="h-3.5 w-3/5 rounded-pill bg-text/10" />
+            <Skeleton className="h-3 w-2/5 rounded-pill bg-text/10" />
+            <Skeleton className="h-3 w-1/3 rounded-pill bg-text/10" />
+          </div>
+        </div>
+
+        <div className="mt-6 space-y-3 border-t border-text/10 pt-4">
+          {[0, 1, 2].map((row) => (
+            <div key={row} className="flex items-start gap-3">
+              <Skeleton className="mt-0.5 h-6 w-6 shrink-0 rounded-pill bg-text/10" />
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <Skeleton className="h-3 w-2/5 rounded-pill bg-text/10" />
+                <Skeleton className="h-2.5 w-3/5 rounded-pill bg-text/10" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
