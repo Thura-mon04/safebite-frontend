@@ -5,6 +5,7 @@ import {
 } from '@tanstack/react-router'
 import { ScanProvider } from '../features/scan/ScanProvider'
 import { isOnboardingComplete } from '../lib/storage'
+import { NotFoundPage } from '../pages/status/NotFoundPage'
 
 export const Route = createRootRoute({
   beforeLoad: ({ location }) => {
@@ -18,6 +19,7 @@ export const Route = createRootRoute({
     // paints first. `replace` keeps the first-run redirect out of history.
     throw redirect({ to: '/preferences', replace: true })
   },
+  notFoundComponent: NotFoundPage,
   component: () => (
     <ScanProvider>
       <Outlet />
