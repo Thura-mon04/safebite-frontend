@@ -16,6 +16,7 @@ export type ScanErrorKind =
   | 'quota-error'
   | 'upload-rejected'
   | 'preferences-rejected'
+  | 'configuration-error'
   | 'service-error'
 
 export type IngredientReviewStatus =
@@ -41,7 +42,7 @@ export interface ReviewedIngredient {
 
 export interface ScanState {
   status: ScanStatus
-  analysis: Pick<AnalysisResult, 'source' | 'coverage' | 'label'> | null
+  analysis: Pick<AnalysisResult, 'coverage' | 'label'> | null
   file: File | null
   previewUrl: string | null
   originalExtractedText: string
@@ -92,11 +93,11 @@ export const scanReducer = (
     case 'processing':
       return { ...state, status: 'processing', error: null }
     case 'analysis-success': {
-      const { source, coverage, label, originalExtractedText, extractedIngredients, reviewedIngredients } = action.result
+      const { coverage, label, originalExtractedText, extractedIngredients, reviewedIngredients } = action.result
       return {
         ...state,
         status: 'review',
-        analysis: { source, coverage, label },
+        analysis: { coverage, label },
         originalExtractedText,
         extractedIngredients,
         reviewedIngredients,

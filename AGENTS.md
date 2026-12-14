@@ -5,8 +5,9 @@
 SafeBite is a Myanmar-first AI-powered food ingredient label understanding
 application. A user uploads one food-label image per scan. Readable ingredients
 are explained in Myanmar while original English ingredient names are preserved.
-This repository is the frontend application; Laravel backend/API integration is
-not implemented, and the API contract remains TBD.
+This repository is the frontend application; the Laravel analysis API is
+consumed through the HTTP service adapter using the confirmed contract in
+`src/services/analysisService.http.ts`.
 
 ## Required documentation order
 
@@ -37,10 +38,10 @@ Follow: **Plan → Approve → Implement → Test → Report**.
 - Keep one image per scan in MVP.
 - Do not add accounts or scan history to MVP.
 - Store dietary preferences locally through the approved storage boundary.
-- Use the mock-first service boundary until backend integration is explicitly
-  approved.
+- Use the shared analysis service boundary; backend integration is approved
+  through `src/services/analysisService.http.ts`. Do not add a demo fallback.
 - Do not invent Laravel endpoints, payload schemas, URLs, or upload-size limits.
-- Do not add real backend/API integration without explicit approval.
+- Do not add additional backend/API integration without explicit approval.
 - Never expose a Gemini API key in the Vite frontend.
 
 Never fabricate ingredient names, translations, nutrition values, or certainty.

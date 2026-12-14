@@ -63,7 +63,13 @@ const readHealthConcerns = (
       && evidence.some((item) => listedIngredients.has(normalizeLabelText(item)))
 
     if (isAllergyMatch) reportedMatches.add(key)
-    return [{ severity: isAllergyMatch ? 'allergy-match' : 'review', message: concern.message_my, evidence }]
+    return [{
+      severity: isAllergyMatch ? 'allergy-match' : 'review',
+      status: concern.status === 'unable_to_assess' ? 'unable_to_assess' : 'needs_review',
+      preferenceKey: isText(concern.preference_key) ? concern.preference_key : null,
+      message: concern.message_my,
+      evidence,
+    }]
   })
 
   for (const name of listedIngredients.values()) {
@@ -72,6 +78,8 @@ const readHealthConcerns = (
 
     alerts.push({
       severity: 'allergy-match',
+      status: 'needs_review',
+      preferenceKey: key,
       message: 'သင့်ဓာတ်မတည့်မှုစာရင်းထဲက ပါဝင်ပစ္စည်းကို Label မှာ ဖော်ပြထားပါတယ်။',
       evidence: [name],
     })
@@ -105,6 +113,8 @@ const readLabel = (
       field, isText(nutrition[field]) ? nutrition[field] : null,
     ])),
     healthConcerns: readHealthConcerns(data.health_concerns, selectedAllergens, ingredientNames),
+    unreadableFields: readTextList(data.unreadable_fields),
+    warnings: readTextList(data.warnings),
   }
 }
 
@@ -163,10 +173,8 @@ export const createHttpAnalysisService = (baseUrl: string): AnalysisService => (
 
     if (!hasReadableFacts) throw new AnalysisError('unreadable-label')
 
-    const hasUnreadableFields = readTextList(data.unreadable_fields).length > 0
     return {
-      source: 'laravel',
-      coverage: hasUnreadableFields ? 'partial' : 'complete',
+      coverage: label.unreadableFields.length > 0 ? 'partial' : 'complete',
       label,
       originalExtractedText: reviewedIngredients.map((ingredient) => ingredient.originalValue).join('\n'),
       extractedIngredients: reviewedIngredients.map(({ id, originalValue, status }) => ({

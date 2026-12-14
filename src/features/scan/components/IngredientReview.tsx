@@ -7,18 +7,16 @@ interface IngredientReviewProps {
 }
 
 /**
- * Editable ingredient list on the paper canvas. Each row is a white field
- * separated by space, not a nested card, so the page keeps one flat rhythm.
+ * Editable ingredient list on the paper canvas. The cards mirror the Results
+ * ingredient presentation so the same status, numbering, and accents carry
+ * across the review-to-result handoff.
  */
 export const IngredientReview = ({
   ingredients,
   onChange,
 }: IngredientReviewProps) => {
   return (
-    <section
-      aria-labelledby="ingredients-title"
-      className="border-t border-text/10 pt-5"
-    >
+    <section aria-labelledby="ingredients-title">
       <h2
         id="ingredients-title"
         className="text-[13px] leading-5 font-semibold text-text/80"

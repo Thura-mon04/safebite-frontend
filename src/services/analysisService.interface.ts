@@ -28,11 +28,18 @@ export interface LabelDetails {
   allergens: string[]
   additives: string[]
   nutrition: Partial<Record<keyof typeof NUTRITION_FIELDS, string | null>>
-  healthConcerns: { severity: 'review' | 'allergy-match'; message: string; evidence: string[] }[]
+  healthConcerns: {
+    severity: 'review' | 'allergy-match'
+    status: 'needs_review' | 'unable_to_assess'
+    preferenceKey: string | null
+    message: string
+    evidence: string[]
+  }[]
+  unreadableFields: string[]
+  warnings: string[]
 }
 
 export interface AnalysisResult {
-  source: 'mock-demo' | 'laravel'
   coverage: 'complete' | 'partial'
   label?: LabelDetails
   originalExtractedText: string

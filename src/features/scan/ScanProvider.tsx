@@ -3,13 +3,12 @@ import { validateAndPrepareImage } from '../../lib/image'
 import { readPreferencesRecord } from '../../lib/storage'
 import { AnalysisError } from '../../services/analysisService.interface'
 import { createHttpAnalysisService } from '../../services/analysisService.http'
-import { mockAnalysisService } from '../../services/analysisService.mock'
 import type { ScanErrorKind } from './scanState'
 import { createInitialScanState, scanReducer } from './scanState'
 import { ScanContext, type ScanContextValue } from './scanContext'
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim()
-const analysisService = apiBaseUrl ? createHttpAnalysisService(apiBaseUrl) : mockAnalysisService
+const analysisService = apiBaseUrl ? createHttpAnalysisService(apiBaseUrl) : null
 
 export const ScanProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(scanReducer, undefined, createInitialScanState)
@@ -41,6 +40,10 @@ export const ScanProvider = ({ children }: { children: ReactNode }) => {
 
   const analyze = async (): Promise<boolean> => {
     if (!state.file || activeAnalysis.current) return false
+    if (!analysisService) {
+      dispatch({ type: 'analysis-error', error: 'configuration-error' })
+      return false
+    }
 
     const request = new AbortController()
     activeAnalysis.current = request

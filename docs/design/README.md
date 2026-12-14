@@ -37,5 +37,5 @@ of that direction; see [`HOME-VISUAL-DIRECTION.md`](./HOME-VISUAL-DIRECTION.md).
 
 The product/design owner owns design direction, this design system, UX
 specifications, and visual QA. The junior developer owns React/Tailwind
-implementation, routing, state, mock services, responsive behavior, and testing.
+implementation, routing, state, analysis services, responsive behavior, and testing.
 Implementation must preserve the intent and rules in these documents.

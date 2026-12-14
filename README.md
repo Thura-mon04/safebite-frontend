@@ -60,11 +60,12 @@ Not included in MVP:
 
 - Frontend: React + Vite + Tailwind CSS.
 - Package manager: npm.
-- Analysis: the UI uses the mock-first service boundary. When
-  `VITE_API_BASE_URL` is configured, scans are sent to the Laravel analysis API;
-  otherwise the built-in demo mock is used.
+- Analysis: scans are sent to the Laravel analysis API through the service
+  boundary. `VITE_API_BASE_URL` is required; there is no demo fallback.
 - Backend: the Laravel analysis integration is implemented in
-  `src/services/analysisService.http.ts`.
+  `src/services/analysisService.http.ts`. It maps product facts, nutrition,
+  ingredients, additives, allergens, health concerns, unreadable fields, and
+  warnings; missing nutrition stays `Not available`.
 - API contract: `POST /api/analyze-food-label` (multipart) as implemented in
   that adapter; see `docs/engineering/DECISIONS.md` (D6).
 
@@ -87,8 +88,9 @@ cp .env.example .env.local
 ```
 
 Set `VITE_API_BASE_URL` to the Laravel backend origin. Vite embeds this value at
-build time, so restart the dev server or rebuild after changing it. Leave it
-empty to use the demo mock service.
+build time, so restart the dev server or rebuild after changing it. The value is
+required; if it is missing, the scan screen reports a configuration error
+instead of producing a result.
 
 The in-app camera uses `getUserMedia`, so production must be served over HTTPS;
 `localhost` works for development. If camera access is unavailable, the gallery
