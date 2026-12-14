@@ -123,11 +123,12 @@ manual-entry option when the label is unreadable.
 ### Ingredient Review
 
 After analysis, start with the same single product context card as Results:
-scan image, product name, brand, serving details, and the visible
-`နမူနာရလဒ်` badge when the result is mock data. It is context only; do not add
-nutrition, preference checks, or a verdict before the editable fields. Preserve
-the original extracted text. Show the editable ingredient fields and place one
-compact ingredient-status summary above them. The summary is a composition of the actual review state:
+scan image, product name, brand, and serving details. It is context only; do not
+add nutrition, preference checks, or a verdict before the editable fields. Preserve
+the original extracted text. When coverage is partial, name the backend
+`unreadable_fields`; render backend `warnings` as neutral informational notes,
+not a safety verdict. Show the editable ingredient fields and place one compact
+ingredient-status summary above them. The summary is a composition of the actual review state:
 total ingredients plus readable, uncertain, and edited counts (manual entries
 only when present). It must expose the same information as text, not color
 alone, and it must update as the user edits. Do not add a confidence score,
@@ -143,12 +144,12 @@ a fake percentage, countdown, or fabricated intermediate ingredient data.
 ### Analysis Result
 
 Start with one product header built from the single scan image, product name,
-brand, serving size, and the visible `နမူနာရလဒ်` badge when the result is mock
-data. Do not show a gallery, rating, favorite, shop affordance, or general
-fit/unfit verdict. Follow it with actual preference checks from `healthConcerns`
+brand, and serving size. Do not show a gallery, rating, favorite, shop
+affordance, or general fit/unfit verdict. Follow it with actual preference checks from `healthConcerns`
 (`allergy-match` or `review`); the absence of a concern is not a safety claim.
 Show partial coverage near the product header so it is not buried below the
-ingredient list.
+ingredient list. Name the backend `unreadable_fields` and render backend
+`warnings` as neutral informational notes; neither is a safety verdict.
 
 Show the nutrition section next. When total fat, total carbohydrates, and
 protein are all declared in parseable grams, render the derived macro-energy
@@ -209,8 +210,8 @@ error by itself and uses `Not available` in the result table.
 | DS-06 | P1 | Verify responsive and accessible behavior | 320/375/768/1024px checks pass; keyboard focus, live updates, contrast, and reduced motion are addressed | Junior developer |
 | DS-07 | P1 | Complete visual QA against approved documents | Screens match the design direction and this specification; issues are recorded for review | Product/design owner |
 
-The junior developer owns React/Tailwind implementation, routing, state, mock
-services, responsive behavior, and testing. The product/design owner owns design
+The junior developer owns React/Tailwind implementation, routing, state,
+analysis services, responsive behavior, and testing. The product/design owner owns design
 direction, the design system, UX specifications, and visual QA. Unresolved API
 contracts and integration details require separate approval and must not be
 guessed during UI implementation.

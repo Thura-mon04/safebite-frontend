@@ -3,13 +3,11 @@ import type { LabelDetails } from "@/services/analysisService.interface";
 
 const concernAppearance = {
   review: {
-    title: "ထပ်မံစစ်ဆေးရန်",
     className:
       "border-preference-review-border bg-preference-review-surface text-preference-review-text",
     Icon: TriangleAlert,
   },
   "allergy-match": {
-    title: "ရွေးထားသော ဓာတ်မတည့်မှုနှင့် ကိုက်ညီသည်",
     className:
       "border-allergy-match-border bg-allergy-match-surface text-allergy-match-text",
     Icon: AlertCircle,
@@ -37,12 +35,17 @@ export const PreferenceCheck = ({
         သင့်ရွေးချယ်မှုများအတွက်
       </h2>
       <ul role="list" className="mt-3 space-y-2">
-        {concerns.map(({ severity, message, evidence }, index) => {
-          const { title, className, Icon } = concernAppearance[severity];
+        {concerns.map(({ severity, status, preferenceKey, message, evidence }, index) => {
+          const { className, Icon } = concernAppearance[severity];
+          const title = severity === "allergy-match"
+            ? "ရွေးထားသော ဓာတ်မတည့်မှုနှင့် ကိုက်ညီသည်"
+            : status === "unable_to_assess"
+              ? "အချက်အလက်မလုံလောက်၍ စစ်ဆေးမရပါ"
+              : "ထပ်မံစစ်ဆေးရန်";
 
           return (
             <li
-              key={`${severity}-${index}`}
+              key={`${preferenceKey ?? severity}-${index}`}
               className={`flex items-start gap-2 rounded-card border px-3 py-2 text-[14px] leading-6 ${className}`}
             >
               <Icon aria-hidden="true" className="mt-1 size-4 shrink-0" />

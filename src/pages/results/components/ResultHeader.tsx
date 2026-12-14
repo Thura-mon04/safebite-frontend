@@ -4,7 +4,6 @@ interface ResultHeaderProps {
   brand: string | null | undefined;
   servingSize: string | null | undefined;
   servingsPerContainer: string | null | undefined;
-  isDemo: boolean;
 }
 
 /**
@@ -17,7 +16,6 @@ export const ResultHeader = ({
   brand,
   servingSize,
   servingsPerContainer,
-  isDemo,
 }: ResultHeaderProps) => {
   return (
     <section
@@ -34,14 +32,9 @@ export const ResultHeader = ({
         )}
 
         <div className="min-w-0">
-          {isDemo && (
-            <p className="inline-flex items-center rounded-pill border border-text/15 bg-soft-green px-3 py-1 text-[12px] leading-4.5 font-semibold text-primary">
-              နမူနာရလဒ်
-            </p>
-          )}
           <h2
             id="results-product-title"
-            className="mt-2 text-[24px] leading-8 font-bold tracking-[-0.02em] wrap-break-word text-text sm:text-[26px] sm:leading-9"
+            className="text-[24px] leading-8 font-bold tracking-[-0.02em] wrap-break-word text-text sm:text-[26px] sm:leading-9"
           >
             {productName ?? "ပြန်စစ်ထားတဲ့ ပါဝင်ပစ္စည်းများ"}
           </h2>

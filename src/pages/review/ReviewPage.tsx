@@ -2,12 +2,13 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { PAGE_METADATA, usePageMetadata } from "@/lib/pageMetadata";
 import { FlowShell } from "@/components/layout/FlowShell";
 import { Button } from "@/components/ui/button";
-import { InfoIcon } from "@/components/icons/InfoIcon";
 import { useScan } from "../../features/scan/scanContext";
+import { AnalysisWarnings } from "../../features/scan/components/AnalysisWarnings";
 import { ScanExitGuard } from "../../features/scan/components/ScanExitGuard";
 import { IngredientReview } from "../../features/scan/components/IngredientReview";
 import { IngredientStatusSummary } from "../../features/scan/components/IngredientStatusSummary";
 import { ManualIngredientInput } from "../../features/scan/components/ManualIngredientInput";
+import { PartialCoverageNotice } from "../../features/scan/components/PartialCoverageNotice";
 import { EmptyReview } from "./components/EmptyReview";
 import { ReviewHeader } from "./components/ReviewHeader";
 
@@ -35,21 +36,13 @@ export const ReviewPage = () => {
         brand={label?.brand}
         servingSize={label?.servingSize}
         servingsPerContainer={label?.servingsPerContainer}
-        isDemo={state.analysis?.source === "mock-demo"}
       />
 
       {state.analysis?.coverage === "partial" && (
-        <p
-          role="status"
-          className="flex gap-2.5 border-y border-text/10 py-3 text-[13px] leading-5 text-text/80"
-        >
-          <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-          <span>
-            Label အချက်အလက်အချို့ကို မဖတ်နိုင်ပါ။ ဖတ်ရသည့် အချက်အလက်များကို
-            ပြန်စစ်နိုင်ပါသည်။
-          </span>
-        </p>
+        <PartialCoverageNotice fields={label?.unreadableFields ?? []} />
       )}
+
+      <AnalysisWarnings warnings={label?.warnings ?? []} />
 
       <section
         aria-labelledby="original-text-title"

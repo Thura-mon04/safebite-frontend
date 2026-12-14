@@ -4,12 +4,11 @@ interface ReviewHeaderProps {
   brand: string | null | undefined;
   servingSize: string | null | undefined;
   servingsPerContainer: string | null | undefined;
-  isDemo: boolean;
 }
 
 /**
  * Product context for the review step. It mirrors the Results header so the
- * scan image, demo state, and label facts do not jump between screens.
+ * scan image and label facts do not jump between screens.
  */
 export const ReviewHeader = ({
   previewUrl,
@@ -17,7 +16,6 @@ export const ReviewHeader = ({
   brand,
   servingSize,
   servingsPerContainer,
-  isDemo,
 }: ReviewHeaderProps) => {
   const productLine = [productName, brand].filter(Boolean).join(" · ");
 
@@ -36,16 +34,9 @@ export const ReviewHeader = ({
         )}
 
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="text-[13px] leading-5 font-semibold text-primary">
-              အဆင့် ၂ · ပြန်စစ်ရန်
-            </p>
-            {isDemo && (
-              <p className="inline-flex items-center rounded-pill border border-text/15 bg-soft-green px-3 py-1 text-[12px] leading-4.5 font-semibold text-primary">
-                နမူနာရလဒ်
-              </p>
-            )}
-          </div>
+          <p className="text-[13px] leading-5 font-semibold text-primary">
+            အဆင့် ၂ · ပြန်စစ်ရန်
+          </p>
           <h2
             id="review-hero-title"
             className="mt-2 text-[24px] leading-8 font-bold tracking-[-0.02em] text-text sm:text-[26px] sm:leading-9"

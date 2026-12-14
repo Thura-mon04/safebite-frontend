@@ -223,16 +223,20 @@ Touch targets are at least 44×44px.
   must not produce a zero chart. In Results, ingredient cards may repeat the
   status as a 4px left accent while keeping the text badge.
 - **Result product header and preference check:** Results starts with one Surface
-  card for the single scan image, product name, brand, serving size, and the
-  visible `နမူနာရလဒ်` badge when the result is mock data. Use a Soft Green image
-  frame and a Primary Green-tinted card outline to connect the header to the
-  result palette. Do not add a gallery, rating, favorite, shop CTA, or a general
+  card for the single scan image, product name, brand, and serving size. Use a
+  Soft Green image frame and a Primary Green-tinted card outline to connect the
+  header to the result palette. Do not add a gallery, rating, favorite, shop CTA, or a general
   "fit / not fit" verdict. Follow it only with actual `healthConcerns`
   (`allergy-match` and `review`); the absence of a concern must never be
   presented as a safety claim.
 - **Review product context:** Review reuses the Results product card for scan
   continuity, without nutrition or preference modules. Keep the same Soft Green
-  image frame, Primary Green-tinted outline, and visible demo badge.
+  image frame and Primary Green-tinted outline.
+- **Analysis warnings and partial coverage:** Render backend `warnings` in a
+  neutral Surface card with the shared InfoIcon and a readable list. Do not use
+  danger styling or turn warnings into a safety verdict. When coverage is
+  partial, the notice must name the backend `unreadable_fields` so uncertainty is
+  specific rather than generic.
 - **Result macro composition:** Results may show one derived macro-energy band
   only when total fat, total carbohydrates, and protein are all declared in
   parseable grams. Calculate relative energy shares from the label amounts and

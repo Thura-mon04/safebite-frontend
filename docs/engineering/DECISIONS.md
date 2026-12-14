@@ -19,7 +19,7 @@ instead of restating rationale.
 | D3 | Persist dietary preferences in localStorage | Accepted |
 | D4 | Defer scan history from MVP | Accepted |
 | D5 | Fresh & Friendly direction with approved Fresh Green palette and typography | Accepted |
-| D6 | Mock-first service boundary; Laravel analysis contract confirmed | Accepted |
+| D6 | Analysis service boundary; Laravel analysis contract confirmed | Accepted |
 | D7 | HashRouter as the initial routing choice | Accepted |
 | D8 | Tailwind CSS for styling | Accepted |
 | D9 | Feature branches and PR workflow; no direct pushes to `main` | Accepted |
@@ -110,15 +110,15 @@ instead of restating rationale.
 ## D6 — Analysis service boundary and confirmed API contract
 
 - **Status:** Accepted
-- **Updated:** 2026-12-12 (API contract confirmed)
-- **Context:** The UI was built against a mock analysis service while the
-  Laravel backend did not exist. A Laravel analysis endpoint is now available;
-  Gemini Free Tier remains the *planned* AI provider behind that backend — no
-  Gemini call exists in this repository.
+- **Updated:** 2026-12-14 (demo fallback removed)
+- **Context:** The UI was originally built against a mock analysis service while
+  the Laravel backend did not exist. The Laravel analysis endpoint is now
+  available; Gemini runs behind that backend — no Gemini call exists in this
+  repository.
 - **Decision:** Keep a single analysis interface (`src/services/`). The UI imports
-  only that boundary. `ScanProvider` selects the HTTP adapter when
-  `VITE_API_BASE_URL` is set and the demo mock otherwise. The confirmed
-  contract is:
+  only that boundary. `ScanProvider` uses the HTTP adapter and requires
+  `VITE_API_BASE_URL`; a missing URL is a configuration error, never a demo
+  fallback. The confirmed contract is:
   - `POST {VITE_API_BASE_URL}/api/analyze-food-label`
   - `multipart/form-data` fields: `image`, `dietary_preferences[]`,
     `allergens_to_avoid[]`
@@ -130,11 +130,12 @@ instead of restating rationale.
     network/service errors.
 - **Rationale:** UI can swap implementations without component rewrites while
   keeping the real contract in one adapter.
-- **Implications:** UI components import only the interface; mock fixtures must
-  model all required states (success, partial, unreadable, network, quota,
-  server). Additional endpoints, payload fields, auth, rate limits, and
-  upload-size limits must not be assumed; extend this contract only with
-  explicit approval. The API key stays server-side.
+- **Implications:** UI components import only the interface; the HTTP adapter
+  maps every confirmed response field, keeps missing values as `null`, and
+  handles success, partial, unreadable, network, quota, and server states.
+  Additional endpoints, payload fields, auth, rate limits, and upload-size
+  limits must not be assumed; extend this contract only with explicit approval.
+  The API key stays server-side.
 - **Open questions:** Auth, rate limits, and server-side upload limits are TBD.
 
 ## D7 — Routing choice

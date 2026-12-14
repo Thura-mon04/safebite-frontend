@@ -17,7 +17,7 @@ may only be marked `Done` when it is genuinely completed **and verified**
 
 ## MVP constraints reflected in this board
 
-- Frontend-only repository; the Laravel analysis API is consumed through the HTTP service adapter when `VITE_API_BASE_URL` is configured, with mock data otherwise (D6).
+- Frontend-only repository; the Laravel analysis API is consumed through the HTTP service adapter and requires `VITE_API_BASE_URL` (D6). There is no demo fallback.
 - **The Gemini API key must never be exposed in the Vite frontend** — Gemini runs server-side, post-MVP (planned, not implemented).
 - Image **capture and upload** are supported; camera capture uses an in-app `getUserMedia` viewfinder with a gallery fallback (D13).
 - **One image per scan** (D2).
@@ -84,12 +84,12 @@ may only be marked `Done` when it is genuinely completed **and verified**
 | T4.4 | Image preview + replace screen | P0 | Not Started | T4.3 | Preview selected image; "choose another image" and "analyze" actions; safe back navigation; object URL revoked correctly |
 | T4.5 | In-app camera capture via `getUserMedia` | P0 | In Progress | T4.1, D13 | Live viewfinder opens on mobile and desktop; canvas capture produces a JPEG through the existing scan path; permission denied/unsupported/insecure-context states show Myanmar guidance with gallery fallback; stream stops on close, capture, and unmount; lint + build pass; real-device QA recorded |
 
-## Phase 5 — Mock analysis service and result experience
+## Phase 5 — Analysis service and result experience
 
 | ID | Description | Priority | Status | Dependencies | Acceptance criteria |
 |---|---|---|---|---|---|
 | T5.1 | Service interface (`src/services/analysisService.interface.js`) | P0 | Not Started | T1.6, D6 | JSDoc contract: `analyzeImage(image, preferences) → AnalysisResult`; result schema documented; **no backend endpoint or payload invented** |
-| T5.2 | Mock service + fixtures (`analysisService.mock.js`, `src/data/mockResults.js`) | P0 | Not Started | T5.1 | Simulated latency; fixtures: safe / warning / danger / partial-uncertain / unreadable / network / quota / server / missing-nutrition; missing values stored as `null`/absent (**never 0**); **no fabricated ingredients** |
+| T5.2 | Backend analysis integration (`analysisService.http.ts`) | P0 | In Progress | T5.1 | HTTP adapter posts the image and preferences; maps product facts, nutrition, ingredients, additives, allergens, health concerns, unreadable fields, and warnings; missing values stay `null`/`Not available` (**never 0**); no demo fallback; network/quota/upload/server states handled |
 | T5.3 | Service swap point (`src/services/index.js`) | P0 | Not Started | T5.2 | UI imports only this module; switching to a future http implementation = single-file change; lint + build pass |
 | T5.4 | Analysis loading screen with transparent stages | P0 | Not Started | T4.2, T5.3 | Named stages visible per UX-FLOWS; progress indication; cancel/back allowed; `aria-live` announcement |
 | T5.5 | Results — personalized allergy/dietary alerts | P0 | Not Started | T3.2, T5.3 | Matches result against saved preferences; severity-styled alert cards; explicit no-match state |

@@ -9,7 +9,9 @@ import {
   INGREDIENT_STATUS_ACCENT,
   INGREDIENT_STATUS_COPY,
 } from "../../features/scan/ingredientSummary";
+import { AnalysisWarnings } from "../../features/scan/components/AnalysisWarnings";
 import { IngredientStatusSummary } from "../../features/scan/components/IngredientStatusSummary";
+import { PartialCoverageNotice } from "../../features/scan/components/PartialCoverageNotice";
 import { EmptyResults } from "./components/EmptyResults";
 import { LabelFacts } from "./components/LabelFacts";
 import { MacroSummary } from "./components/MacroSummary";
@@ -36,20 +38,13 @@ export const ResultsPage = () => {
         brand={label?.brand}
         servingSize={label?.servingSize}
         servingsPerContainer={label?.servingsPerContainer}
-        isDemo={state.analysis?.source === "mock-demo"}
       />
 
       {state.analysis?.coverage === "partial" && (
-        <p
-          role="status"
-          className="flex gap-2.5 border-y border-text/10 py-3 text-[13px] leading-5 text-text/80"
-        >
-          <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-          <span>
-            ဖတ်မရသေးသောစာသားရှိပါသည်။ အချက်အလက်ကို အတည်ပြုရန် လိုအပ်ပါသည်။
-          </span>
-        </p>
+        <PartialCoverageNotice fields={label?.unreadableFields ?? []} />
       )}
+
+      <AnalysisWarnings warnings={label?.warnings ?? []} />
 
       {label && <PreferenceCheck concerns={label.healthConcerns} />}
       {label && <MacroSummary nutrition={label.nutrition} />}
