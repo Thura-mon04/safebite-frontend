@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowIcon } from "@/components/icons/ArrowIcon";
 import { ImageIcon } from "@/components/icons/ImageIcon";
-import { LeafIcon } from "@/components/icons/LeafIcon";
+import { FoodIcon } from "@/components/icons/FoodIcon";
 import { StateScreen } from "@/components/layout/StateScreen";
 import { Button } from "@/components/ui/button";
 
@@ -10,7 +10,7 @@ export const EmptyResults = () => {
   return (
     <StateScreen
       titleId="empty-results-title"
-      icon={<LeafIcon className="h-6 w-6" />}
+      icon={<FoodIcon className="h-7 w-7" />}
       title="ရလဒ်မရှိသေးပါ"
       description="အစားအစာ label ပုံတစ်ပုံရွေးပြီး ပါဝင်ပစ္စည်းတွေကို စစ်ဆေးကြည့်ပါ။"
       actions={
