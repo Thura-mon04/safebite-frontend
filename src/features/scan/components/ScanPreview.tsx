@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { motion, useMotionValue, useScroll, useTransform } from "motion/react";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { BackIcon } from "@/components/icons/BackIcon";
 import { ReplaceIcon } from "@/components/icons/ReplaceIcon";
@@ -8,6 +10,8 @@ import { ScanStatus } from "./ScanStatus";
 interface ScanPreviewProps {
   previewUrl: string;
   error: ScanErrorKind | null;
+  /** True while the analysis request is in flight but the sheet has not taken over yet. */
+  busy: boolean;
   onAnalyze: () => void;
   onReplace: () => void;
   onManualReview: () => void;
@@ -21,6 +25,7 @@ interface ScanPreviewProps {
 export const ScanPreview = ({
   previewUrl,
   error,
+  busy,
   onAnalyze,
   onReplace,
   onManualReview,
@@ -28,10 +33,43 @@ export const ScanPreview = ({
   const canAnalyze =
     error !== "upload-rejected" && error !== "preferences-rejected";
 
+  const reduceMotion = useMotionValue(0);
+  useEffect(() => {
+    // motion's useReducedMotion() reads the preference only once at mount
+    // (its source carries a TODO for live updates), so subscribe here. The
+    // flag enters the transform below as a MotionValue input, which keeps
+    // style.scale a MotionValue at all times — swapping between a MotionValue
+    // and a static number would leave motion's inline transform behind and
+    // the photo would stay shrunk after the preference changes.
+    const query = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => reduceMotion.set(query.matches ? 1 : 0);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, [reduceMotion]);
+
+  const { scrollYProgress, scrollYLength } = useScroll();
+  // Scroll-linked zoom: scrolling down shrinks the photo to 90% of its size
+  // and scrolling back to the top restores it. Progress is normalized across
+  // whatever scroll range the viewport leaves, so the full range is reached
+  // on any device instead of stalling part-way. motion's progress() returns
+  // 1 for a zero-length range, which would report a page that cannot scroll
+  // as "fully scrolled" and leave the photo shrunk at rest — so gate on the
+  // measured range: no scrollable range means the photo stays at 100%.
+  const scale = useTransform<number, number>(
+    [scrollYProgress, scrollYLength, reduceMotion],
+    ([progress, length, reduce]) =>
+      reduce || length === 0 ? 1 : 1 - progress * 0.1,
+  );
+
   return (
     <main className="min-h-dvh bg-text text-white">
       <div className="relative mx-auto flex min-h-dvh w-full max-w-[560px] flex-col">
-        <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
+        {/* The control row sticks to the top while the page scrolls, so back,
+            the status pill, and replace stay reachable over the photo. Opaque
+            `bg-text` matches the surface below, so it is invisible at rest and
+            content passes cleanly behind it once pinned. */}
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 bg-text px-4 pt-[max(1rem,env(safe-area-inset-top))]">
           <Link
             to="/"
             data-scan-back-link
@@ -55,10 +93,13 @@ export const ScanPreview = ({
           </button>
         </header>
 
-        <div className="flex min-h-[14rem] flex-1 items-center justify-center px-4 pb-6 pt-24">
-          <img
+        {/* The header now occupies flow space, so the old `pt-24` overlay
+            clearance becomes ordinary padding. */}
+        <div className="flex min-h-[14rem] flex-1 items-center justify-center px-4 pt-4 pb-6">
+          <motion.img
             src={previewUrl}
             alt="ရွေးချယ်ထားသော အစားအစာ label ပုံ"
+            style={{ scale }}
             className="max-h-[56vh] w-auto max-w-full rounded-[20px] border border-white/15 object-contain shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)] sm:max-h-[58vh]"
           />
         </div>
@@ -98,9 +139,15 @@ export const ScanPreview = ({
                 type="button"
                 size="lg"
                 onClick={onAnalyze}
+                disabled={busy}
+                aria-busy={busy}
                 className="w-full"
               >
-                {error ? "ထပ်စမ်းမည်" : "Ingredients ကို ဖတ်မည်"}
+                {busy
+                  ? "Label ကို ဖတ်နေပါတယ်…"
+                  : error
+                    ? "ထပ်စမ်းမည်"
+                    : "Ingredients ကို ဖတ်မည်"}
               </Button>
               {error === "unreadable-label" && (
                 <Button

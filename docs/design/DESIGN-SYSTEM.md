@@ -121,7 +121,8 @@ to edge.
 - Small radius (`rounded-input`, `8px`) for inputs and compact controls.
 - Medium radius (`rounded-card`, `16px`) for cards and primary containers.
 - Large radius (`rounded-panel`, `24px`) for hero surfaces, camera error panels,
-  and preview sheets, including modal dialog surfaces.
+  and preview sheets, including modal dialog surfaces. The flow bottom sheet
+  uses it on the top corners only (`rounded-t-panel`).
 - Pill radius (`rounded-pill`, `999px`) for chips, status badges, and prominent
   page-level actions (see the button radius rule in §5).
 
@@ -253,6 +254,53 @@ Touch targets are at least 44×44px.
   preview, white camera controls, a visible framing guide, and a large shutter.
   Stop camera tracks on capture, close, navigation, and unmount. If camera
   access fails, show an icon + text error and a gallery fallback.
+- **Image preview controls and photo:** the preview's control row (back,
+  `Label စစ်ဆေးရန်`, replace) is sticky on the Text surface — in flow above the
+  photo at rest, pinned to the top while the page scrolls, and opaque so
+  content passes behind it. The photo scales with scroll: 100% → 90% across
+  the page's scroll progress and back, and ±10% is the whole budget. Drive it
+  with motion values (no per-frame React renders) and `transform` only, so
+  nothing below it reflows. Under `prefers-reduced-motion` the scale is pinned
+  to 1 while the sticky row keeps working — sticky is layout, not motion.
+
+### Bottom sheet presentation and motion
+
+Ingredient Review and Analysis Result are presented as one animated,
+full-height bottom sheet (`FlowSheet`) instead of a paper page, so the scan
+flow reads as a single native stack. The composition mirrors Image Preview:
+the captured label photo peeks above the panel on the dark Text backdrop, and
+the white Surface panel carries a decorative drag handle, a compact
+back/title header, a scrollable content region, and the sticky action bar.
+
+- **Sizing:** the sheet is near full height at every width, caps at
+  `max-w-180`, and stays centered; there is no separate mobile and desktop
+  layout, and the backdrop stays dark at all breakpoints.
+- **Scrolling:** only the content region scrolls, with `overscroll-contain`
+  so scroll does not chain to the backdrop. The header and footer stay fixed
+  and the page itself never scrolls.
+- **Anatomy:** the drag handle and the photo peek are decorative
+  (`aria-hidden`); the product header inside the sheet exposes the same
+  image with real alt text. The footer is the slot for the step's action row,
+  keeping the approved pill radius and 44px touch targets.
+- **Dismissal:** back actions route through the unfinished-scan guard and
+  run the exit animation first — the sheet slides down, then navigation
+  happens. The forward action hands straight over to the next sheet, which
+  plays its own rise, so only one sheet moves at a time. Dismissal never
+  bypasses the guard, and the guard never delays the animation.
+- **Motion budgets:** the sheet entry/exit is a single spring
+  (`stiffness 380`, `damping 38`, `mass 0.9`); content crossfades between
+  analysis phases are 180ms ease-out. Nothing animates layout, and no other
+  element on the sheet moves.
+- **Reduced motion:** the sheet wraps its subtree in `MotionConfig
+  reducedMotion="user"`, so under `prefers-reduced-motion: reduce` every
+  transform in the sheet — the entry/exit slide and the content crossfades'
+  offset — drops out to an instant state change, while opacity fades may
+  remain. Dismissal notifies the caller right away so navigation is never
+  delayed, and the global CSS guard in `index.css` still zeroes CSS
+  transitions and animations.
+- **Fallback states are not sheets:** Empty Review and Empty Results stay
+  full `StateScreen` pages, because they are fallbacks rather than steps of
+  the flow.
 
 ### Shared UI primitives
 
@@ -297,6 +345,11 @@ serve one feature. Current intentional custom components:
 - `CameraView` — full-screen camera surface with framing corners, a shutter,
   gallery fallback, and camera lifecycle/error handling.
 - `ScanPreview` — photo-first review surface with a white bottom action sheet.
+- `FlowSheet` — full-height animated bottom sheet carrying the Review and
+  Results steps: dark backdrop with the label photo peek, decorative handle,
+  compact back/title header, internally scrolling content region, and the
+  footer action slot. Owns the entry/exit spring, the caller-driven dismissal
+  hand-back, and the reduced-motion opt-out.
 - `HeroPhoto` — licensed editorial label/pantry photo group with green scan
   corners, overlapping ingredient circles, and an example marker.
 - `OptionChip` — multi-select toggle with `aria-pressed`; selected chips pair
