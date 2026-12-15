@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowIcon } from "@/components/icons/ArrowIcon";
 import { ImageIcon } from "@/components/icons/ImageIcon";
-import { ScanIcon } from "@/components/icons/ScanIcon";
+import { TextIcon } from "@/components/icons/TextIcon";
 import { StateScreen } from "@/components/layout/StateScreen";
 import { Button } from "@/components/ui/button";
 
@@ -10,7 +10,7 @@ export const EmptyReview = () => {
   return (
     <StateScreen
       titleId="empty-review-title"
-      icon={<ScanIcon className="h-6 w-6" />}
+      icon={<TextIcon className="h-7 w-7" />}
       title="ပြန်စစ်ရန် ပုံမရှိသေးပါ"
       description="အစားအစာ label ပုံကို အရင်ရွေးပြီး ဖတ်ထားတဲ့စာသားကို ပြန်စစ်နိုင်ပါတယ်။"
       actions={

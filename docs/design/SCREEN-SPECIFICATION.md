@@ -118,11 +118,33 @@ original aspect ratio. Provide **Replace Image** and **Analyze Ingredients**
 actions. Back to Home triggers the existing unfinished-scan guard so the
 consequence is predictable. Replacing an image returns to the camera and clears
 the prior selection. The white sheet may also surface scan errors and the
-manual-entry option when the label is unreadable.
+manual-entry option when the label is unreadable. Starting the analysis begins
+the request immediately and hands off to the Ingredient Review sheet; until
+the sheet arrives the preview stays in place with a busy analyze action. If
+analysis cannot start (missing API configuration), the error stays on this
+sheet rather than navigating.
+
+The control row (back, `Label စစ်ဆေးရန်`, replace) is sticky on the dark
+surface: in normal flow above the photo at rest, pinned to the top while the
+page scrolls, and opaque so content passes behind it instead of through it.
+The photo responds to scrolling — scrolling down shrinks it from 100% to 90%
+of its size and scrolling back to the top restores it, driven by normalized
+scroll progress so the full range is reached on any scroll length. This is a
+transform only and must never reflow the sheet below. Under
+`prefers-reduced-motion` the photo stays at 100% while the sticky control row
+keeps working, because sticky is layout rather than motion.
 
 ### Ingredient Review
 
-After analysis, start with the same single product context card as Results:
+Present the step as the animated full-height bottom sheet on the dark label
+backdrop (see DESIGN-SYSTEM §5, "Bottom sheet presentation and motion"). The
+sheet owns every analysis phase: while the request is in flight it shows the
+Analysis Loading state inside the sheet, a finished analysis crossfades to the
+editable ingredient fields, and a failure slides the sheet back down to the
+scan step, which owns the error UI. Without a scan there is no sheet — Empty
+Review stays a full page.
+
+Inside the sheet, start with the same single product context card as Results:
 scan image, product name, brand, and serving details. It is context only; do not
 add nutrition, preference checks, or a verdict before the editable fields. Preserve
 the original extracted text. When coverage is partial, name the backend
@@ -132,14 +154,19 @@ ingredient-status summary above them. The summary is a composition of the actual
 total ingredients plus readable, uncertain, and edited counts (manual entries
 only when present). It must expose the same information as text, not color
 alone, and it must update as the user edits. Do not add a confidence score,
-safety verdict, nutrition chart, or invented category.
+safety verdict, nutrition chart, or invented category. The step's action row
+lives in the sheet footer: **နောက်သို့** dismisses to the scan step after the
+exit animation, and **ရလဒ်ကြည့်မည်** hands off to the results sheet.
 
 ### Analysis Loading
 
 Show honest progress feedback using named stages such as preparing, reading the
 label, and organizing the result only when those stages reflect real product
 work. Use a spinner/skeleton and an accessible live announcement. Never display
-a fake percentage, countdown, or fabricated intermediate ingredient data.
+a fake percentage, countdown, or fabricated intermediate ingredient data. In
+the sheet flow this state renders inside the Ingredient Review sheet while the
+request is in flight; it never becomes a separate route or a full page of its
+own.
 
 ### Route Loading
 
@@ -156,6 +183,12 @@ useful action. The 500 page uses the approved danger tokens for its icon only;
 the heading and explanation carry the meaning. Never expose raw stack traces.
 
 ### Analysis Result
+
+Present the step as the same animated full-height bottom sheet as Ingredient
+Review, rising over the label photo when the review sheet hands off. The step
+action row (**ပြန်ပြင်မည်**, **Scan အသစ်**) lives in the sheet footer, and both
+actions dismiss the sheet before navigating. Without a finished scan there is
+no sheet — Empty Results stays a full page.
 
 Start with one product header built from the single scan image, product name,
 brand, and serving size. Do not show a gallery, rating, favorite, shop

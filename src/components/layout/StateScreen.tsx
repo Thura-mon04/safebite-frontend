@@ -64,6 +64,18 @@ export const StateScreen = ({
             role={role}
             className="w-full text-center"
           >
+            {icon && (
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "mx-auto flex h-16 w-16 items-center justify-center rounded-card border border-text/15 bg-surface",
+                  tone === "danger" ? "text-danger" : "text-primary",
+                )}
+              >
+                {icon}
+              </span>
+            )}
+
             {code && (
               <p
                 className={cn(
@@ -81,7 +93,7 @@ export const StateScreen = ({
               id={titleId}
               className={cn(
                 "text-balance text-[26px] leading-9 font-bold tracking-[-0.02em] text-text",
-                code ? "mt-4" : "mt-5",
+                code ? "mt-4" : icon ? "mt-5" : "mt-0",
               )}
             >
               {title}

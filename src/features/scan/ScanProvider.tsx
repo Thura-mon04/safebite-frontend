@@ -38,8 +38,9 @@ export const ScanProvider = ({ children }: { children: ReactNode }) => {
     }
   }
 
-  const analyze = async (): Promise<boolean> => {
-    if (!state.file || activeAnalysis.current) return false
+  const startAnalysis = (): boolean => {
+    const file = state.file
+    if (!file || activeAnalysis.current) return false
     if (!analysisService) {
       dispatch({ type: 'analysis-error', error: 'configuration-error' })
       return false
@@ -50,27 +51,32 @@ export const ScanProvider = ({ children }: { children: ReactNode }) => {
     const stored = readPreferencesRecord()
     const preferences = stored.status === 'ok' ? stored.record.preferences : undefined
 
+    // Dispatched before returning so the caller can navigate to the review
+    // sheet in the same tick and the loading state is already active there.
     dispatch({ type: 'processing' })
-    try {
-      const result = await analysisService.analyzeImage({
-        image: state.file,
-        preferences,
-        signal: request.signal,
-      })
-      if (request.signal.aborted) return false
-      dispatch({ type: 'analysis-success', result })
-      return true
-    } catch (error) {
-      if (!request.signal.aborted) {
-        dispatch({
-          type: 'analysis-error',
-          error: error instanceof AnalysisError ? error.kind : 'service-error',
+
+    void (async () => {
+      try {
+        const result = await analysisService.analyzeImage({
+          image: file,
+          preferences,
+          signal: request.signal,
         })
+        if (request.signal.aborted) return
+        dispatch({ type: 'analysis-success', result })
+      } catch (error) {
+        if (!request.signal.aborted) {
+          dispatch({
+            type: 'analysis-error',
+            error: error instanceof AnalysisError ? error.kind : 'service-error',
+          })
+        }
+      } finally {
+        if (activeAnalysis.current === request) activeAnalysis.current = null
       }
-      return false
-    } finally {
-      if (activeAnalysis.current === request) activeAnalysis.current = null
-    }
+    })()
+
+    return true
   }
 
   const resetScan = () => {
@@ -83,7 +89,7 @@ export const ScanProvider = ({ children }: { children: ReactNode }) => {
   const value: ScanContextValue = {
     state,
     selectImage,
-    analyze,
+    startAnalysis,
     updateIngredient: (id, value) => dispatch({ type: 'update-ingredient', id, value }),
     setManualInput: (value) => dispatch({ type: 'set-manual-input', value }),
     enterManualReview: () => dispatch({ type: 'manual-review' }),
