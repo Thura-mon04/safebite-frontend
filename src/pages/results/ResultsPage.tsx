@@ -1,4 +1,10 @@
+import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { Flame, TriangleAlert } from "lucide-react";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
+import { getMacroBreakdown } from "@/lib/nutrition";
+import { readDailyCalorieTarget } from "@/features/preferences/PreferencesSetupPage";
+import type { LabelDetails } from "@/services/analysisService.interface";
 import { motion } from "motion/react";
 import { PAGE_METADATA, usePageMetadata } from "@/lib/pageMetadata";
 import { FlowSheet } from "@/components/layout/FlowSheet";
@@ -22,6 +28,128 @@ import { PreferenceCheck } from "./components/PreferenceCheck";
 import { ResultHeader } from "./components/ResultHeader";
 
 /**
+ * The API preserves the original label string, including units. Compare only
+ * a single interpretable calorie amount; never pick one of multiple columns.
+ * A plain number in the API's calories field denotes food Calories (kcal).
+ */
+const parseCalorieAmount = (raw: string | null | undefined): number | null => {
+  if (!raw) return null;
+
+  const match = raw.trim().match(
+    /^(?:calories\s*:?\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(?:kcal|calories?)?(?:\s*(?:per\s+|\/\s*)(?:serving|100\s*g|100\s*ml|package|container))?$/iu,
+  );
+  if (!match) return null;
+  const value = Number(match[1].replace(/,/g, ""));
+  return Number.isFinite(value) && value >= 0 ? value : null;
+};
+
+const getCalorieSummary = (
+  nutrition: LabelDetails["nutrition"] | undefined,
+) => {
+  const declared = nutrition?.calories?.trim() || null;
+  const kcal = parseCalorieAmount(declared);
+  // Preserve the label's missing value. A separate 4/4/9 estimate is only
+  // possible when all three numeric macro quantities are present.
+  const macros = !declared && nutrition ? getMacroBreakdown(nutrition) : null;
+  const macroTotal = macros
+    ? macros.protein.calories + macros.carbohydrates.calories + macros.fat.calories
+    : null;
+  const estimate = macroTotal !== null && Number.isFinite(macroTotal)
+    ? Number(macroTotal.toFixed(2))
+    : null;
+  return { declared, kcal, estimate };
+};
+
+const exceedsCalorieTarget = (
+  kcal: number | null,
+  target: number | null,
+): boolean =>
+  kcal !== null && Number.isFinite(kcal) &&
+  target !== null && Number.isSafeInteger(target) && target > 0 &&
+  kcal > target;
+
+interface CalorieSummaryProps {
+  nutrition: LabelDetails["nutrition"] | undefined;
+  dailyCalorieTarget: number | null;
+}
+
+const formatCalories = (value: number): string =>
+  new Intl.NumberFormat("en-US", { maximumFractionDigits: 20 }).format(value);
+
+const CalorieSummary = ({
+  nutrition,
+  dailyCalorieTarget,
+}: CalorieSummaryProps) => {
+  const { declared, kcal, estimate } = getCalorieSummary(nutrition);
+  const estimated = kcal === null && estimate !== null;
+  const amount = kcal ?? estimate;
+  const overTarget = exceedsCalorieTarget(amount, dailyCalorieTarget);
+
+  return (
+    <section aria-labelledby="calorie-summary-title" className="space-y-3">
+      <div className="rounded-card border border-primary/15 bg-soft-green/60 p-4 sm:p-5">
+        <div className="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="flex size-10 shrink-0 items-center justify-center rounded-input bg-surface text-primary"
+          >
+            <Flame className="size-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 id="calorie-summary-title" className="text-[14px] leading-6 font-bold text-text">
+              ကယ်လိုရီ
+            </h2>
+            <p className="mt-1 font-en text-[24px] leading-8 font-bold wrap-break-word tabular-nums text-text">
+              {kcal !== null
+                ? <>{formatCalories(kcal)} <span className="text-[14px] font-semibold">kcal</span></>
+                : declared ?? "Not available"}
+            </p>
+            {kcal !== null && declared && (
+              <p className="mt-1 text-[12px] leading-5 text-text/80">
+                Label တွင် ဖော်ပြထားသည် · <span className="font-en">{declared}</span>
+              </p>
+            )}
+            {estimated && estimate !== null && (
+              <div className="mt-2">
+                <p className="text-[13px] leading-5 text-text/80">
+                  ပရိုတင်း၊ ကာဗိုဟိုက်ဒရိတ်နှင့် အဆီတို့မှ တွက်ထားသော ခန့်မှန်းတန်ဖိုး
+                </p>
+                <p className="mt-1 font-en text-[20px] leading-7 font-bold text-text">
+                  ≈ {formatCalories(estimate)} kcal
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+        <p className="mt-3 text-[12px] leading-5 text-text/80">
+          Label ပါ ပမာဏကိုသာ ပြထားခြင်းဖြစ်ပြီး တစ်နေ့တာ စားသုံးပြီးသော စုစုပေါင်း ကယ်လိုရီ မဟုတ်ပါ။
+        </p>
+        {dailyCalorieTarget !== null && amount === null && (
+          <p className="mt-1 text-[12px] leading-5 text-text/80">
+            ကယ်လိုရီပမာဏကို အတည်ပြု၍ မရသေးသောကြောင့် သတ်မှတ်ချက်နှင့် မနှိုင်းယှဉ်နိုင်ပါ။
+          </p>
+        )}
+      </div>
+      {overTarget && dailyCalorieTarget !== null && amount !== null && (
+        <Alert
+          icon={<TriangleAlert className="size-4" />}
+          className="border-preference-review-border bg-preference-review-surface text-preference-review-text"
+        >
+          <AlertTitle>
+            {estimated ? "ခန့်မှန်းကယ်လိုရီ သတ်မှတ်ချက်ထက် ကျော်နေပါသည်" : "ကယ်လိုရီ သတ်မှတ်ချက်ထက် ကျော်နေပါသည်"}
+          </AlertTitle>
+          <AlertDescription className="leading-6">
+            {estimated ? "Label မှ တွက်ထားသော ခန့်မှန်းပမာဏ" : "ယခု Label ပါ ပမာဏ"} ({estimated && "≈ "}{formatCalories(amount)} kcal) သည်
+            သင်ထည့်ထားသော တစ်နေ့တာ သတ်မှတ်ချက် ({formatCalories(dailyCalorieTarget)} kcal) ထက် များနေပါသည်။
+            ဤနှိုင်းယှဉ်မှုသည် စားသုံးပြီးသော တစ်နေ့တာပမာဏကို မတွက်ပါ။
+          </AlertDescription>
+        </Alert>
+      )}
+    </section>
+  );
+};
+
+/**
  * Results step, presented as the same animated bottom sheet as Review. It
  * rises over the label photo as the review sheet hands off, and dismissal
  * slides back down before the route change so the flow reads as one native
@@ -33,6 +161,7 @@ export const ResultsPage = () => {
   const navigate = useNavigate();
   const { state, resetScan } = useScan();
   const label = state.analysis?.label;
+  const [dailyCalorieTarget] = useState(readDailyCalorieTarget);
   const { exitRequested, requestExit, handleExited } = useSheetExit();
 
   const dismissTo = (to: "/scan" | "/review") =>
@@ -99,6 +228,10 @@ export const ResultsPage = () => {
         <AnalysisWarnings warnings={label?.warnings ?? []} />
 
         {label && <PreferenceCheck concerns={label.healthConcerns} />}
+        <CalorieSummary
+          nutrition={label?.nutrition}
+          dailyCalorieTarget={dailyCalorieTarget}
+        />
         {label && <MacroSummary nutrition={label.nutrition} />}
         {label && <NutritionDetails nutrition={label.nutrition} />}
 
