@@ -5,8 +5,10 @@ import { Skeleton } from "@/components/ui/skeleton";
  * Analysis loading state on the paper canvas.
  *
  * The named stages stay honest: no percentage, countdown, or fake ingredient
- * data. The skeleton rows are decorative placeholders only (`aria-hidden`), so
- * assistive technology hears the real status text, not the shapes.
+ * data. The scan illustration is decorative (aria-hidden): a Soft Green stage
+ * around the ScanIcon with a Primary Green beam sweeping across the barcode,
+ * static under reduced motion. The skeleton rows are decorative placeholders
+ * only, so assistive technology hears the real status text, not the shapes.
  */
 export const AnalysisLoading = () => {
   return (
@@ -16,14 +18,12 @@ export const AnalysisLoading = () => {
       aria-labelledby="analysis-loading-title"
       className="text-center"
     >
-      <div className="relative mx-auto flex h-20 w-20 items-center justify-center">
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 animate-pulse rounded-pill border-2 border-primary/25 motion-reduce:animate-none"
-        />
-        <span className="relative flex h-14 w-14 items-center justify-center rounded-pill border border-text/15 bg-surface text-primary">
-          <ScanIcon className="h-6 w-6" />
-        </span>
+      <div
+        aria-hidden="true"
+        className="relative mx-auto flex h-20 w-20 items-center justify-center overflow-hidden rounded-pill border border-primary/15 bg-soft-green text-primary"
+      >
+        <ScanIcon className="h-7 w-7" />
+        <span className="animate-scan-beam absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-primary/0 via-primary/30 to-primary/0 motion-reduce:hidden" />
       </div>
 
       <p className="mt-4 text-[13px] leading-5 font-semibold text-primary">

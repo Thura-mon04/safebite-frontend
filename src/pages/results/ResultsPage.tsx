@@ -33,9 +33,11 @@ import { ResultHeader } from "./components/ResultHeader";
 const parseCalorieAmount = (raw: string | null | undefined): number | null => {
   if (!raw) return null;
 
-  const match = raw.trim().match(
-    /^(?:calories\s*:?\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(?:kcal|calories?)?(?:\s*(?:per\s+|\/\s*)(?:serving|100\s*g|100\s*ml|package|container))?$/iu,
-  );
+  const match = raw
+    .trim()
+    .match(
+      /^(?:calories\s*:?\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(?:kcal|calories?)?(?:\s*(?:per\s+|\/\s*)(?:serving|100\s*g|100\s*ml|package|container))?$/iu,
+    );
   if (!match) return null;
   const value = Number(match[1].replace(/,/g, ""));
   return Number.isFinite(value) && value >= 0 ? value : null;
@@ -50,11 +52,14 @@ const getCalorieSummary = (
   // possible when all three numeric macro quantities are present.
   const macros = !declared && nutrition ? getMacroBreakdown(nutrition) : null;
   const macroTotal = macros
-    ? macros.protein.calories + macros.carbohydrates.calories + macros.fat.calories
+    ? macros.protein.calories +
+      macros.carbohydrates.calories +
+      macros.fat.calories
     : null;
-  const estimate = macroTotal !== null && Number.isFinite(macroTotal)
-    ? Number(macroTotal.toFixed(2))
-    : null;
+  const estimate =
+    macroTotal !== null && Number.isFinite(macroTotal)
+      ? Number(macroTotal.toFixed(2))
+      : null;
   return { declared, kcal, estimate };
 };
 
@@ -62,8 +67,11 @@ const exceedsCalorieTarget = (
   kcal: number | null,
   target: number | null,
 ): boolean =>
-  kcal !== null && Number.isFinite(kcal) &&
-  target !== null && Number.isSafeInteger(target) && target > 0 &&
+  kcal !== null &&
+  Number.isFinite(kcal) &&
+  target !== null &&
+  Number.isSafeInteger(target) &&
+  target > 0 &&
   kcal > target;
 
 interface CalorieSummaryProps {
@@ -94,19 +102,31 @@ const CalorieSummary = ({
             <Flame className="size-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 id="calorie-summary-title" className="text-[14px] leading-6 font-bold text-text">
+            <h2
+              id="calorie-summary-title"
+              className="text-[14px] leading-6 font-bold text-text"
+            >
               ကယ်လိုရီ
             </h2>
             <p className="mt-1 font-en text-[24px] leading-8 font-bold wrap-break-word tabular-nums text-text">
-              {kcal !== null
-                ? <>{formatCalories(kcal)} <span className="text-[14px] font-semibold">kcal</span></>
-                : estimated && estimate !== null
-                  ? <>≈ {formatCalories(estimate)} <span className="text-[14px] font-semibold">kcal</span></>
-                  : "Not available"}
+              {kcal !== null ? (
+                <>
+                  {formatCalories(kcal)}{" "}
+                  <span className="text-[14px] font-semibold">kcal</span>
+                </>
+              ) : estimated && estimate !== null ? (
+                <>
+                  ≈ {formatCalories(estimate)}{" "}
+                  <span className="text-[14px] font-semibold">kcal</span>
+                </>
+              ) : (
+                "Not available"
+              )}
             </p>
             {kcal !== null && declared && (
               <p className="mt-1 text-[12px] leading-5 text-text/80">
-                Label တွင် ဖော်ပြထားသည် · <span className="font-en">{declared}</span>
+                Label တွင် ဖော်ပြထားသည် ·{" "}
+                <span className="font-en">{declared}</span>
               </p>
             )}
             {estimated && estimate !== null && (
@@ -131,11 +151,14 @@ const CalorieSummary = ({
           className="border-preference-review-border bg-preference-review-surface text-preference-review-text"
         >
           <AlertTitle>
-            {estimated ? "ခန့်မှန်းကယ်လိုရီ သတ်မှတ်ချက်ထက် ကျော်နေပါသည်" : "ကယ်လိုရီ သတ်မှတ်ချက်ထက် ကျော်နေပါသည်"}
+            {estimated
+              ? "ခန့်မှန်းကယ်လိုရီ သတ်မှတ်ချက်ထက် ကျော်နေပါသည်"
+              : "ကယ်လိုရီ သတ်မှတ်ချက်ထက် ကျော်နေပါသည်"}
           </AlertTitle>
           <AlertDescription className="leading-6">
-            {estimated ? "ခန့်မှန်းပမာဏ" : "ယခု Label ပါ ပမာဏ"} ({estimated && "≈ "}{formatCalories(amount)} kcal) သည်
-            သတ်မှတ်ချက် ({formatCalories(dailyCalorieTarget)} kcal) ထက် များနေပါသည်။
+            {estimated ? "ခန့်မှန်းပမာဏ" : "ယခု Label ပါ ပမာဏ"} ({estimated && "≈ "}
+            {formatCalories(amount)} kcal) သည် သတ်မှတ်ချက် (
+            {formatCalories(dailyCalorieTarget)} kcal) ထက် များနေပါသည်။
           </AlertDescription>
         </Alert>
       )}

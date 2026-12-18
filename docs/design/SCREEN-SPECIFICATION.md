@@ -178,7 +178,10 @@ exit animation, and **ရလဒ်ကြည့်မည်** hands off to the re
 
 Show honest progress feedback using named stages such as preparing, reading the
 label, and organizing the result only when those stages reflect real product
-work. Use a spinner/skeleton and an accessible live announcement. Never display
+work. Show the approved scan illustration — a Soft Green stage around the
+ScanIcon with a Primary Green beam sweeping across the barcode icon, static
+under reduced motion — beside the decorative skeleton rows, and announce the
+stage through an accessible live region. Never display
 a fake percentage, countdown, or fabricated intermediate ingredient data. In
 the sheet flow this state renders inside the Ingredient Review sheet while the
 request is in flight; it never becomes a separate route or a full page of its
@@ -194,7 +197,9 @@ and do not add fake progress or fabricated analysis content.
 
 Empty Review and Results states, unknown routes (404), and unexpected app errors
 (500) share the same centered Pantry Paper composition: SafeBite lockup, one
-supporting icon, a clear Myanmar-first heading, a short explanation, and the next
+supporting icon in a Soft Green tile with a Primary Green hairline (the danger
+token colors the 500 icon only), a clear Myanmar-first heading, a short
+explanation, and the next
 useful action. The 500 page uses the approved danger tokens for its icon only;
 the heading and explanation carry the meaning. Never expose raw stack traces.
 

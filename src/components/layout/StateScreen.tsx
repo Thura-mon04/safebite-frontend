@@ -68,7 +68,7 @@ export const StateScreen = ({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "mx-auto flex h-16 w-16 items-center justify-center rounded-card border border-text/15 bg-surface",
+                  "mx-auto flex h-16 w-16 items-center justify-center rounded-card border border-primary/15 bg-soft-green",
                   tone === "danger" ? "text-danger" : "text-primary",
                 )}
               >

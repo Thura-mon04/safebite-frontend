@@ -383,7 +383,9 @@ serve one feature. Current intentional custom components:
   pantry stickers; the adjacent section title always carries the meaning.
 - `PreferenceSummaryIcon` — decorative pantry basket and trash for the selection
   tally; the adjacent count, group text, and visible clear action carry meaning.
-- `AnalysisLoading` — named analysis stages plus the illustration animation.
+- `AnalysisLoading` — named analysis stages plus the scan-beam illustration: a
+  Soft Green stage around the ScanIcon with a Primary Green beam sweeping
+  across the barcode, static under reduced motion.
 - `RouteLoadingPage` — branded lazy-route pending state with an indeterminate
   indicator and decorative skeleton rows.
 - `NotFoundPage` — shared centered 404 page with a Home action.

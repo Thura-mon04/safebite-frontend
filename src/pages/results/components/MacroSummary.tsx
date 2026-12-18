@@ -63,8 +63,8 @@ export const MacroSummary = ({
             အဓိက အာဟာရအချိုး
           </h2>
           <p className="mt-1 text-[13px] leading-5 text-text/80">
-            Label ပါပမာဏမှ တွက်ထားခြင်းဖြစ်ပြီး ကျန်းမာရေးအဆင့်
-            သို့မဟုတ် အစားအစာဘေးကင်းအတည်ပြုချက် မဟုတ်ပါ။
+            Label ပါပမာဏမှ တွက်ထားခြင်းဖြစ်ပြီး ကျန်းမာရေးအဆင့် သို့မဟုတ်
+            အစားအစာဘေးကင်းအတည်ပြုချက် မဟုတ်ပါ။
           </p>
         </div>
         {/* The calorie number lives only in the calorie summary card above;
@@ -76,20 +76,20 @@ export const MacroSummary = ({
         aria-label={ariaLabel}
         className="mt-4 flex h-3.5 overflow-hidden rounded-pill bg-surface"
       >
-        {MACRO_ROWS.filter(
-          ({ key }) => breakdown[key].calories > 0,
-        ).map(({ key, barClassName }) => (
-          <span
-            key={key}
-            aria-hidden="true"
-            className={`block h-full border-r-2 border-surface last:border-r-0 ${barClassName}`}
-            style={{
-              flexGrow: breakdown[key].calories,
-              flexBasis: 0,
-              minWidth: "0.375rem",
-            }}
-          />
-        ))}
+        {MACRO_ROWS.filter(({ key }) => breakdown[key].calories > 0).map(
+          ({ key, barClassName }) => (
+            <span
+              key={key}
+              aria-hidden="true"
+              className={`block h-full border-r-2 border-surface last:border-r-0 ${barClassName}`}
+              style={{
+                flexGrow: breakdown[key].calories,
+                flexBasis: 0,
+                minWidth: "0.375rem",
+              }}
+            />
+          ),
+        )}
       </div>
 
       <ul
