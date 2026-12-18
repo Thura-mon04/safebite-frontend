@@ -63,19 +63,12 @@ export const MacroSummary = ({
             အဓိက အာဟာရအချိုး
           </h2>
           <p className="mt-1 text-[13px] leading-5 text-text/80">
-            Label ပါ ပမာဏများမှ တွက်ချက်ထားသော အချိုးဖြစ်ပါသည်။
+            Label ပါပမာဏမှ တွက်ထားခြင်းဖြစ်ပြီး ကျန်းမာရေးအဆင့်
+            သို့မဟုတ် အစားအစာဘေးကင်းအတည်ပြုချက် မဟုတ်ပါ။
           </p>
         </div>
-        {nutrition.calories && (
-          <p className="inline-flex items-baseline gap-1.5 rounded-pill bg-surface px-3 py-1.5">
-            <span className="text-[11px] leading-4 font-semibold text-text/80">
-              ကယ်လိုရီ
-            </span>
-            <span className="font-en text-[14px] leading-5 font-bold text-primary">
-              {nutrition.calories}
-            </span>
-          </p>
-        )}
+        {/* The calorie number lives only in the calorie summary card above;
+            the band carries the macro shares, not a repeated chip. */}
       </div>
 
       <div
@@ -121,11 +114,6 @@ export const MacroSummary = ({
           </li>
         ))}
       </ul>
-
-      <p className="mt-3 text-[12px] leading-4.5 text-text/80">
-        ဤအချိုးသည် ကျန်းမာရေးအဆင့် သို့မဟုတ် အစားအစာဘေးကင်းကြောင်း
-        အတည်ပြုချက် မဟုတ်ပါ။
-      </p>
     </section>
   );
 };

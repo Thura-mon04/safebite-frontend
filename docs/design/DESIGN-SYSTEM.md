@@ -221,8 +221,10 @@ Touch targets are at least 44×44px.
   hatching for uncertain, and a distinct lighter hatched treatment for edited;
   the labeled counts repeat every visual distinction so color is never the only
   signal. Hide the band when no structured ingredients exist; manual-only text
-  must not produce a zero chart. In Results, ingredient cards may repeat the
-  status as a 4px left accent while keeping the text badge.
+  must not produce a zero chart. Review and Results share flat ingredient rows
+  with hairline dividers — no cards, numerals, or left accents — and show the
+  status badge only for exceptions (uncertain, edited, manual), with the badge
+  text carrying the meaning.
 - **Result product header and preference check:** Results starts with one Surface
   card for the single scan image, product name, brand, and serving size. Use a
   Soft Green image frame and a Primary Green-tinted card outline to connect the
@@ -232,23 +234,40 @@ Touch targets are at least 44×44px.
   presented as a safety claim.
 - **Review product context:** Review reuses the Results product card for scan
   continuity, without nutrition or preference modules. Keep the same Soft Green
-  image frame and Primary Green-tinted outline.
-- **Analysis warnings and partial coverage:** Render backend `warnings` in a
-  neutral Surface card with the shared InfoIcon and a readable list. Do not use
-  danger styling or turn warnings into a safety verdict. When coverage is
-  partial, the notice must name the backend `unreadable_fields` so uncertainty is
-  specific rather than generic.
+  image frame and Primary Green-tinted outline. The original extracted text
+  stays preserved behind a collapsed disclosure (`မူရင်းစာသား ကြည့်ရန်`)
+  below the manual-entry block.
+- **Analysis notice:** Review and Results share one merged neutral notice — a
+  Surface card with the shared InfoIcon. It carries the partial-coverage line
+  naming the backend `unreadable_fields` when coverage is partial, with the
+  backend `warnings` as a readable list in the same card. Do not use danger
+  styling or turn warnings into a safety verdict, and render nothing when there
+  is nothing to report.
+- **Calorie summary:** Results show one calorie summary card before the
+  preference checks, because calorie calculation is the step's primary purpose.
+  It is a Soft Green card with the `Flame` icon tile: the label's declared value
+  as the headline, or a macro-derived estimate as an `≈ … kcal` headline labeled
+  as an estimate directly below when the label omits it, or **Not available**
+  when neither exists — never zero. Against the
+  optional daily target it adds a neutral one-sentence notice when the amount exceeds it,
+  using the same preference-review tokens as a `review` concern — never danger
+  styling or a verdict. Keep one short disclaimer that the value is the label
+  amount, not the day's total.
 - **Result macro composition:** Results may show one derived macro-energy band
   only when total fat, total carbohydrates, and protein are all declared in
   parseable grams. Calculate relative energy shares from the label amounts and
-  show a segmented bar with a text, gram, and percent legend. Place it on a Soft
-  Green supporting card with a white calorie chip when the label provides a
-  calorie value. Label it as derived from the label values, not a health rating.
+  show a segmented bar with a text, gram, and percent legend plus one merged
+  note that it is derived from the label amounts and is not a health rating or
+  safety certification. Place it on a Soft
+  Green supporting card. The band carries grams and percent shares only; the
+  calorie number belongs to the calorie summary card, not a repeated chip.
   Use approved green tonal segments without red/green good-bad semantics, and
   hide the band when any macro is missing or approximate. Do not add
   per-nutrient progress bars, daily-value percentages, health scores, or
   healthy/unhealthy categories until an approved reference source exists.
-  Nutrition group headings may use a Soft Green pill and Primary Green dot; keep
+  The full nutrition table sits behind one disclosure row
+  (`အာဟာရအသေးစိတ် ကြည့်ရန်`) with a chevron; nutrition group headings may
+  use a Soft Green pill and Primary Green dot; keep
   the row labels and values readable on Paper.
 - **Camera view:** Use the approved Text surface for the full-screen camera and
   preview, white camera controls, a visible framing guide, and a large shutter.
@@ -381,6 +400,17 @@ serve one feature. Current intentional custom components:
 
 These still use approved tokens, the shared focus pattern, and ≥44×44px touch
 targets.
+
+### Icon sourcing
+
+Feature and brand icons come from the custom set in `src/components/icons/`
+(line-art SVGs that inherit `currentColor` and are `aria-hidden` whenever the
+adjacent text carries the meaning): navigation, scan, the pantry-sticker and
+tally icons. `lucide-react` is reserved for utility icons — alert glyphs
+(`AlertCircle`, `TriangleAlert`) and loaders — plus exactly one feature icon:
+`Flame`, the calorie icon shared by the Preferences calorie card and the
+Results calorie summary so both calorie surfaces read as one feature. Do not
+add other one-off icons; extend the custom set instead.
 
 ## 6. Accessibility and content rules
 
