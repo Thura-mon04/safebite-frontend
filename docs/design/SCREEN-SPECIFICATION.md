@@ -14,6 +14,17 @@ equivalent accessible controls. Explain that preferences are saved on this
 device with `localStorage`; no account is required. Continue/save must be clear,
 and the user can return to edit preferences. Do not present medical claims.
 
+Lead the form with the daily calorie target card directly under the hero,
+before the selection tally and the group cards: calculating calories is the
+app's primary purpose and the preference groups support it. The card is a
+Surface card with the green calorie icon tile, a Myanmar-first title and help
+line, and one optional numeric input labeled `သတ်မှတ်ချက် (kcal / day)` with a
+quiet `kcal` suffix. Accept digits only, normalizing Burmese digits to Latin;
+reject zero and non-numeric input with an inline `role="alert"` error that
+takes focus when Save is blocked, and keep an empty value valid — the target
+is optional. It persists with the rest of the preferences, is cleared by
+clear-all and by first-run Skip, and is discarded by an edit-mode Skip.
+
 Use the Pantry Paper canvas as a compact, friendly profile-card layout rather
 than a newspaper-style list. Keep the brand header, then a short hero with one
 tape-style kicker, a two-line Myanmar-first headline, and one instruction. The
@@ -146,15 +157,20 @@ Review stays a full page.
 
 Inside the sheet, start with the same single product context card as Results:
 scan image, product name, brand, and serving details. It is context only; do not
-add nutrition, preference checks, or a verdict before the editable fields. Preserve
-the original extracted text. When coverage is partial, name the backend
-`unreadable_fields`; render backend `warnings` as neutral informational notes,
-not a safety verdict. Show the editable ingredient fields and place one compact
-ingredient-status summary above them. The summary is a composition of the actual review state:
+add nutrition, preference checks, or a verdict before the editable fields. Keep
+one merged neutral notice directly under the header: when coverage is partial it
+names the backend `unreadable_fields`, and backend `warnings` list under the same
+InfoIcon — informational notes, never a safety verdict. Show the editable
+ingredient fields as flat rows with hairline dividers — no cards, numerals, or
+repeated per-row labels — and place one compact ingredient-status summary above
+them. The summary is a composition of the actual review state:
 total ingredients plus readable, uncertain, and edited counts (manual entries
 only when present). It must expose the same information as text, not color
 alone, and it must update as the user edits. Do not add a confidence score,
-safety verdict, nutrition chart, or invented category. The step's action row
+safety verdict, nutrition chart, or invented category. Keep the optional
+manual entry, then preserve the original extracted text as a collapsed
+disclosure (`မူရင်းစာသား ကြည့်ရန်`) at the bottom of the sheet so the
+reviewable content stays short. The step's action row
 lives in the sheet footer: **နောက်သို့** dismisses to the scan step after the
 exit animation, and **ရလဒ်ကြည့်မည်** hands off to the results sheet.
 
@@ -192,17 +208,34 @@ no sheet — Empty Results stays a full page.
 
 Start with one product header built from the single scan image, product name,
 brand, and serving size. Do not show a gallery, rating, favorite, shop
-affordance, or general fit/unfit verdict. Follow it with actual preference checks from `healthConcerns`
-(`allergy-match` or `review`); the absence of a concern is not a safety claim.
-Show partial coverage near the product header so it is not buried below the
-ingredient list. Name the backend `unreadable_fields` and render backend
-`warnings` as neutral informational notes; neither is a safety verdict.
+affordance, or general fit/unfit verdict. Show one merged neutral notice near
+the product header — before the calorie summary — so it is not buried below the
+ingredient list: it names the backend `unreadable_fields` when coverage is
+partial and lists backend `warnings` under the same InfoIcon; neither is a
+safety verdict.
 
-Show the nutrition section next. When total fat, total carbohydrates, and
+Follow with the calorie summary before any preference check, because calorie
+calculation is this step's primary purpose. Show the label's declared value as
+the headline; when it is absent but total fat, total carbohydrates, and
+protein are all declared in parseable grams, make the headline the macro-derived
+estimate prefixed with `≈` and label it as an estimate directly below; when
+neither exists show **Not available**, never zero. Compare against the optional
+daily target with a neutral one-sentence notice when the amount exceeds it, and
+keep one short disclaimer that the value is the label amount, not the day's
+total. Then follow with actual preference checks from
+`healthConcerns` (`allergy-match` or `review`); the absence of a concern is
+not a safety claim.
+
+Show the nutrition section next as a collapsed disclosure
+(`အာဟာရအသေးစိတ် ကြည့်ရန်`) that holds the missing-field explainer (missing
+fields read **Not available**, never zero). When total fat, total carbohydrates, and
 protein are all declared in parseable grams, render the derived macro-energy
-composition band with a text, gram, and percent legend and a note that it is
-calculated from the label amounts, not a health rating. Hide the band if any
-macro is missing or approximate. Group the nutrition fields and keep every
+composition band with a text, gram, and percent legend and one merged note that
+it is calculated from the label amounts and is not a health rating or safety
+certification. Hide the band if any
+macro is missing or approximate. The band carries grams and percent shares
+only; the calorie number lives in the calorie summary above and is not
+repeated as a chip. Group the nutrition fields and keep every
 missing field as **Not available**, never zero or a guessed value. Do not add
 per-nutrient bars, daily-value percentages, health scores, or invented
 categories until an approved reference source exists.
@@ -211,10 +244,14 @@ Then include the shared ingredient-status summary before the ingredient detail:
 total count, a segmented composition bar, and labeled counts for readable,
 uncertain, and edited ingredients (manual entries only when present). This is a
 summary of the actual review state, not a confidence score or safety verdict.
-Follow with the original ingredient names and Myanmar explanations. Show
+Follow with the original ingredient names and Myanmar explanations as flat rows
+with hairline dividers — no cards, numerals, or repeated per-row labels —
+showing a status badge only for exceptions (uncertain, edited, manual) and
+keeping the English name in the row. Show
 preference matching with a readable status and explanation, not a certification
-claim. Keep the informational-only disclaimer visible: the result is not medical
-advice and not food-safety certification.
+claim. Close with one tail block sharing a single heading and border: the label
+facts plus the informational-only disclaimer, so the result is never presented
+as medical advice or food-safety certification.
 
 ## Error and incomplete states
 

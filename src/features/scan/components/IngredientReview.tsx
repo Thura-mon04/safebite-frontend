@@ -7,9 +7,9 @@ interface IngredientReviewProps {
 }
 
 /**
- * Editable ingredient list on the paper canvas. The cards mirror the Results
- * ingredient presentation so the same status, numbering, and accents carry
- * across the review-to-result handoff.
+ * Editable ingredient list on the paper canvas as flat rows with hairline
+ * dividers — no boxes, numerals, or repeated labels — so the list reads as
+ * one quiet column. The same rows carry over to Results.
  */
 export const IngredientReview = ({
   ingredients,
@@ -24,9 +24,9 @@ export const IngredientReview = ({
         ပါဝင်ပစ္စည်းများ
       </h2>
       <p className="mt-1 text-[13px] leading-5 text-muted">
-        မသေချာတာရှိရင် ပြင်ဆင်နိုင်ပါတယ်။ သင်ပြင်ထားတာကို မဖျက်ပါ။
+        မသေချာတာရှိရင် ဒီနေရာမှာ ပြင်နိုင်ပါတယ်။
       </p>
-      <div className="mt-4 space-y-3">
+      <div className="mt-2 divide-y divide-text/10 border-t border-text/10">
         {ingredients.map((ingredient, index) => (
           <IngredientField
             key={ingredient.id}

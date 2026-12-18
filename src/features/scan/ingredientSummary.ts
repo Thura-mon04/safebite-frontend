@@ -21,13 +21,6 @@ export const INGREDIENT_STATUS_COPY: Record<IngredientDisplayStatus, string> = {
   manual: "ကိုယ်တိုင်ထည့်ထားသည်",
 };
 
-export const INGREDIENT_STATUS_ACCENT: Record<IngredientDisplayStatus, string> = {
-  readable: "border-l-primary",
-  uncertain: "border-l-text/25",
-  edited: "border-l-primary/45",
-  manual: "border-l-text/40",
-};
-
 /**
  * Gives one review label to each ingredient. Edits and manual entries take
  * priority because they describe the user's action, while the remaining items

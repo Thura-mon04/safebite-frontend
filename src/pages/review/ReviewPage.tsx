@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useNavigate, useRouter } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { PAGE_METADATA, usePageMetadata } from "@/lib/pageMetadata";
 import { FlowSheet } from "@/components/layout/FlowSheet";
@@ -7,12 +8,11 @@ import { useSheetExit } from "@/components/layout/useSheetExit";
 import { Button } from "@/components/ui/button";
 import { useScan } from "../../features/scan/scanContext";
 import { AnalysisLoading } from "../../features/scan/components/AnalysisLoading";
-import { AnalysisWarnings } from "../../features/scan/components/AnalysisWarnings";
+import { AnalysisNotice } from "../../features/scan/components/AnalysisNotice";
 import { ScanExitGuard } from "../../features/scan/components/ScanExitGuard";
 import { IngredientReview } from "../../features/scan/components/IngredientReview";
 import { IngredientStatusSummary } from "../../features/scan/components/IngredientStatusSummary";
 import { ManualIngredientInput } from "../../features/scan/components/ManualIngredientInput";
-import { PartialCoverageNotice } from "../../features/scan/components/PartialCoverageNotice";
 import { EmptyReview } from "./components/EmptyReview";
 import { ReviewHeader } from "./components/ReviewHeader";
 
@@ -147,37 +147,14 @@ export const ReviewPage = () => {
                 servingsPerContainer={label?.servingsPerContainer}
               />
 
-              {state.analysis?.coverage === "partial" && (
-                <PartialCoverageNotice fields={label?.unreadableFields ?? []} />
-              )}
-
-              <AnalysisWarnings warnings={label?.warnings ?? []} />
-
-              <section
-                aria-labelledby="original-text-title"
-                className="rounded-card border border-primary/15 bg-surface p-4"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h2
-                      id="original-text-title"
-                      className="text-[13px] leading-5 font-semibold text-text/80"
-                    >
-                      မူရင်းပါဝင်ပစ္စည်းအမည်များ
-                    </h2>
-                    <p className="mt-1 text-[13px] leading-5 text-muted">
-                      မူရင်းစာသားကို မပြောင်းဘဲ သိမ်းထားပါတယ်။
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded-pill bg-soft-green px-2.5 py-1 text-[11px] leading-4 font-semibold text-primary">
-                    မူရင်း
-                  </span>
-                </div>
-                <pre className="mt-3 max-h-44 overflow-auto rounded-input border border-primary/10 bg-soft-green/40 px-3 py-3 font-my text-[14px] leading-6 whitespace-pre-wrap wrap-break-word text-text">
-                  {state.originalExtractedText ||
-                    "မူရင်းစာသား မရရှိပါ။ ကိုယ်တိုင်ထည့်သွင်းနိုင်ပါတယ်။"}
-                </pre>
-              </section>
+              <AnalysisNotice
+                fields={
+                  state.analysis?.coverage === "partial"
+                    ? (label?.unreadableFields ?? [])
+                    : []
+                }
+                warnings={label?.warnings ?? []}
+              />
 
               <IngredientStatusSummary
                 ingredients={state.reviewedIngredients}
@@ -192,6 +169,25 @@ export const ReviewPage = () => {
                 value={state.manualInput}
                 onChange={setManualInput}
               />
+
+              <details className="group rounded-card border border-text/10 bg-surface">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[14px] leading-6 font-semibold text-text [&::-webkit-details-marker]:hidden">
+                  မူရင်းစာသား ကြည့်ရန်
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-muted transition-transform group-open:-rotate-180"
+                  />
+                </summary>
+                <div className="px-4 pb-4">
+                  <p className="mb-2 text-[13px] leading-5 text-muted">
+                    မူရင်းစာသားကို မပြောင်းဘဲ သိမ်းထားပါတယ်။
+                  </p>
+                  <pre className="max-h-44 overflow-auto rounded-input border border-primary/10 bg-soft-green/40 px-3 py-3 font-my text-[14px] leading-6 whitespace-pre-wrap wrap-break-word text-text">
+                    {state.originalExtractedText ||
+                      "မူရင်းစာသား မရရှိပါ။ ကိုယ်တိုင်ထည့်သွင်းနိုင်ပါတယ်။"}
+                  </pre>
+                </div>
+              </details>
             </motion.div>
           )}
         </AnimatePresence>

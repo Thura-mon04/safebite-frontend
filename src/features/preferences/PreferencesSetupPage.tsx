@@ -217,47 +217,11 @@ export const PreferencesSetupPage = () => {
 
         <PreferencesHero isEditMode={isEditMode} />
 
-        <div className="mt-5">
-          <ClearAllControl
-            anythingSelected={anythingSelected}
-            selectedCount={selectedCount}
-            selectedSectionIds={selectedSectionIds}
-            confirming={showClearConfirm}
-            onConfirm={handleClearAll}
-            onCancel={() => setShowClearConfirm(false)}
-            onRequest={() => setShowClearConfirm(true)}
-          />
-        </div>
-
-        {/* Four always-visible profile cards, fixed order */}
-        <section aria-labelledby="preference-sections-title" className="mt-7">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <h2
-              id="preference-sections-title"
-              className="text-[16px] leading-6 font-bold text-text"
-            >
-              ရွေးချယ်ရန်
-            </h2>
-            <p className="text-[13px] leading-5 text-text/80">
-              ၄ အုပ်စု · မရွေးလည်း ရပါတယ်
-            </p>
-          </div>
-
-          <div className="mt-3 grid items-stretch gap-3 sm:grid-cols-2">
-            {PREFERENCE_SECTIONS.map((section) => (
-              <PreferenceProfileCard
-                key={section.id}
-                section={section}
-                summary={getSectionSummary(state, section.id)}
-                onOpen={(trigger) => handleOpenSection(section.id, trigger)}
-              />
-            ))}
-          </div>
-        </section>
-
+        {/* The daily calorie target leads the form: calorie calculation is the
+            app's primary purpose and the preference groups support it. */}
         <section
           aria-labelledby="daily-calorie-title"
-          className="mt-6 rounded-card border border-text/10 bg-surface p-4 sm:p-5"
+          className="mt-5 rounded-card border border-text/10 bg-surface p-4 sm:p-5"
         >
           <div className="flex items-start gap-3">
             <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-input border border-primary/15 bg-soft-green text-primary">
@@ -294,6 +258,44 @@ export const PreferencesSetupPage = () => {
                 သုညထက်ကြီးသော ကိန်းပြည့်တစ်ခု ထည့်ပါ။
               </p>
             )}
+          </div>
+        </section>
+
+        <div className="mt-5">
+          <ClearAllControl
+            anythingSelected={anythingSelected}
+            selectedCount={selectedCount}
+            selectedSectionIds={selectedSectionIds}
+            confirming={showClearConfirm}
+            onConfirm={handleClearAll}
+            onCancel={() => setShowClearConfirm(false)}
+            onRequest={() => setShowClearConfirm(true)}
+          />
+        </div>
+
+        {/* Four always-visible profile cards, fixed order */}
+        <section aria-labelledby="preference-sections-title" className="mt-7">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <h2
+              id="preference-sections-title"
+              className="text-[16px] leading-6 font-bold text-text"
+            >
+              ရွေးချယ်ရန်
+            </h2>
+            <p className="text-[13px] leading-5 text-text/80">
+              ၄ အုပ်စု · မရွေးလည်း ရပါတယ်
+            </p>
+          </div>
+
+          <div className="mt-3 grid items-stretch gap-3 sm:grid-cols-2">
+            {PREFERENCE_SECTIONS.map((section) => (
+              <PreferenceProfileCard
+                key={section.id}
+                section={section}
+                summary={getSectionSummary(state, section.id)}
+                onOpen={(trigger) => handleOpenSection(section.id, trigger)}
+              />
+            ))}
           </div>
         </section>
 
