@@ -102,6 +102,9 @@
   --radius-panel: var(--sb-radius-panel);
   --radius-pill: var(--sb-radius-pill);
 
+  /* AnalysisLoading scan-beam illustration (see @keyframes sb-scan-beam) */
+  --animate-scan-beam: sb-scan-beam 2.4s ease-in-out infinite;
+
   /* shadcn semantic aliases → the same SafeBite values (no new colors) */
   --color-foreground: var(--sb-text);
   --color-card: var(--sb-surface);
@@ -148,6 +151,24 @@
   --text-label--line-height: 20px;
   --text-caption: 13px;
   --text-caption--line-height: 18px;
+}
+
+/*
+  AnalysisLoading scan beam: a soft Primary Green light bar sweeping
+  top → bottom over the barcode icon inside the Soft Green stage.
+  Transform-only (nothing reflows). The beam is `h-1/4` of the stage, so
+  translateY(-100%) parks it fully above and translateY(400%) fully below —
+  size-independent. The reduced-motion guard above ends the animation on the
+  400% keyframe (parked below the stage) and the component also hides the
+  beam under `motion-reduce`.
+*/
+@keyframes sb-scan-beam {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
 }
 
 @layer base {

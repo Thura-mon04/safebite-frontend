@@ -24,7 +24,7 @@ export const ScanPage = () => {
   // Warm the review chunk while the user is still on this step so the sheet
   // can slide up immediately instead of waiting behind the route pending page.
   useEffect(() => {
-    void router.preloadRoute({ to: "/review" });
+    router.preloadRoute({ to: "/review" });
   }, [router]);
 
   const handleAnalyze = () => {
