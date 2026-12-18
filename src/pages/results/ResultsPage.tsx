@@ -26,28 +26,69 @@ import { PreferenceCheck } from "./components/PreferenceCheck";
 import { ResultHeader } from "./components/ResultHeader";
 
 /**
- * The API preserves the original label string, including units. Compare only
- * a single interpretable calorie amount; never pick one of multiple columns.
- * A plain number in the API's calories field denotes food Calories (kcal).
+ * The API preserves the original label string, including units and basis.
+ * Compare only a single interpretable calorie amount; never pick one of
+ * multiple columns. A plain number in the API's calories field denotes food
+ * Calories (kcal). The basis is captured only when the label states it —
+ * it is never inferred from surrounding context.
  */
-const parseCalorieAmount = (raw: string | null | undefined): number | null => {
+type CalorieBasis = "serving" | "100g" | "100ml" | "package";
+
+interface ParsedCalorie {
+  value: number;
+  basis: CalorieBasis | null;
+}
+
+const parseCalorieAmount = (
+  raw: string | null | undefined,
+): ParsedCalorie | null => {
   if (!raw) return null;
 
   const match = raw
     .trim()
     .match(
-      /^(?:calories\s*:?\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(?:kcal|calories?)?(?:\s*(?:per\s+|\/\s*)(?:serving|100\s*g|100\s*ml|package|container))?$/iu,
+      /^(?:calories\s*:?\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(?:kcal|calories?)?(?:\s*(?:per\s+|\/\s*)(serving|100\s*g|100\s*ml|package|container))?$/iu,
     );
   if (!match) return null;
   const value = Number(match[1].replace(/,/g, ""));
-  return Number.isFinite(value) && value >= 0 ? value : null;
+  if (!Number.isFinite(value) || value < 0) return null;
+
+  const rawBasis = (match[2] ?? "").toLowerCase().replace(/\s+/g, "");
+  const basis: CalorieBasis | null =
+    rawBasis === "serving"
+      ? "serving"
+      : rawBasis === "100g"
+        ? "100g"
+        : rawBasis === "100ml"
+          ? "100ml"
+          : rawBasis === "package" || rawBasis === "container"
+            ? "package"
+            : null;
+  return { value, basis };
+};
+
+/** Leading whole number only ("8", "8 servings"); anything else is unknown. */
+const parseServingsPerContainer = (
+  raw: string | null | undefined,
+): number | null => {
+  const match = raw?.trim().match(/^(\d+)\b/);
+  if (!match) return null;
+  const value = Number(match[1]);
+  return Number.isSafeInteger(value) && value > 0 ? value : null;
+};
+
+const CALORIE_BASIS_COPY: Record<CalorieBasis, string> = {
+  serving: "တစ်ကြိမ်စာလျှင်",
+  "100g": "100 g လျှင်",
+  "100ml": "100 ml လျှင်",
+  package: "တစ်အထုပ်လျှင်",
 };
 
 const getCalorieSummary = (
   nutrition: LabelDetails["nutrition"] | undefined,
 ) => {
   const declared = nutrition?.calories?.trim() || null;
-  const kcal = parseCalorieAmount(declared);
+  const parsed = parseCalorieAmount(declared);
   // Preserve the label's missing value. A separate 4/4/9 estimate is only
   // possible when all three numeric macro quantities are present.
   const macros = !declared && nutrition ? getMacroBreakdown(nutrition) : null;
@@ -60,7 +101,7 @@ const getCalorieSummary = (
     macroTotal !== null && Number.isFinite(macroTotal)
       ? Number(macroTotal.toFixed(2))
       : null;
-  return { declared, kcal, estimate };
+  return { declared, parsed, estimate };
 };
 
 const exceedsCalorieTarget = (
@@ -77,6 +118,8 @@ const exceedsCalorieTarget = (
 interface CalorieSummaryProps {
   nutrition: LabelDetails["nutrition"] | undefined;
   dailyCalorieTarget: number | null;
+  servingSize: string | null | undefined;
+  servingsPerContainer: string | null | undefined;
 }
 
 const formatCalories = (value: number): string =>
@@ -85,11 +128,22 @@ const formatCalories = (value: number): string =>
 const CalorieSummary = ({
   nutrition,
   dailyCalorieTarget,
+  servingSize,
+  servingsPerContainer,
 }: CalorieSummaryProps) => {
-  const { declared, kcal, estimate } = getCalorieSummary(nutrition);
+  const { declared, parsed, estimate } = getCalorieSummary(nutrition);
+  const kcal = parsed?.value ?? null;
+  const basis = parsed?.basis ?? null;
   const estimated = kcal === null && estimate !== null;
   const amount = kcal ?? estimate;
   const overTarget = exceedsCalorieTarget(amount, dailyCalorieTarget);
+  const servings = parseServingsPerContainer(servingsPerContainer);
+  // Whole-pack total is arithmetic on label figures, shown only when the
+  // label explicitly states a per-serving basis and a servings count.
+  const packTotal =
+    basis === "serving" && kcal !== null && servings !== null
+      ? Number((kcal * servings).toFixed(2))
+      : null;
 
   return (
     <section aria-labelledby="calorie-summary-title" className="space-y-3">
@@ -123,11 +177,24 @@ const CalorieSummary = ({
                 "Not available"
               )}
             </p>
-            {kcal !== null && declared && (
+            {basis !== null ? (
               <p className="mt-1 text-[12px] leading-5 text-text/80">
-                Label တွင် ဖော်ပြထားသည် ·{" "}
-                <span className="font-en">{declared}</span>
+                {CALORIE_BASIS_COPY[basis]}
+                {basis === "serving" && servingSize && (
+                  <>
+                    {" · "}
+                    <span className="font-en">{servingSize}</span>
+                  </>
+                )}
               </p>
+            ) : (
+              kcal !== null &&
+              declared && (
+                <p className="mt-1 text-[12px] leading-5 text-text/80">
+                  Label တွင် ဖော်ပြထားသည် ·{" "}
+                  <span className="font-en">{declared}</span>
+                </p>
+              )
             )}
             {estimated && estimate !== null && (
               <p className="mt-1 text-[12px] leading-5 text-text/80">
@@ -136,6 +203,23 @@ const CalorieSummary = ({
             )}
           </div>
         </div>
+        {packTotal !== null && servings !== null && kcal !== null && (
+          <div className="mt-3 border-t border-primary/15 pt-3">
+            <p className="text-[13px] leading-5 text-text/80">
+              တစ်အထုပ်{" "}
+              <span className="font-en">
+                ({servings} × {formatCalories(kcal)})
+              </span>{" "}
+              · စုစုပေါင်း{" "}
+              <span className="font-en font-semibold text-text">
+                {formatCalories(packTotal)} kcal
+              </span>
+            </p>
+            <p className="mt-0.5 text-[12px] leading-5 text-text/80">
+              Label ပါ ကိန်းဂဏန်းများမှ တွက်ချက်ထားခြင်း
+            </p>
+          </div>
+        )}
         <p className="mt-3 text-[12px] leading-5 text-text/80">
           ဒါဟာ Label ပါ ပမာဏသာဖြစ်ပြီး တစ်နေ့စုစုပေါင်း ကယ်လိုရီ မဟုတ်ပါ။
         </p>
@@ -252,6 +336,8 @@ export const ResultsPage = () => {
         <CalorieSummary
           nutrition={label?.nutrition}
           dailyCalorieTarget={dailyCalorieTarget}
+          servingSize={label?.servingSize}
+          servingsPerContainer={label?.servingsPerContainer}
         />
         {label && <PreferenceCheck concerns={label.healthConcerns} />}
         {label && <MacroSummary nutrition={label.nutrition} />}

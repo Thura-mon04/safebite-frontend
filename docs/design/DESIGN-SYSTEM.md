@@ -252,7 +252,11 @@ Touch targets are at least 44×44px.
   optional daily target it adds a neutral one-sentence notice when the amount exceeds it,
   using the same preference-review tokens as a `review` concern — never danger
   styling or a verdict. Keep one short disclaimer that the value is the label
-  amount, not the day's total.
+  amount, not the day's total. When the label states the amount's basis, show
+  it under the headline — per serving with the serving size, per 100 g/ml, or
+  per package — instead of echoing the raw string; when the basis is per
+  serving and servings per container parse, add the whole-pack total labeled
+  as calculated from the label figures. Never infer a basis or a total.
 - **Result macro composition:** Results may show one derived macro-energy band
   only when total fat, total carbohydrates, and protein are all declared in
   parseable grams. Calculate relative energy shares from the label amounts and

@@ -224,10 +224,17 @@ calculation is this step's primary purpose. Show the label's declared value as
 the headline; when it is absent but total fat, total carbohydrates, and
 protein are all declared in parseable grams, make the headline the macro-derived
 estimate prefixed with `≈` and label it as an estimate directly below; when
-neither exists show **Not available**, never zero. Compare against the optional
-daily target with a neutral one-sentence notice when the amount exceeds it, and
-keep one short disclaimer that the value is the label amount, not the day's
-total. Then follow with actual preference checks from
+neither exists show **Not available**, never zero. When the declared calories
+string states its basis, show that basis directly under the headline instead
+of echoing the raw string — per serving with the serving size beside it, per
+100 g/ml, or per package. When the basis is per serving and
+`servings_per_container` parses to a positive whole number, also show the
+whole-pack total as `servings × amount` with a note that it is calculated from
+the label figures; never infer a basis, and never show a pack total from a
+per-100 g basis or when either input is missing. Compare against the optional
+daily target with a neutral one-sentence notice when the amount exceeds it,
+and keep one short disclaimer that the value is the label amount, not the
+day's total. Then follow with actual preference checks from
 `healthConcerns` (`allergy-match` or `review`); the absence of a concern is
 not a safety claim.
 
