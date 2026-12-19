@@ -18,16 +18,23 @@ export const HeroPhoto = () => {
 
       <div className="relative rounded-[30px] border-[6px] border-surface bg-surface p-1.5 shadow-[0_24px_48px_-30px_rgba(38,51,44,0.55)]">
         <div className="relative overflow-hidden rounded-[22px] bg-subtle">
-          <img
-            src="/images/home-label-example.jpg"
-            alt="OATMEAL နှင့် BUCKWHEAT တံဆိပ်တပ်ထားသော ဖန်အိုးများထဲတွင် ကောက်နှံများ ထည့်ထားသည့် ဥပမာပုံ"
-            width={1200}
-            height={1500}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="aspect-[4/5] w-full object-cover"
-          />
+          <picture className="block">
+            <source
+              type="image/webp"
+              srcSet="/images/home-label-example-480.webp 480w, /images/home-label-example-800.webp 800w"
+              sizes="(max-width: 400px) 85vw, 330px"
+            />
+            <img
+              src="/images/home-label-example.jpg"
+              alt="OATMEAL နှင့် BUCKWHEAT တံဆိပ်တပ်ထားသော ဖန်အိုးများထဲတွင် ကောက်နှံများ ထည့်ထားသည့် ဥပမာပုံ"
+              width={1200}
+              height={1500}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-[4/5] w-full object-cover"
+            />
+          </picture>
 
           <div
             aria-hidden="true"
@@ -47,27 +54,39 @@ export const HeroPhoto = () => {
 
       <div className="absolute -bottom-6 left-0 flex items-end">
         <span className="relative block h-20 w-20 overflow-hidden rounded-full border-[5px] border-surface bg-subtle shadow-[0_12px_24px_-16px_rgba(38,51,44,0.55)]">
-          <img
-            src="/images/home-example-oats.jpg"
-            alt="အုတ်စ်နှင့် သစ်သီးများ ထည့်ထားသော ပန်းကန်လုံး ဥပမာပုံ"
-            width={800}
-            height={800}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
+          <picture className="block h-full w-full">
+            <source
+              type="image/webp"
+              srcSet="/images/home-example-oats-400.webp"
+            />
+            <img
+              src="/images/home-example-oats.jpg"
+              alt="အုတ်စ်နှင့် သစ်သီးများ ထည့်ထားသော ပန်းကန်လုံး ဥပမာပုံ"
+              width={800}
+              height={800}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </picture>
         </span>
 
         <span className="relative -ml-3 block h-24 w-24 overflow-hidden rounded-full border-[5px] border-surface bg-subtle shadow-[0_12px_24px_-16px_rgba(38,51,44,0.55)]">
-          <img
-            src="/images/home-example-almonds.jpg"
-            alt="အယ်လ်မွန်းစေ့များ ထည့်ထားသော ပန်းကန်လုံး ဥပမာပုံ"
-            width={800}
-            height={800}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
+          <picture className="block h-full w-full">
+            <source
+              type="image/webp"
+              srcSet="/images/home-example-almonds-400.webp"
+            />
+            <img
+              src="/images/home-example-almonds.jpg"
+              alt="အယ်လ်မွန်းစေ့များ ထည့်ထားသော ပန်းကန်လုံး ဥပမာပုံ"
+              width={800}
+              height={800}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </picture>
         </span>
       </div>
     </figure>

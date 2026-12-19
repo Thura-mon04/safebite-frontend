@@ -1,6 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { PreferencesSetupPage } from '../features/preferences/PreferencesSetupPage'
+import { createFileRoute, lazyRouteComponent } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/preferences')({
-  component: PreferencesSetupPage,
+  component: lazyRouteComponent(
+    () => import('../features/preferences/PreferencesSetupPage'),
+    'PreferencesSetupPage',
+  ),
 })

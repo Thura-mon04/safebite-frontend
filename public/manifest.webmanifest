@@ -1,0 +1,26 @@
+{
+  "name": "SafeBite — Food Label Companion",
+  "short_name": "SafeBite",
+  "description": "Understand food ingredient labels with Myanmar-first explanations.",
+  "lang": "my",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3eadb",
+  "theme_color": "#f3eadb",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icon.png",
+      "sizes": "607x614",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

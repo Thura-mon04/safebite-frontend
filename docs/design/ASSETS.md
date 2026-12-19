@@ -47,6 +47,31 @@ the UI and is illustrative only.
 | Local treatment | Cropped square and resized to 800 × 800 px |
 | Use in product | Home visual example only; part of the `ဥပမာ` group; not a scan result, ingredient claim, or endorsement |
 
+### WebP display derivatives
+
+The JPEG files stay as the fallback and source of truth. The Home `<picture>`
+elements also offer lighter WebP files at the size the layout shows, so mobile
+users download less data. They are the same Pexels photos, same `ဥပမာ` limits.
+
+| File | Size | Made from |
+|---|---|---|
+| `public/images/home-label-example-480.webp` | 480 × 600 | `home-label-example.jpg` |
+| `public/images/home-label-example-800.webp` | 800 × 1000 | `home-label-example.jpg` |
+| `public/images/home-example-oats-400.webp` | 400 × 400 | `home-example-oats.jpg` |
+| `public/images/home-example-almonds-400.webp` | 400 × 400 | `home-example-almonds.jpg` |
+
+## Self-hosted fonts
+
+Noto Sans Myanmar and Inter are self-hosted in `public/fonts` (the same woff2
+files Google Fonts served for the approved Myanmar-first and Latin roles).
+They keep the SIL Open Font License; see each family's license.
+
+| File | Family | Weight | Subset |
+|---|---|---|---|
+| `public/fonts/noto-sans-myanmar-myanmar.woff2` | Noto Sans Myanmar | 400, 600, 700 | Myanmar |
+| `public/fonts/noto-sans-myanmar-latin.woff2` | Noto Sans Myanmar | 400, 600, 700 | Latin |
+| `public/fonts/inter-latin-400.woff2` | Inter | 400 | Latin |
+
 ## Alt text
 
 - Label and pantry: `OATMEAL နှင့် BUCKWHEAT တံဆိပ်တပ်ထားသော ဖန်အိုးများထဲတွင် ကောက်နှံများ ထည့်ထားသည့် ဥပမာပုံ`

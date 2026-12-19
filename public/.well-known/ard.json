@@ -1,0 +1,30 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "SafeBite",
+    "documentationUrl": "https://safebite.premiumthura-dev.tech/llms.txt",
+    "logoUrl": "https://safebite.premiumthura-dev.tech/app-icon.svg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:safebite:safebite-web:webapp",
+      "displayName": "SafeBite",
+      "type": "application/manifest+json",
+      "url": "https://safebite.premiumthura-dev.tech/manifest.webmanifest",
+      "description": "Myanmar-first web app that explains food label ingredients in Myanmar while keeping the original English ingredient names.",
+      "representativeQueries": [
+        "explain a food label ingredient list in Myanmar",
+        "what does this ingredient do in a food product",
+        "check ingredients against my food allergies",
+        "read nutrition values from a food label",
+        "Myanmar food label helper"
+      ],
+      "capabilities": [
+        "label-photo-upload",
+        "ingredient-explanation",
+        "dietary-preference-check"
+      ],
+      "tags": ["food", "ingredients", "nutrition", "myanmar", "label"]
+    }
+  ]
+}

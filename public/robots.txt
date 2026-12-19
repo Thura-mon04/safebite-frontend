@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
 
+# Agentic Resource Discovery manifest (ARD) is advertised with the
+# <link rel="ai-catalog"> tag in index.html and served from
+# /.well-known/ard.json.
+
 # This is a hash-routed single-page application: all public screens share the
-# same document URL. A sitemap will be added only after the production origin
-# and intended indexable routes are confirmed.
+# same document URL, so a sitemap lists only the home document URL.
+Sitemap: https://safebite.premiumthura-dev.tech/sitemap.xml

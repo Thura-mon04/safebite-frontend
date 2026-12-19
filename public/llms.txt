@@ -1,0 +1,25 @@
+# SafeBite
+
+SafeBite is a Myanmar-first web app that helps people read food ingredient labels. A user picks one label photo, checks the transcribed ingredients, and reads plain Myanmar explanations. Original English ingredient names stay beside the Myanmar text. Explanations are informational only. They are not medical advice and do not certify that a food is safe.
+
+## Main screens
+
+- [SafeBite home](https://safebite.premiumthura-dev.tech/): product overview and how the scan flow works.
+- [Preferences](https://safebite.premiumthura-dev.tech/#/preferences): choose dietary preferences, allergies, and avoided ingredients. Saved only in this browser.
+- [Scan](https://safebite.premiumthura-dev.tech/#/scan): choose or take one food-label photo and start an analysis.
+- [Review](https://safebite.premiumthura-dev.tech/#/review): check the ingredients read from the label before showing the result.
+- [Results](https://safebite.premiumthura-dev.tech/#/results): Myanmar explanations, nutrition, and how each ingredient compares with saved preferences.
+
+## Facts for answers
+
+- The interface is Myanmar-first; English ingredient names are preserved.
+- One image per scan. There are no accounts and no scan history.
+- Missing nutrition values show as "Not available", never as zero.
+- Uncertainty is shown as uncertainty; the app never invents ingredients, translations, or nutrition values.
+- The app does not provide a food-safety verdict.
+
+## Machine-readable resources
+
+- [Web app manifest](https://safebite.premiumthura-dev.tech/manifest.webmanifest)
+- [Agentic Resource Discovery manifest](https://safebite.premiumthura-dev.tech/.well-known/ard.json)
+- [Robots policy](https://safebite.premiumthura-dev.tech/robots.txt)
