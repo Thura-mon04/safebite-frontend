@@ -63,7 +63,10 @@ export type AnalysisFailure = Extract<
 >
 
 export class AnalysisError extends Error {
-  constructor(public readonly kind: AnalysisFailure) {
+  constructor(
+    public readonly kind: AnalysisFailure,
+    public readonly retryable = false,
+  ) {
     super(kind)
   }
 }
