@@ -2,8 +2,14 @@ import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Flame, TriangleAlert } from "lucide-react";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
-import { getMacroBreakdown } from "@/lib/nutrition";
-import { readDailyCalorieTarget } from "@/features/preferences/PreferencesSetupPage";
+import {
+  exceedsCalorieTarget,
+  getCalorieSummary,
+  getPackageCalories,
+  parseServingsPerContainer,
+  type CalorieBasis,
+} from "@/lib/nutrition";
+import { readDailyCalorieTarget } from "@/lib/storage";
 import type { LabelDetails } from "@/services/analysisService.interface";
 import { motion } from "motion/react";
 import { PAGE_METADATA, usePageMetadata } from "@/lib/pageMetadata";
@@ -20,62 +26,11 @@ import { AnalysisNotice } from "../../features/scan/components/AnalysisNotice";
 import { IngredientStatusSummary } from "../../features/scan/components/IngredientStatusSummary";
 import { EmptyResults } from "./components/EmptyResults";
 import { LabelFacts } from "./components/LabelFacts";
+import { IntakeConfirmationDialog } from "./components/IntakeConfirmationDialog";
 import { MacroSummary } from "./components/MacroSummary";
 import { NutritionDetails } from "./components/NutritionDetails";
 import { PreferenceCheck } from "./components/PreferenceCheck";
 import { ResultHeader } from "./components/ResultHeader";
-
-/**
- * The API preserves the original label string, including units and basis.
- * Compare only a single interpretable calorie amount; never pick one of
- * multiple columns. A plain number in the API's calories field denotes food
- * Calories (kcal). The basis is captured only when the label states it —
- * it is never inferred from surrounding context.
- */
-type CalorieBasis = "serving" | "100g" | "100ml" | "package";
-
-interface ParsedCalorie {
-  value: number;
-  basis: CalorieBasis | null;
-}
-
-const parseCalorieAmount = (
-  raw: string | null | undefined,
-): ParsedCalorie | null => {
-  if (!raw) return null;
-
-  const match = raw
-    .trim()
-    .match(
-      /^(?:calories\s*:?\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(?:kcal|calories?)?(?:\s*(?:per\s+|\/\s*)(serving|100\s*g|100\s*ml|package|container))?$/iu,
-    );
-  if (!match) return null;
-  const value = Number(match[1].replace(/,/g, ""));
-  if (!Number.isFinite(value) || value < 0) return null;
-
-  const rawBasis = (match[2] ?? "").toLowerCase().replace(/\s+/g, "");
-  const basis: CalorieBasis | null =
-    rawBasis === "serving"
-      ? "serving"
-      : rawBasis === "100g"
-        ? "100g"
-        : rawBasis === "100ml"
-          ? "100ml"
-          : rawBasis === "package" || rawBasis === "container"
-            ? "package"
-            : null;
-  return { value, basis };
-};
-
-/** Leading whole number only ("8", "8 servings"); anything else is unknown. */
-const parseServingsPerContainer = (
-  raw: string | null | undefined,
-): number | null => {
-  const match = raw?.trim().match(/^(\d+)\b/);
-  if (!match) return null;
-  const value = Number(match[1]);
-  return Number.isSafeInteger(value) && value > 0 ? value : null;
-};
 
 const CALORIE_BASIS_COPY: Record<CalorieBasis, string> = {
   serving: "တစ်ကြိမ်စာလျှင်",
@@ -83,37 +38,6 @@ const CALORIE_BASIS_COPY: Record<CalorieBasis, string> = {
   "100ml": "100 ml လျှင်",
   package: "တစ်အထုပ်လျှင်",
 };
-
-const getCalorieSummary = (
-  nutrition: LabelDetails["nutrition"] | undefined,
-) => {
-  const declared = nutrition?.calories?.trim() || null;
-  const parsed = parseCalorieAmount(declared);
-  // Preserve the label's missing value. A separate 4/4/9 estimate is only
-  // possible when all three numeric macro quantities are present.
-  const macros = !declared && nutrition ? getMacroBreakdown(nutrition) : null;
-  const macroTotal = macros
-    ? macros.protein.calories +
-      macros.carbohydrates.calories +
-      macros.fat.calories
-    : null;
-  const estimate =
-    macroTotal !== null && Number.isFinite(macroTotal)
-      ? Number(macroTotal.toFixed(2))
-      : null;
-  return { declared, parsed, estimate };
-};
-
-const exceedsCalorieTarget = (
-  kcal: number | null,
-  target: number | null,
-): boolean =>
-  kcal !== null &&
-  Number.isFinite(kcal) &&
-  target !== null &&
-  Number.isSafeInteger(target) &&
-  target > 0 &&
-  kcal > target;
 
 interface CalorieSummaryProps {
   nutrition: LabelDetails["nutrition"] | undefined;
@@ -131,19 +55,14 @@ const CalorieSummary = ({
   servingSize,
   servingsPerContainer,
 }: CalorieSummaryProps) => {
-  const { declared, parsed, estimate } = getCalorieSummary(nutrition);
+  const { declared, parsed, estimate, partialNutrients } = getCalorieSummary(nutrition);
   const kcal = parsed?.value ?? null;
   const basis = parsed?.basis ?? null;
   const estimated = kcal === null && estimate !== null;
   const amount = kcal ?? estimate;
   const overTarget = exceedsCalorieTarget(amount, dailyCalorieTarget);
   const servings = parseServingsPerContainer(servingsPerContainer);
-  // Whole-pack total is arithmetic on label figures, shown only when the
-  // label explicitly states a per-serving basis and a servings count.
-  const packTotal =
-    basis === "serving" && kcal !== null && servings !== null
-      ? Number((kcal * servings).toFixed(2))
-      : null;
+  const packTotal = getPackageCalories(parsed, servings);
 
   return (
     <section aria-labelledby="calorie-summary-title" className="space-y-3">
@@ -199,6 +118,16 @@ const CalorieSummary = ({
             {estimated && estimate !== null && (
               <p className="mt-1 text-[12px] leading-5 text-text/80">
                 ပရိုတင်း၊ ကာဗိုဟိုက်ဒရိတ်နှင့်အဆီတို့မှ တွက်ထားသော ခန့်မှန်းတန်ဖိုး
+              </p>
+            )}
+            {amount === null && partialNutrients && (
+              <p className="mt-1 text-[12px] leading-5 text-text/80">
+                {partialNutrients.source === "total_carbohydrates" ? "Label ပါ ကာဗိုဟိုက်ဒရိတ်မှ ခန့်မှန်းစွမ်းအင်"
+                  : partialNutrients.source === "sugars_and_fibre" ? "Label ပါ သကြားနှင့် အမျှင်ဓာတ်မှ ခန့်မှန်းစွမ်းအင်"
+                    : partialNutrients.source === "total_sugars" ? "Label ပါ သကြားမှ ခန့်မှန်းစွမ်းအင်"
+                      : "Label ပါ အမျှင်ဓာတ်မှ ခန့်မှန်းစွမ်းအင်"}
+                {" · ≈ "}{formatCalories(partialNutrients.calories)} kcal
+                {" · "}အစားအစာတစ်ခုလုံး၏ ကယ်လိုရီ မဟုတ်ပါ။ အခြားစွမ်းအင်ရင်းမြစ်များကြောင့် ကွာခြားနိုင်ပါသည်။
               </p>
             )}
           </div>
@@ -262,6 +191,7 @@ export const ResultsPage = () => {
   const navigate = useNavigate();
   const { state, resetScan } = useScan();
   const label = state.analysis?.label;
+  const declaredCalories = getCalorieSummary(label?.nutrition).parsed;
   const [dailyCalorieTarget] = useState(readDailyCalorieTarget);
   const { exitRequested, requestExit, handleExited } = useSheetExit();
 
@@ -271,6 +201,7 @@ export const ResultsPage = () => {
   if (!state.file || state.status !== "results") return <EmptyResults />;
 
   return (
+    <>
     <FlowSheet
       title="အချက်အလက်ရလဒ်"
       backTo="/review"
@@ -416,5 +347,14 @@ export const ResultsPage = () => {
         <LabelFacts label={label} />
       </motion.div>
     </FlowSheet>
+    {state.scanId && declaredCalories && (
+      <IntakeConfirmationDialog
+        scanId={state.scanId}
+        calories={declaredCalories.value}
+        declaredBasis={declaredCalories.basis}
+        dailyTarget={dailyCalorieTarget}
+      />
+    )}
+    </>
   );
 };

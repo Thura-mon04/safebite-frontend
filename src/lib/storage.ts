@@ -1,3 +1,4 @@
+import { parseDailyCalorieTarget } from './nutrition'
 import {
   PREFERENCE_SECTIONS,
   type PreferenceSection,
@@ -230,4 +231,94 @@ export const writePreferencesRecord = (
 export const isOnboardingComplete = (): boolean => {
   const result = readPreferencesRecord()
   return result.status === 'ok' && result.record.onboardingCompleted
+}
+
+// Keep the existing key so saved targets remain readable after this refactor.
+const CALORIE_TARGET_KEY = 'safebite.dailyCalorieTarget'
+let calorieSessionFallback: number | null | undefined
+
+export const readDailyCalorieTarget = (): number | null => {
+  if (calorieSessionFallback !== undefined) return calorieSessionFallback
+  if (typeof window === 'undefined') return null
+  try {
+    return parseDailyCalorieTarget(window.localStorage.getItem(CALORIE_TARGET_KEY) ?? '')
+  } catch {
+    return null
+  }
+}
+
+export const saveDailyCalorieTarget = (value: number | null): void => {
+  if (typeof window === 'undefined') {
+    calorieSessionFallback = value
+    return
+  }
+  try {
+    if (value === null) window.localStorage.removeItem(CALORIE_TARGET_KEY)
+    else window.localStorage.setItem(CALORIE_TARGET_KEY, String(value))
+    calorieSessionFallback = undefined
+  } catch {
+    calorieSessionFallback = value
+  }
+}
+
+const INTAKE_STORAGE_KEY = 'safebite.dailyIntake'
+const INTAKE_SCHEMA_VERSION = 1
+
+export interface DailyIntakeEntry {
+  scanId: string
+  day: string
+  calories: number
+}
+
+interface StoredIntake {
+  version: typeof INTAKE_SCHEMA_VERSION
+  entries: DailyIntakeEntry[]
+}
+
+export const localDay = (date: Date): string => {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+const readIntake = (): StoredIntake | null => {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.localStorage.getItem(INTAKE_STORAGE_KEY)
+    if (raw === null) return { version: INTAKE_SCHEMA_VERSION, entries: [] }
+    const parsed: unknown = JSON.parse(raw)
+    if (!isRecord(parsed) || parsed.version !== INTAKE_SCHEMA_VERSION || !Array.isArray(parsed.entries)) return null
+    if (!parsed.entries.every((entry: unknown) =>
+      isRecord(entry) && typeof entry.scanId === 'string' && entry.scanId.length > 0 &&
+      typeof entry.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.day) &&
+      typeof entry.calories === 'number' && Number.isFinite(entry.calories) && entry.calories >= 0
+    )) return null
+    return parsed as unknown as StoredIntake
+  } catch {
+    return null
+  }
+}
+
+export const hasIntakeEntry = (scanId: string): boolean =>
+  readIntake()?.entries.some((entry) => entry.scanId === scanId) ?? false
+
+export const saveIntakeEntry = (entry: DailyIntakeEntry): 'saved' | 'duplicate' | 'unavailable' => {
+  const record = readIntake()
+  if (!record || !entry.scanId || !/^\d{4}-\d{2}-\d{2}$/.test(entry.day) ||
+    !Number.isFinite(entry.calories) || entry.calories < 0) return 'unavailable'
+  if (record.entries.some((item) => item.scanId === entry.scanId)) return 'duplicate'
+  try {
+    window.localStorage.setItem(INTAKE_STORAGE_KEY, JSON.stringify({ ...record, entries: [...record.entries, entry] }))
+    return 'saved'
+  } catch {
+    return 'unavailable'
+  }
+}
+
+export const getDailyIntake = (day: string): number | null => {
+  const record = readIntake()
+  if (!record) return null
+  return Math.round(record.entries.filter((entry) => entry.day === day)
+    .reduce((total, entry) => total + entry.calories, 0) * 100) / 100
 }

@@ -3,6 +3,7 @@ import { validateAndPrepareImage } from '../../lib/image'
 import { readPreferencesRecord } from '../../lib/storage'
 import { AnalysisError } from '../../services/analysisService.interface'
 import { createHttpAnalysisService } from '../../services/analysisService.http'
+import { analyzeWithRetries } from '../../services/analysisService.retry'
 import type { ScanErrorKind } from './scanState'
 import { createInitialScanState, scanReducer } from './scanState'
 import { ScanContext, type ScanContextValue } from './scanContext'
@@ -26,7 +27,7 @@ export const ScanProvider = ({ children }: { children: ReactNode }) => {
     try {
       const prepared = await validateAndPrepareImage(file)
       if (state.previewUrl) URL.revokeObjectURL(state.previewUrl)
-      dispatch({ type: 'image-ready', ...prepared })
+      dispatch({ type: 'image-ready', ...prepared, scanId: crypto.randomUUID() })
       return true
     } catch (error) {
       const kind: ScanErrorKind =
@@ -57,7 +58,7 @@ export const ScanProvider = ({ children }: { children: ReactNode }) => {
 
     void (async () => {
       try {
-        const result = await analysisService.analyzeImage({
+        const result = await analyzeWithRetries(analysisService, {
           image: file,
           preferences,
           signal: request.signal,

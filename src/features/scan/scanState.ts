@@ -42,6 +42,7 @@ export interface ReviewedIngredient {
 
 export interface ScanState {
   status: ScanStatus
+  scanId: string | null
   analysis: Pick<AnalysisResult, 'coverage' | 'label'> | null
   file: File | null
   previewUrl: string | null
@@ -55,6 +56,7 @@ export interface ScanState {
 
 export const createInitialScanState = (): ScanState => ({
   status: 'idle',
+  scanId: null,
   analysis: null,
   file: null,
   previewUrl: null,
@@ -67,7 +69,7 @@ export const createInitialScanState = (): ScanState => ({
 })
 
 export type ScanAction =
-  | { type: 'image-ready'; file: File; previewUrl: string }
+  | { type: 'image-ready'; file: File; previewUrl: string; scanId: string }
   | { type: 'processing' }
   | { type: 'analysis-success'; result: AnalysisResult }
   | { type: 'analysis-error'; error: ScanErrorKind }
@@ -87,6 +89,7 @@ export const scanReducer = (
       return {
         ...createInitialScanState(),
         status: 'image-selected',
+        scanId: action.scanId,
         file: action.file,
         previewUrl: action.previewUrl,
       }

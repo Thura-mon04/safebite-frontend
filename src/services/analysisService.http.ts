@@ -133,14 +133,14 @@ export const createHttpAnalysisService = (baseUrl: string): AnalysisService => (
         signal,
       })
     } catch {
-      throw new AnalysisError('network-error')
+      throw new AnalysisError('network-error', true)
     }
 
-    if (response.status === 429) throw new AnalysisError('quota-error')
+    if (response.status === 429) throw new AnalysisError('quota-error', true)
     if (response.status === 413 || response.status === 422) {
       throw new AnalysisError('upload-rejected')
     }
-    if (!response.ok) throw new AnalysisError('service-error')
+    if (!response.ok) throw new AnalysisError('service-error', response.status >= 500)
 
     const body: unknown = await response.json()
     if (!isRecord(body) || body.success !== true || !isRecord(body.data)) {

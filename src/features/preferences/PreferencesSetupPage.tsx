@@ -15,9 +15,12 @@ import {
 } from "./preferencesState";
 import { savePreferences } from "./mockSavePreferences";
 import {
+  readDailyCalorieTarget,
   readPreferencesRecord,
+  saveDailyCalorieTarget,
   writePreferencesRecord,
 } from "../../lib/storage";
+import { parseDailyCalorieTarget } from "../../lib/nutrition";
 import { StickyActionBar } from "./components/StickyActionBar";
 import { SuccessToast } from "./components/SuccessToast";
 import { SaveErrorAlert } from "./components/SaveErrorAlert";
@@ -29,45 +32,6 @@ import { PAGE_METADATA, usePageMetadata } from "../../lib/pageMetadata";
 import { InfoIcon } from "../../components/icons/InfoIcon";
 
 const SAVE_SUCCESS_TOAST_MS = 1600;
-
-// Standalone two-page integration: calorie preference is isolated from the
-// existing dietary record so the storage and state modules need no changes.
-const CALORIE_TARGET_KEY = "safebite.dailyCalorieTarget";
-let calorieSessionFallback: number | null | undefined;
-
-const parseDailyCalorieTarget = (raw: string): number | null => {
-  const normalized = raw.trim().replace(/[၀-၉]/gu, (digit) =>
-    String("၀၁၂၃၄၅၆၇၈၉".indexOf(digit)),
-  );
-  if (!/^\d+$/u.test(normalized)) return null;
-  const value = Number(normalized);
-  return Number.isSafeInteger(value) && value > 0 ? value : null;
-};
-
-// eslint-disable-next-line react-refresh/only-export-components -- Shared local-only reader keeps the requested solution to two files.
-export const readDailyCalorieTarget = (): number | null => {
-  if (calorieSessionFallback !== undefined) return calorieSessionFallback;
-  if (typeof window === "undefined") return null;
-  try {
-    return parseDailyCalorieTarget(window.localStorage.getItem(CALORIE_TARGET_KEY) ?? "");
-  } catch {
-    return null;
-  }
-};
-
-const saveDailyCalorieTarget = (value: number | null): void => {
-  if (typeof window === "undefined") {
-    calorieSessionFallback = value;
-    return;
-  }
-  try {
-    if (value === null) window.localStorage.removeItem(CALORIE_TARGET_KEY);
-    else window.localStorage.setItem(CALORIE_TARGET_KEY, String(value));
-    calorieSessionFallback = undefined;
-  } catch {
-    calorieSessionFallback = value;
-  }
-};
 
 type SaveStatus = "idle" | "saving" | "success" | "error";
 
