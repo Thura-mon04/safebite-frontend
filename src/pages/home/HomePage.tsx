@@ -4,9 +4,15 @@ import { TopBar } from "./components/TopBar";
 import { Hero } from "./components/Hero";
 import { HowItWorks } from "./components/HowItWorks";
 import { Disclaimer } from "./components/Disclaimer";
+import { IntakeDashboard } from "./components/IntakeDashboard";
+import { readCalorieTarget, readIntakePlan, readPreferencesRecord } from "@/lib/storage";
 
 export const HomePage = () => {
   usePageMetadata(PAGE_METADATA.home);
+  const preferenceRecord = readPreferencesRecord();
+  const preferences = preferenceRecord.status === "ok" ? preferenceRecord.record.preferences : null;
+  const intakePlan = readIntakePlan();
+  const calorieTarget = readCalorieTarget(intakePlan ?? "daily");
 
   return (
     <main className="min-h-dvh bg-paper">
@@ -18,6 +24,7 @@ export const HomePage = () => {
 
         <div className="flex flex-col gap-7 px-4 pb-32 pt-1 sm:gap-8 sm:px-0 sm:pb-32 sm:pt-2">
           <HowItWorks />
+          <IntakeDashboard plan={intakePlan} target={calorieTarget} preferences={preferences} />
           <Disclaimer />
         </div>
       </div>

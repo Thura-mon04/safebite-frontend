@@ -233,41 +233,76 @@ export const isOnboardingComplete = (): boolean => {
   return result.status === 'ok' && result.record.onboardingCompleted
 }
 
-// Keep the existing key so saved targets remain readable after this refactor.
-const CALORIE_TARGET_KEY = 'safebite.dailyCalorieTarget'
-let calorieSessionFallback: number | null | undefined
+// Preserve the existing daily key and store weekly targets separately.
+const DAILY_CALORIE_TARGET_KEY = 'safebite.dailyCalorieTarget'
+const WEEKLY_CALORIE_TARGET_KEY = 'safebite.weeklyCalorieTarget'
+const calorieTargetKey = (plan: IntakePlan): string =>
+  plan === 'weekly' ? WEEKLY_CALORIE_TARGET_KEY : DAILY_CALORIE_TARGET_KEY
+const calorieSessionFallback: Record<IntakePlan, number | null | undefined> = {
+  daily: undefined,
+  weekly: undefined,
+}
 
-export const readDailyCalorieTarget = (): number | null => {
-  if (calorieSessionFallback !== undefined) return calorieSessionFallback
+export const readCalorieTarget = (plan: IntakePlan = 'daily'): number | null => {
+  if (calorieSessionFallback[plan] !== undefined) return calorieSessionFallback[plan] ?? null
   if (typeof window === 'undefined') return null
   try {
-    return parseDailyCalorieTarget(window.localStorage.getItem(CALORIE_TARGET_KEY) ?? '')
+    return parseDailyCalorieTarget(window.localStorage.getItem(calorieTargetKey(plan)) ?? '')
   } catch {
     return null
   }
 }
 
-export const saveDailyCalorieTarget = (value: number | null): void => {
+export const saveCalorieTarget = (value: number | null, plan: IntakePlan = 'daily'): void => {
   if (typeof window === 'undefined') {
-    calorieSessionFallback = value
+    calorieSessionFallback[plan] = value
     return
   }
   try {
-    if (value === null) window.localStorage.removeItem(CALORIE_TARGET_KEY)
-    else window.localStorage.setItem(CALORIE_TARGET_KEY, String(value))
-    calorieSessionFallback = undefined
+    if (value === null) window.localStorage.removeItem(calorieTargetKey(plan))
+    else window.localStorage.setItem(calorieTargetKey(plan), String(value))
+    calorieSessionFallback[plan] = undefined
   } catch {
-    calorieSessionFallback = value
+    calorieSessionFallback[plan] = value
   }
 }
 
+// Backwards-compatible names for existing callers.
+export const readDailyCalorieTarget = (): number | null => readCalorieTarget('daily')
+export const saveDailyCalorieTarget = (value: number | null): void => saveCalorieTarget(value, 'daily')
+
 const INTAKE_STORAGE_KEY = 'safebite.dailyIntake'
 const INTAKE_SCHEMA_VERSION = 1
+const INTAKE_PLAN_KEY = 'safebite.intakePlan'
+
+export type IntakePlan = 'daily' | 'weekly'
+
+export const readIntakePlan = (): IntakePlan | null => {
+  if (typeof window === 'undefined') return null
+  try {
+    const value = window.localStorage.getItem(INTAKE_PLAN_KEY)
+    return value === 'daily' || value === 'weekly' ? value : null
+  } catch {
+    return null
+  }
+}
+
+export const saveIntakePlan = (plan: IntakePlan | null): boolean => {
+  if (typeof window === 'undefined') return false
+  try {
+    if (plan === null) window.localStorage.removeItem(INTAKE_PLAN_KEY)
+    else window.localStorage.setItem(INTAKE_PLAN_KEY, plan)
+    return true
+  } catch {
+    return false
+  }
+}
 
 export interface DailyIntakeEntry {
   scanId: string
   day: string
   calories: number
+  foodName?: string
 }
 
 interface StoredIntake {
@@ -292,7 +327,8 @@ const readIntake = (): StoredIntake | null => {
     if (!parsed.entries.every((entry: unknown) =>
       isRecord(entry) && typeof entry.scanId === 'string' && entry.scanId.length > 0 &&
       typeof entry.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.day) &&
-      typeof entry.calories === 'number' && Number.isFinite(entry.calories) && entry.calories >= 0
+      typeof entry.calories === 'number' && Number.isFinite(entry.calories) && entry.calories >= 0 &&
+      (entry.foodName === undefined || typeof entry.foodName === 'string')
     )) return null
     return parsed as unknown as StoredIntake
   } catch {
@@ -321,4 +357,62 @@ export const getDailyIntake = (day: string): number | null => {
   if (!record) return null
   return Math.round(record.entries.filter((entry) => entry.day === day)
     .reduce((total, entry) => total + entry.calories, 0) * 100) / 100
+}
+
+export const getIntakeEntries = (startDay: string, endDay: string): DailyIntakeEntry[] | null => {
+  const record = readIntake()
+  if (!record) return null
+  return record.entries
+    .filter((entry) => entry.day >= startDay && entry.day <= endDay)
+    .sort((left, right) => right.day.localeCompare(left.day) || left.scanId.localeCompare(right.scanId))
+}
+
+export const getRecentLocalDays = (count: number, now = new Date()): string[] =>
+  Array.from({ length: count }, (_, index) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (count - index - 1))
+    return localDay(date)
+  })
+
+export const getIntakeForDays = (days: string[]): Record<string, number> | null => {
+  const record = readIntake()
+  if (!record) return null
+  const totals = Object.fromEntries(days.map((day) => [day, 0]))
+  for (const entry of record.entries) {
+    if (entry.day in totals) totals[entry.day] += entry.calories
+  }
+  return Object.fromEntries(Object.entries(totals).map(([day, calories]) => [day, Math.round(calories * 100) / 100]))
+}
+
+const SAFE_BITE_STORAGE_KEYS = [
+  PREFERENCES_STORAGE_KEY,
+  DAILY_CALORIE_TARGET_KEY,
+  WEEKLY_CALORIE_TARGET_KEY,
+  INTAKE_PLAN_KEY,
+  INTAKE_STORAGE_KEY,
+] as const
+
+/** True when any SafeBite-owned browser data exists on this device. */
+export const hasStoredSafeBiteData = (): boolean => {
+  if (sessionRecord !== null || calorieSessionFallback.daily !== undefined || calorieSessionFallback.weekly !== undefined) return true
+  if (typeof window === 'undefined') return false
+  try {
+    return SAFE_BITE_STORAGE_KEYS.some((key) => window.localStorage.getItem(key) !== null)
+  } catch {
+    return false
+  }
+}
+
+/** Delete all SafeBite-owned browser data. Never touches other origin keys. */
+export const clearSafeBiteData = (): boolean => {
+  if (typeof window === 'undefined') return false
+  try {
+    for (const key of SAFE_BITE_STORAGE_KEYS) window.localStorage.removeItem(key)
+    sessionRecord = null
+    useSessionFallback = false
+    calorieSessionFallback.daily = undefined
+    calorieSessionFallback.weekly = undefined
+    return true
+  } catch {
+    return false
+  }
 }

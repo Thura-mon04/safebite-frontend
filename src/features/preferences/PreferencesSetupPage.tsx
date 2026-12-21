@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Flame } from "lucide-react";
+import { Check, ChevronRight, Flame } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -15,9 +15,13 @@ import {
 } from "./preferencesState";
 import { savePreferences } from "./mockSavePreferences";
 import {
-  readDailyCalorieTarget,
+  clearSafeBiteData,
+  hasStoredSafeBiteData,
+  readCalorieTarget,
+  readIntakePlan,
   readPreferencesRecord,
-  saveDailyCalorieTarget,
+  saveCalorieTarget,
+  saveIntakePlan,
   writePreferencesRecord,
 } from "../../lib/storage";
 import { parseDailyCalorieTarget } from "../../lib/nutrition";
@@ -53,12 +57,13 @@ export const PreferencesSetupPage = () => {
       ? initialRead.record.preferences
       : createInitialState(),
   );
+  const [intakePlan, setIntakePlan] = useState(() => readIntakePlan());
   const [calorieDraft, setCalorieDraft] = useState(() =>
-    String(readDailyCalorieTarget() ?? ""),
+    String(readCalorieTarget(intakePlan ?? "daily") ?? ""),
   );
-  const dailyCalorieTarget = parseDailyCalorieTarget(calorieDraft);
+  const calorieTarget = parseDailyCalorieTarget(calorieDraft);
   const calorieInvalid =
-    calorieDraft.trim().length > 0 && dailyCalorieTarget === null;
+    calorieDraft.trim().length > 0 && calorieTarget === null;
   const [activeSectionId, setActiveSectionId] = useState<SectionId | null>(
     null,
   );
@@ -102,14 +107,21 @@ export const PreferencesSetupPage = () => {
     setActiveSectionId(null);
   };
 
-  const handleClearAll = () => {
+  const handleClearAll = (): boolean => {
+    if (!clearSafeBiteData()) return false;
     dispatch({ type: "clear-all" });
     setCalorieDraft("");
+    setIntakePlan(null);
     setShowClearConfirm(false);
+    return true;
   };
 
   const handleSave = async () => {
     if (saveStatus === "saving" || saveStatus === "success") return;
+    if (!isEditMode && intakePlan === null) {
+      document.getElementById("intake-plan-daily")?.focus();
+      return;
+    }
     if (calorieInvalid) {
       document.getElementById("daily-calorie-target")?.focus();
       return;
@@ -122,7 +134,12 @@ export const PreferencesSetupPage = () => {
       // Persist the draft and completion together only after the mock save
       // succeeds. The storage wrapper keeps a session fallback on I/O errors.
       writePreferencesRecord(state, true);
-      saveDailyCalorieTarget(dailyCalorieTarget);
+      saveCalorieTarget(calorieTarget, intakePlan ?? "daily");
+      if (intakePlan === null) {
+        saveCalorieTarget(null, "daily");
+        saveCalorieTarget(null, "weekly");
+      }
+      saveIntakePlan(intakePlan);
       setSaveStatus("success");
       setShowToast(true);
       window.setTimeout(() => {
@@ -139,19 +156,24 @@ export const PreferencesSetupPage = () => {
 
   const handleSkip = () => {
     if (saveStatus === "saving") return;
+    if (!isEditMode && intakePlan === null) {
+      document.getElementById("intake-plan-daily")?.focus();
+      return;
+    }
     if (!isEditMode) {
       // First-run Skip completes onboarding with an empty draft.
       writePreferencesRecord(createInitialState(), true);
-      saveDailyCalorieTarget(null);
+      saveCalorieTarget(null, intakePlan ?? "daily");
+      saveIntakePlan(intakePlan);
     }
     // Edit-mode Skip discards the draft without touching stored preferences.
     navigate({ to: "/" });
   };
 
-  const anythingSelected = hasAnySelection(state) || calorieDraft.trim().length > 0;
+  const anythingSelected = hasAnySelection(state) || calorieDraft.trim().length > 0 || intakePlan !== null || hasStoredSafeBiteData();
   const selectedCount = PREFERENCE_SECTIONS.reduce(
     (total, section) => total + getSectionSummary(state, section.id).count,
-    dailyCalorieTarget === null ? 0 : 1,
+    calorieTarget === null ? 0 : 1,
   );
   const selectedSectionIds = PREFERENCE_SECTIONS.filter(
     (section) => !getSectionSummary(state, section.id).isEmpty,
@@ -181,6 +203,53 @@ export const PreferencesSetupPage = () => {
 
         <PreferencesHero isEditMode={isEditMode} />
 
+        <section aria-labelledby="intake-plan-title" className="mt-5">
+          <h2 id="intake-plan-title" className="text-[16px] leading-6 font-bold text-text">
+            ကယ်လိုရီမှတ်တမ်း ပုံစံ
+          </h2>
+          <p id="intake-plan-help" className="mt-1 text-[13px] leading-5 text-text/80">
+            သင့်တော်သော ကြည့်ရှုချိန်ကို ရွေးပါ။ Scan ပြီးတိုင်း မှတ်တမ်းထည့်မထည့် အတည်ပြုနိုင်ပါသည်။
+          </p>
+          <div role="radiogroup" aria-required={!isEditMode} aria-labelledby="intake-plan-title" aria-describedby="intake-plan-help" className="mt-3 grid gap-3 sm:grid-cols-2">
+            {([
+              { value: "daily", title: "နေ့စဉ် စားသုံးမှု", description: "ယနေ့ မှတ်တမ်းတင်ထားသော ကယ်လိုရီ" },
+              { value: "weekly", title: "အပတ်စဉ် စားသုံးမှု", description: "ပြီးခဲ့သည့် ၇ ရက်၏ စုစုပေါင်း" },
+            ] as const).map(({ value, title, description }) => {
+              const selected = intakePlan === value;
+              const faded = intakePlan !== null && !selected;
+
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  id={`intake-plan-${value}`}
+                  disabled={actionsLocked}
+                  onClick={() => {
+                    if (selected) return;
+                    setIntakePlan(value);
+                    setCalorieDraft(String(readCalorieTarget(value) ?? ""));
+                  }}
+                  className={`group min-h-28 cursor-pointer rounded-card border p-4 text-left transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 ${selected ? "border-primary bg-soft-green shadow-[0_0_0_2px_rgba(40,122,85,0.10),0_0_18px_rgba(40,122,85,0.23)]" : faded ? "border-text/10 bg-subtle shadow-none hover:-translate-y-0.5 hover:border-food-accent/70 hover:bg-surface hover:shadow-[0_0_14px_rgba(201,144,67,0.20)] active:translate-y-0" : "border-food-accent/45 bg-surface shadow-[0_0_14px_rgba(201,144,67,0.15)] hover:-translate-y-0.5 hover:border-food-accent hover:shadow-[0_0_18px_rgba(201,144,67,0.24)] active:translate-y-0"}`}
+                >
+                  <span className="flex items-start justify-between gap-3">
+                    <span className={`text-[15px] font-bold ${faded ? "text-muted" : "text-text"}`}>{title}</span>
+                    <span aria-hidden="true" className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-primary bg-primary text-white" : faded ? "border-text/20 bg-subtle text-transparent group-hover:border-food-accent" : "border-food-accent/65 bg-surface text-transparent group-hover:border-food-accent"}`}>
+                      {selected && <Check className="size-3.5 stroke-[3]" />}
+                    </span>
+                  </span>
+                  <span className={`mt-1 block text-[13px] leading-5 ${faded ? "text-muted" : "text-text/80"}`}>{description}</span>
+                  <span className={`mt-3 inline-flex items-center gap-1 text-[12px] font-semibold ${selected ? "text-primary" : faded ? "text-muted" : "text-food-accent"}`}>
+                    {selected ? "ရွေးချယ်ထားသည်" : "နှိပ်၍ ရွေးချယ်ရန်"}
+                    {!selected && <ChevronRight aria-hidden="true" className="size-3.5" />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
         {/* The daily calorie target leads the form: calorie calculation is the
             app's primary purpose and the preference groups support it. */}
         <section
@@ -193,7 +262,7 @@ export const PreferencesSetupPage = () => {
             </span>
             <div className="min-w-0 flex-1">
               <h2 id="daily-calorie-title" className="text-[16px] leading-6 font-bold text-text">
-                တစ်နေ့တာ ကယ်လိုရီ သတ်မှတ်ချက်
+                {intakePlan === "weekly" ? "တစ်ပတ်တာ" : "တစ်နေ့တာ"} ကယ်လိုရီ သတ်မှတ်ချက်
               </h2>
               <p id="daily-calorie-help" className="mt-1 text-[13px] leading-5 text-text/80">
                 မိမိသတ်မှတ်လိုသော ပမာဏကို ထည့်ပါ။ မသတ်မှတ်လိုပါက အလွတ်ထားနိုင်ပါသည်။
@@ -201,7 +270,9 @@ export const PreferencesSetupPage = () => {
             </div>
           </div>
           <div className="mt-4">
-            <Label htmlFor="daily-calorie-target">သတ်မှတ်ချက် (kcal / day)</Label>
+            <Label htmlFor="daily-calorie-target">
+              သတ်မှတ်ချက် (kcal / {intakePlan === "weekly" ? "week" : "day"})
+            </Label>
             <div className="mt-2 flex items-center gap-3">
               <Input
                 id="daily-calorie-target"

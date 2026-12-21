@@ -9,7 +9,7 @@ import {
   parseServingsPerContainer,
   type CalorieBasis,
 } from "@/lib/nutrition";
-import { readDailyCalorieTarget } from "@/lib/storage";
+import { readCalorieTarget, readIntakePlan, type IntakePlan } from "@/lib/storage";
 import type { LabelDetails } from "@/services/analysisService.interface";
 import { motion } from "motion/react";
 import { PAGE_METADATA, usePageMetadata } from "@/lib/pageMetadata";
@@ -41,7 +41,8 @@ const CALORIE_BASIS_COPY: Record<CalorieBasis, string> = {
 
 interface CalorieSummaryProps {
   nutrition: LabelDetails["nutrition"] | undefined;
-  dailyCalorieTarget: number | null;
+  calorieTarget: number | null;
+  intakePlan: IntakePlan | null;
   servingSize: string | null | undefined;
   servingsPerContainer: string | null | undefined;
 }
@@ -51,7 +52,8 @@ const formatCalories = (value: number): string =>
 
 const CalorieSummary = ({
   nutrition,
-  dailyCalorieTarget,
+  calorieTarget,
+  intakePlan,
   servingSize,
   servingsPerContainer,
 }: CalorieSummaryProps) => {
@@ -60,7 +62,7 @@ const CalorieSummary = ({
   const basis = parsed?.basis ?? null;
   const estimated = kcal === null && estimate !== null;
   const amount = kcal ?? estimate;
-  const overTarget = exceedsCalorieTarget(amount, dailyCalorieTarget);
+  const overTarget = exceedsCalorieTarget(amount, calorieTarget);
   const servings = parseServingsPerContainer(servingsPerContainer);
   const packTotal = getPackageCalories(parsed, servings);
 
@@ -152,13 +154,13 @@ const CalorieSummary = ({
         <p className="mt-3 text-[12px] leading-5 text-text/80">
           ဒါဟာ Label ပါ ပမာဏသာဖြစ်ပြီး တစ်နေ့စုစုပေါင်း ကယ်လိုရီ မဟုတ်ပါ။
         </p>
-        {dailyCalorieTarget !== null && amount === null && (
+        {calorieTarget !== null && amount === null && (
           <p className="mt-1 text-[12px] leading-5 text-text/80">
             ကယ်လိုရီပမာဏကို အတည်ပြု၍ မရသေးသောကြောင့် သတ်မှတ်ချက်နှင့် မနှိုင်းယှဉ်နိုင်ပါ။
           </p>
         )}
       </div>
-      {overTarget && dailyCalorieTarget !== null && amount !== null && (
+      {overTarget && calorieTarget !== null && amount !== null && (
         <Alert
           icon={<TriangleAlert className="size-4" />}
           className="border-preference-review-border bg-preference-review-surface text-preference-review-text"
@@ -171,7 +173,7 @@ const CalorieSummary = ({
           <AlertDescription className="leading-6">
             {estimated ? "ခန့်မှန်းပမာဏ" : "ယခု Label ပါ ပမာဏ"} ({estimated && "≈ "}
             {formatCalories(amount)} kcal) သည် သတ်မှတ်ချက် (
-            {formatCalories(dailyCalorieTarget)} kcal) ထက် များနေပါသည်။
+            {formatCalories(calorieTarget)} kcal / {intakePlan === "weekly" ? "week" : "day"}) ထက် များနေပါသည်။
           </AlertDescription>
         </Alert>
       )}
@@ -192,7 +194,8 @@ export const ResultsPage = () => {
   const { state, resetScan } = useScan();
   const label = state.analysis?.label;
   const declaredCalories = getCalorieSummary(label?.nutrition).parsed;
-  const [dailyCalorieTarget] = useState(readDailyCalorieTarget);
+  const [intakePlan] = useState(readIntakePlan);
+  const [calorieTarget] = useState(() => readCalorieTarget(intakePlan ?? "daily"));
   const { exitRequested, requestExit, handleExited } = useSheetExit();
 
   const dismissTo = (to: "/scan" | "/review") =>
@@ -266,7 +269,8 @@ export const ResultsPage = () => {
             before the preference checks, which support it. */}
         <CalorieSummary
           nutrition={label?.nutrition}
-          dailyCalorieTarget={dailyCalorieTarget}
+          calorieTarget={calorieTarget}
+          intakePlan={intakePlan}
           servingSize={label?.servingSize}
           servingsPerContainer={label?.servingsPerContainer}
         />
@@ -352,7 +356,8 @@ export const ResultsPage = () => {
         scanId={state.scanId}
         calories={declaredCalories.value}
         declaredBasis={declaredCalories.basis}
-        dailyTarget={dailyCalorieTarget}
+        target={calorieTarget}
+        foodName={label?.productName ?? label?.brand ?? null}
       />
     )}
     </>

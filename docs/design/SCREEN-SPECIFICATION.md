@@ -14,16 +14,34 @@ equivalent accessible controls. Explain that preferences are saved on this
 device with `localStorage`; no account is required. Continue/save must be clear,
 and the user can return to edit preferences. Do not present medical claims.
 
-Lead the form with the daily calorie target card directly under the hero,
-before the selection tally and the group cards: calculating calories is the
+Place the required daily/weekly intake-plan choice under the hero, then the
+calorie target card before the selection tally and preference groups:
+calculating calories is the
 app's primary purpose and the preference groups support it. The card is a
 Surface card with the green calorie icon tile, a Myanmar-first title and help
-line, and one optional numeric input labeled `သတ်မှတ်ချက် (kcal / day)` with a
-quiet `kcal` suffix. Accept digits only, normalizing Burmese digits to Latin;
+line, and one optional numeric input labeled `သတ်မှတ်ချက် (kcal / day)` for
+Daily Intake or `သတ်မှတ်ချက် (kcal / week)` for Weekly Intake, with a quiet
+`kcal` suffix. Save a separate target for each selected plan. Accept digits
+only, normalizing Burmese digits to Latin;
 reject zero and non-numeric input with an inline `role="alert"` error that
 takes focus when Save is blocked, and keep an empty value valid — the target
 is optional. It persists with the rest of the preferences, is cleared by
 clear-all and by first-run Skip, and is discarded by an edit-mode Skip.
+
+On first-run setup, include one required intake-plan choice with two selectable
+Surface options: **Daily Intake** and **Weekly Intake**. Present them as a
+single accessible radio group with Myanmar-first descriptions, a visible radio
+marker and `နှိပ်၍ ရွေးချယ်ရန်` cue on unselected options, a checked marker and
+`ရွေးချယ်ထားသည်` label on the selected option, keyboard operation, and the
+approved Fresh Green focus/selection tokens. Give the cards clear pointer,
+hover, and focus-visible affordances. Before a plan is selected, both cards have
+a restrained Food Accent edge glow. After selection, the chosen card uses a
+soft radiant Primary Green edge and the other card fades onto Subtle grey; keep
+the faded card actionable and restore its warm edge on hover.
+Neither option is preselected. Save the chosen period locally; first-run Skip
+skips the optional dietary preferences and target while keeping the chosen
+period. Returning
+users can change the period in Settings without erasing their saved entries.
 
 Use the Pantry Paper canvas as a compact, friendly profile-card layout rather
 than a newspaper-style list. Keep the brand header, then a short hero with one
@@ -51,9 +69,11 @@ segments with a selected-group count; it shows a clear-all action when something
 is selected. Reserve its height so selecting the first preference never moves
 the cards. The tally uses the custom pantry basket and trash icons; the count,
 progress text, and visible `ဖျက်မည်` label carry the meaning. Clear-all
-confirmation is a centered Radix modal with its destructive action paired with
-icon and text, so confirming or cancelling does not push the page. Selected chips
-use a Soft Green fill, Primary Green border, a check icon, and `aria-pressed`;
+confirmation is a centered Radix modal that explains it removes every SafeBite
+item stored on this device, including preferences, both calorie targets, the
+selected plan, and confirmed intake entries. Require the exact text `delete`
+before enabling its destructive action. Selected chips use a Soft Green fill,
+Primary Green border, a check icon, and `aria-pressed`;
 color alone must never communicate selection. Keep the health disclaimer inside the Health
 Conditions editor and keep the one-line local-storage note above the sticky
 actions.
@@ -83,8 +103,24 @@ Below the hero, use a compact horizontal three-step strip—not a large card:
 take or choose one label photo, read the ingredients, and understand them in
 Myanmar. Keep the labels short. Follow it with the informational disclaimer as a
 quiet footnote, not a bordered card. Keep the page focused on a new scan; do not
-add scan history or account UI in MVP. Do not add nutrition scores, daily
-tracking, meal suggestions, or safety verdicts.
+add scan history or account UI. Do not add nutrition scores, meal suggestions,
+or safety verdicts. Under the approved calorie-tracking scope, place a graceful intake
+dashboard below the existing hero and steps. It shows the selected Daily or
+Weekly period, current total versus its goal, a labeled progress bar, and a
+concise history of confirmed entries in that period. Daily view groups entries
+by local date; Weekly view shows seven local dates and each day's confirmed
+total. Include the user's selected allergies and eating habits in a clearly
+labeled supporting section, using saved Myanmar preference names. Use a calm
+Surface panel on Paper, Soft Green/Primary Green progress, approved typography,
+and explicit kcal/date labels. The bar has an accessible name and numeric text
+equivalent; color alone never communicates goal state. Explain that unlogged
+food is absent. When the goal is unset or there are no entries, show a useful
+empty state without fabricated values. Changing the plan changes the view only;
+it does not rewrite or delete entries. Include a `ကိုယ်တိုင်ထည့်မည်` action that
+lets a user record calories already consumed today, with an optional food name;
+the saved amount immediately updates period totals and history. Give this
+secondary action a restrained Food Accent border and warm Surface tint, with a
+visible focus ring and a text label.
 
 ### Home navigation
 
@@ -290,7 +326,8 @@ error by itself and uses `Not available` in the result table.
 - AI analysis is informational only—not medical advice and not food-safety
   certification.
 - Green never means certified food safety.
-- No accounts or scan history in MVP.
+- No accounts or general scan history in MVP. The approved calorie-tracking
+  flow allows user-confirmed intake entries and their history on this device only.
 - Preferences use `localStorage` only through the planned storage boundary.
 - A Gemini API key must never be exposed in the Vite frontend.
 - Do not invent an upload size limit, backend endpoint, response schema, or API

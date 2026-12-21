@@ -1,5 +1,7 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
@@ -21,7 +23,7 @@ interface ClearAllControlProps {
   selectedCount: number;
   selectedSectionIds: SectionId[];
   confirming: boolean;
-  onConfirm: () => void;
+  onConfirm: () => boolean;
   onCancel: () => void;
   onRequest: () => void;
 }
@@ -48,10 +50,30 @@ export const ClearAllControl = ({
   const cancelRef = useRef<HTMLButtonElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const confirmedRef = useRef(false);
+  const [confirmationText, setConfirmationText] = useState("");
+  const [clearError, setClearError] = useState(false);
 
   const handleConfirm = () => {
+    if (confirmationText !== "delete") return;
+    if (!onConfirm()) {
+      setClearError(true);
+      return;
+    }
     confirmedRef.current = true;
-    onConfirm();
+    setConfirmationText("");
+    setClearError(false);
+  };
+
+  const handleRequest = () => {
+    setConfirmationText("");
+    setClearError(false);
+    onRequest();
+  };
+
+  const handleCancel = () => {
+    setConfirmationText("");
+    setClearError(false);
+    onCancel();
   };
 
   return (
@@ -133,9 +155,9 @@ export const ClearAllControl = ({
             ref={triggerRef}
             type="button"
             variant="ghost"
-            onClick={onRequest}
-            aria-label="ရွေးချယ်မှုအားလုံးကို ဖျက်မည်"
-            title="ရွေးချယ်မှုအားလုံးကို ဖျက်မည်"
+            onClick={handleRequest}
+            aria-label="SafeBite အတွင်းသိမ်းထားသမျှကို ဖျက်မည်"
+            title="SafeBite အတွင်းသိမ်းထားသမျှကို ဖျက်မည်"
             className="min-h-11 whitespace-nowrap rounded-pill px-2 text-text/75 hover:bg-danger-surface hover:text-danger-text"
           >
             <span
@@ -158,7 +180,7 @@ export const ClearAllControl = ({
       <Dialog
         open={confirming}
         onOpenChange={(open) => {
-          if (!open) onCancel();
+          if (!open) handleCancel();
         }}
       >
         <DialogContent
@@ -200,12 +222,39 @@ export const ClearAllControl = ({
             </span>
             <div className="min-w-0">
               <DialogTitle className="text-[18px] leading-6.5">
-                နှစ်သက်မှုအားလုံးကို ဖျက်မည်လား။
+                SafeBite အတွင်းသိမ်းထားသမျှကို ဖျက်မည်လား။
               </DialogTitle>
               <DialogDescription className="mt-1 text-[13px] leading-5">
-                ရွေးချယ်မှုအားလုံး ပျောက်ဆုံးပါမည်။
+                နှစ်သက်မှုများ၊ ကယ်လိုရီသတ်မှတ်ချက်များ၊ ရွေးထားသောကာလနှင့်
+                စားသုံးမှုမှတ်တမ်းများအားလုံးကို ဤစက်မှ အပြီးဖျက်ပါမည်။
               </DialogDescription>
             </div>
+          </div>
+
+          <div className="mt-5 space-y-2">
+            <Label htmlFor="clear-all-confirmation">
+              အတည်ပြုရန် <span className="font-en">delete</span> ဟု ရိုက်ထည့်ပါ
+            </Label>
+            <Input
+              id="clear-all-confirmation"
+              type="text"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              value={confirmationText}
+              onChange={(event) => {
+                setConfirmationText(event.target.value);
+                setClearError(false);
+              }}
+              placeholder="delete"
+              aria-invalid={clearError}
+              aria-describedby={clearError ? "clear-all-error" : undefined}
+            />
+            {clearError && (
+              <p id="clear-all-error" role="alert" className="text-[13px] text-danger-text">
+                မှတ်တမ်းများကို ဖျက်မရပါ။ ထပ်စမ်းကြည့်ပါ။
+              </p>
+            )}
           </div>
 
           <div className="mt-5 flex flex-wrap gap-2">
@@ -213,15 +262,16 @@ export const ClearAllControl = ({
               type="button"
               variant="destructive"
               onClick={handleConfirm}
+              disabled={confirmationText !== "delete"}
               className="rounded-input"
             >
-              ဖျက်ရန်
+              အားလုံးဖျက်မည်
             </Button>
             <Button
               ref={cancelRef}
               type="button"
               variant="outline"
-              onClick={onCancel}
+              onClick={handleCancel}
               className="rounded-input"
             >
               မဖျက်တော့ပါ

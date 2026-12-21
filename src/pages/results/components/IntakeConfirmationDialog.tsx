@@ -6,7 +6,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getConsumedCalories, type CalorieBasis } from "@/lib/nutrition";
-import { getDailyIntake, hasIntakeEntry, localDay, saveIntakeEntry } from "@/lib/storage";
+import { getIntakeForDays, getRecentLocalDays, hasIntakeEntry, localDay, readIntakePlan, saveIntakeEntry, type IntakePlan } from "@/lib/storage";
 
 const dismissedScans = new Set<string>();
 
@@ -35,18 +35,20 @@ interface IntakeConfirmationDialogProps {
   scanId: string;
   calories: number;
   declaredBasis: CalorieBasis | null;
-  dailyTarget: number | null;
+  target: number | null;
+  foodName?: string | null;
 }
 
 /** A scan is counted only when the user confirms both the basis and portion. */
 export const IntakeConfirmationDialog = ({
-  scanId, calories, declaredBasis, dailyTarget,
+  scanId, calories, declaredBasis, target, foodName,
 }: IntakeConfirmationDialogProps) => {
   const [open, setOpen] = useState(() => !hasIntakeEntry(scanId) && !dismissedScans.has(scanId));
   const [basis, setBasis] = useState<CalorieBasis | "">(declaredBasis ?? "");
   const [quantity, setQuantity] = useState("1");
   const [error, setError] = useState("");
   const [savedTotal, setSavedTotal] = useState<number | null>(null);
+  const [plan] = useState<IntakePlan | null>(() => readIntakePlan());
   const amount = basis ? getConsumedCalories(calories, basis, parseQuantity(quantity) ?? 0) : null;
   const format = (value: number) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
 
@@ -61,7 +63,7 @@ export const IntakeConfirmationDialog = ({
       return;
     }
     const day = localDay(new Date());
-    const result = saveIntakeEntry({ scanId, day, calories: amount });
+    const result = saveIntakeEntry({ scanId, day, calories: amount, ...(foodName ? { foodName } : {}) });
     if (result === "unavailable") {
       setError("ဤစက်တွင် မှတ်တမ်း မသိမ်းနိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။");
       return;
@@ -71,19 +73,24 @@ export const IntakeConfirmationDialog = ({
       return;
     }
     setError("");
-    setSavedTotal(getDailyIntake(day));
+    const days = plan === "weekly" ? getRecentLocalDays(7) : [day];
+    const totals = getIntakeForDays(days);
+    setSavedTotal(totals ? days.reduce((sum, date) => sum + totals[date], 0) : null);
   };
+
+  const periodTarget = target;
+  const periodName = plan === "weekly" ? "အပတ်စဉ်" : "နေ့စဉ်";
 
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => { if (!nextOpen) close(); }}>
       <DialogContent onInteractOutside={(event) => event.preventDefault()}>
         <DialogTitle className="pr-4 text-[18px] leading-7 text-text">
-          {savedTotal === null ? "နေ့စဉ် ကယ်လိုရီမှတ်တမ်းတွင် ထည့်မည်လား။" : "ကယ်လိုရီမှတ်တမ်း သိမ်းပြီးပါပြီ"}
+          {savedTotal === null ? `${periodName} ကယ်လိုရီမှတ်တမ်းတွင် ထည့်မည်လား။` : "ကယ်လိုရီမှတ်တမ်း သိမ်းပြီးပါပြီ"}
         </DialogTitle>
         <DialogDescription className="mt-2 text-[14px] leading-6 text-text/80">
           {savedTotal === null
             ? "ဤ Label မှ ဖတ်ရသော ကယ်လိုရီကို သင်တကယ်စားခဲ့သော ပမာဏအတွက်သာ မှတ်တမ်းတင်ပါ။"
-            : "ဤစက်ပေါ်တွင် ယနေ့ မှတ်တမ်းတင်ထားသော ကယ်လိုရီ စုစုပေါင်း ဖြစ်ပါသည်။"}
+            : `ဤစက်ပေါ်တွင် ${plan === "weekly" ? "ပြီးခဲ့သည့် ၇ ရက်" : "ယနေ့"} မှတ်တမ်းတင်ထားသော ကယ်လိုရီ စုစုပေါင်း ဖြစ်ပါသည်။`}
         </DialogDescription>
         {savedTotal === null ? (
           <div className="mt-4 space-y-4">
@@ -118,10 +125,10 @@ export const IntakeConfirmationDialog = ({
           </div>
         ) : (
           <div className="mt-4 space-y-3">
-            <p className="text-[16px] font-semibold text-text">ယနေ့ မှတ်တမ်း: {format(savedTotal)} kcal</p>
-            {dailyTarget !== null && (
+            <p className="text-[16px] font-semibold text-text">{periodName} မှတ်တမ်း: {format(savedTotal)} kcal</p>
+            {periodTarget !== null && (
               <p className="text-[14px] leading-6 text-text/80">
-                သတ်မှတ်ချက် {format(dailyTarget)} kcal · {savedTotal >= dailyTarget ? "မှတ်တမ်းတင်ထားသော ပမာဏက သတ်မှတ်ချက်သို့ ရောက်ပါပြီ။" : "မှတ်တမ်းတင်ထားသော ပမာဏက သတ်မှတ်ချက်သို့ မရောက်သေးပါ။"}
+                သတ်မှတ်ချက် {format(periodTarget)} kcal / {plan === "weekly" ? "week" : "day"} · {savedTotal >= periodTarget ? "မှတ်တမ်းတင်ထားသော ပမာဏက သတ်မှတ်ချက်သို့ ရောက်ပါပြီ။" : "မှတ်တမ်းတင်ထားသော ပမာဏက သတ်မှတ်ချက်သို့ မရောက်သေးပါ။"}
               </p>
             )}
             <p className="text-[12px] leading-5 text-text/80">မှတ်တမ်းမတင်ထားသော အစားအစာများ မပါဝင်ပါ။</p>

@@ -30,7 +30,7 @@
 | Muted | `#66736B` | Supporting text, metadata, instructions on Background/Surface |
 | Border | `#E5EAE5` | Dividers, card and input borders |
 | Subtle | `#F1F3EF` | Secondary surfaces and skeleton backgrounds |
-| Food Accent | `#C99043` | Decorative Home highlight/tape, Preferences hero kicker, and preference sticker-tile wash only; never a safety or analysis signal |
+| Food Accent | `#C99043` | Decorative Home highlight/tape, Preferences hero kicker, preference sticker-tile wash, and the unselected calorie-plan card edge; never a safety or analysis signal |
 
 Error, warning, and informational states must remain distinguishable by text,
 icon, and layout—not color alone. Do not introduce a new semantic color without
@@ -184,8 +184,14 @@ Touch targets are at least 44×44px.
   `ဥပမာ` tape tag, and two overlapping ingredient circles. Keep one image per
   scan; the circles are not additional upload slots. The three steps are a
   compact horizontal strip, and the disclaimer is a quiet footnote. Do not add
-  delivery/cart/map patterns, health claims, nutrition dashboards, or generated
-  labels.
+  delivery/cart/map patterns, health claims, or generated labels. The approved
+  intake dashboard extends Home under the approved calorie-tracking flow while retaining the Pantry Paper
+  composition: an elegant Surface panel, precise Fresh Green progress, restrained
+  Food Accent details, and readable Myanmar copy. Progress is always paired with
+  numbers and text; it never implies medical advice or food safety. Keep the scan
+  hero and its single Scan action intact. On narrow screens stack the dashboard
+  content; from `sm` arrange seven-day history as a compact list with visible
+  dates and kcal values.
 - **Preferences visual:** Use a compact Pantry Profile composition on Paper:
   a short tape-style kicker, a two-line Myanmar-first headline, one instruction,
   and four always-visible Surface profile cards in one column on mobile and a

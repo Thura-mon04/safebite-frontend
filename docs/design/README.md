@@ -29,6 +29,8 @@ of that direction; see [`HOME-VISUAL-DIRECTION.md`](./HOME-VISUAL-DIRECTION.md).
 - One image per scan.
 - No accounts and no scan history in MVP.
 - Dietary preferences are stored locally with `localStorage`.
+- The optional daily/weekly calorie plan and confirmed intake entries are stored
+  locally with `localStorage` as part of the approved calorie-tracking flow.
 - Missing nutrition values must be shown as `Not available`, never as zero.
 - The frontend must never expose a Gemini API key. AI calls belong behind a
   server-side boundary; unresolved API details must not be invented here.
