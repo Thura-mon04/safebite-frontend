@@ -126,7 +126,11 @@ export const createHttpAnalysisService = (baseUrl: string): AnalysisService => (
 
     let response: Response
     try {
-      response = await fetch(`${baseUrl.replace(/\/+$/, '')}/api/analyze-food-label`, {
+      const normalizedBaseUrl = baseUrl.replace(/\/+$/, '')
+      const endpoint = normalizedBaseUrl.endsWith('/api')
+        ? `${normalizedBaseUrl}/analyze-food-label`
+        : `${normalizedBaseUrl}/api/analyze-food-label`
+      response = await fetch(endpoint, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: form,

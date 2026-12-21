@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, type ReactNode } from 'react'
 import { validateAndPrepareImage } from '../../lib/image'
 import { readPreferencesRecord } from '../../lib/storage'
+import { apiBaseUrl } from '../../config/api'
 import { AnalysisError } from '../../services/analysisService.interface'
 import { createHttpAnalysisService } from '../../services/analysisService.http'
 import { analyzeWithRetries } from '../../services/analysisService.retry'
@@ -8,7 +9,6 @@ import type { ScanErrorKind } from './scanState'
 import { createInitialScanState, scanReducer } from './scanState'
 import { ScanContext, type ScanContextValue } from './scanContext'
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim()
 const analysisService = apiBaseUrl ? createHttpAnalysisService(apiBaseUrl) : null
 
 export const ScanProvider = ({ children }: { children: ReactNode }) => {
