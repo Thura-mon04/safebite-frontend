@@ -383,8 +383,7 @@ export const ReminderSettings = () => {
         className="flex min-h-12 w-full items-center gap-3 rounded-input px-2 py-2 text-left text-text transition-colors hover:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-semibold">နေ့စဉ် သတိပေးချက်</span>
-          <span className="mt-1 block text-[13px] leading-5 font-medium text-primary">click ပါ</span>
+          <span className="block text-[15px] font-semibold">နေ့စဉ် သတိပေးချက်ရယူရန် click ပါ</span>
         </span>
         <Bell aria-hidden="true" className="size-6 shrink-0 text-tomato" strokeWidth={2.2} />
         <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-text/80" />
