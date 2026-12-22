@@ -8,7 +8,7 @@ export const Disclaimer = () => {
     >
       <InfoIcon className="text-primary" />
       <p className="max-w-[62ch] text-[13px] leading-5 text-text/80">
-        SafeBite က label ပေါ်မှာ ဖတ်လို့ရတဲ့ အချက်အလက်ကိုသာ ပြပါတယ်။
+        SafeBite က label ပေါ်မှာ ဖတ်လို့ရတဲ့ အချက်အလက်နှင့် ကယ်လိုရီပမာဏကိုသာ ပြပါတယ်။
         ဆေးပညာဆိုင်ရာ အကြံပြုချက် ဒါမှမဟုတ် အစားအစာ လုံခြုံမှု
         အာမခံချက် မဟုတ်ပါ။
       </p>

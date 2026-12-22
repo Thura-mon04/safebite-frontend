@@ -222,8 +222,8 @@ Touch targets are at least 44×44px.
   change the page layout. Clear-all confirmation is a centered modal, not an
   inline expansion. Use the custom pantry basket and trash icons, with visible
   text carrying the meaning. Keep the health disclaimer inside the Health
-  Conditions editor, keep the local-storage note above the actions, and keep
-  Save/Skip in a sticky Surface sheet. Do not add the Home tab bar to this form.
+  Conditions editor and keep Save/Skip in a sticky Surface sheet. Do not add the
+  Home tab bar to this form.
   Place one compact Surface notification button below the calorie target: a
   Tomato Bell icon, a short Myanmar label, and a Burmese action cue. Show an
   enabled status only when verified by the backend. Clicking it

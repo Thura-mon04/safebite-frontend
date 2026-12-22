@@ -96,8 +96,7 @@ the exact text `delete`
 before enabling its destructive action. Selected chips use a Soft Green fill,
 Primary Green border, a check icon, and `aria-pressed`;
 color alone must never communicate selection. Keep the health disclaimer inside the Health
-Conditions editor and keep the one-line local-storage note above the sticky
-actions.
+Conditions editor and keep the sticky actions.
 
 Save and Skip remain in a sticky Surface sheet with a rounded top edge and
 safe-area padding. Do not add the Home bottom navigation to this screen; the

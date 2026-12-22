@@ -34,7 +34,6 @@ import { ClearAllControl } from "./components/ClearAllControl";
 import { PreferenceEditorDialog } from "./components/PreferenceEditorDialog";
 import { PreferenceProfileCard } from "./components/PreferenceProfileCard";
 import { PAGE_METADATA, usePageMetadata } from "../../lib/pageMetadata";
-import { InfoIcon } from "../../components/icons/InfoIcon";
 import { ReminderSettings } from "./components/ReminderSettings";
 import { deleteCurrentReminderSubscription } from "../../services/reminderService.http";
 
@@ -255,10 +254,7 @@ export const PreferencesSetupPage = () => {
           <h2 id="intake-plan-title" className="text-[16px] leading-6 font-bold text-text">
             ကယ်လိုရီမှတ်တမ်း ပုံစံ
           </h2>
-          <p id="intake-plan-help" className="mt-1 text-[13px] leading-5 text-text/80">
-            သင့်တော်သော ကြည့်ရှုချိန်ကို ရွေးပါ။ Scan ပြီးတိုင်း မှတ်တမ်းထည့်မထည့် အတည်ပြုနိုင်ပါသည်။
-          </p>
-          <div role="radiogroup" aria-required={!isEditMode} aria-invalid={planSelectionError} aria-labelledby="intake-plan-title" aria-describedby={planSelectionError ? "intake-plan-help intake-plan-error" : "intake-plan-help"} className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div role="radiogroup" aria-required={!isEditMode} aria-invalid={planSelectionError} aria-labelledby="intake-plan-title" aria-describedby={planSelectionError ? "intake-plan-error" : undefined} className="mt-3 grid gap-3 sm:grid-cols-2">
             {([
               { value: "daily", title: "နေ့စဉ် စားသုံးမှု", description: "ယနေ့ မှတ်တမ်းတင်ထားသော ကယ်လိုရီ" },
               { value: "weekly", title: "အပတ်စဉ် စားသုံးမှု", description: "ပြီးခဲ့သည့် ၇ ရက်၏ စုစုပေါင်း" },
@@ -381,9 +377,6 @@ export const PreferencesSetupPage = () => {
             >
               ရွေးချယ်ရန်
             </h2>
-            <p className="text-[13px] leading-5 text-text/80">
-              ၄ အုပ်စု · မရွေးလည်း ရပါတယ်
-            </p>
           </div>
 
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -419,15 +412,6 @@ export const PreferencesSetupPage = () => {
           </div>
         </section>
 
-        <aside
-          aria-label="သိမ်းဆည်းမှု သတိပြုရန်"
-          className="mt-6 flex gap-2.5 px-1"
-        >
-          <InfoIcon className="mt-0.5 h-4 w-4 text-text/60" />
-          <p className="max-w-[62ch] text-[13px] leading-5 text-text/80">
-            နှစ်သက်မှုများကို ဤစက်တွင်သာ သိမ်းထားပါသည်။ သတိပေးချက်အတွက် အီးမေးလ်နှင့် ချိတ်ဆက်မှုအချက်အလက်ကို ဤစက်တွင်သိမ်းပြီး ပို့ဆောင်မှုကို backend က စီမံပါသည်။
-          </p>
-        </aside>
       </main>
 
       {/* Sticky bottom actions + save error (always reachable on mobile) */}
