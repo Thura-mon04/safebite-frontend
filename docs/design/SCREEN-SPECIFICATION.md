@@ -29,10 +29,9 @@ submission is blocked. It persists with the
 rest of the preferences, is cleared by
 clear-all and by first-run Skip, and is discarded by an edit-mode Skip.
 
-After the calorie target, include one compact notification row with a prominent
-Tomato bell icon on a Surface tile to the right of its short label. Gently
-vibrate and glow the bell periodically, disabling the animation when reduced motion is requested. Clicking
-the row opens Gmail and Telegram choices.
+After the calorie target, include one compact notification row with a short
+label, the Burmese action cue `နှိပ်၍ သတ်မှတ်ရန်`, and a Tomato bell icon.
+Clicking the row opens Gmail and Telegram choices.
 Telegram opens a bot link; after pressing Start, users return and refresh the
 connection status. Gmail opens an email field, sends a six-digit OTP, then
 shows an animated sending state while the request is pending, then an OTP field

@@ -225,7 +225,7 @@ Touch targets are at least 44×44px.
   Conditions editor, keep the local-storage note above the actions, and keep
   Save/Skip in a sticky Surface sheet. Do not add the Home tab bar to this form.
   Place one compact notification row below the calorie target: a Tomato Bell
-  icon and a short Myanmar label, with no surrounding feature card. Clicking it
+  icon, a short Myanmar label, and a Burmese action cue, with no surrounding feature card. Clicking it
   opens a small channel chooser with Gmail and Telegram icons. Telegram opens a
   bot link and requires the user to press Start and refresh the connection status.
   Gmail opens a concise email form, then a

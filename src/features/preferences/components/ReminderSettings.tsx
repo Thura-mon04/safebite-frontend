@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, ChevronLeft, LoaderCircle, Mail, Send } from "lucide-react";
+import { Bell, ChevronLeft, ChevronRight, LoaderCircle, Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -380,13 +380,14 @@ export const ReminderSettings = () => {
         type="button"
         onClick={openSettings}
         aria-haspopup="dialog"
-        aria-label="နေ့စဉ် သတိပေးချက်ဆက်တင်များ"
         className="flex min-h-12 w-full items-center gap-3 rounded-input px-2 py-2 text-left text-text transition-colors hover:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <span className="min-w-0 flex-1 text-[15px] font-semibold">နေ့စဉ် သတိပေးချက်</span>
-        <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-input border border-tomato/40 bg-surface text-tomato shadow-[0_0_18px_3px_rgba(214,90,58,0.28)]">
-          <Bell className="size-7 animate-reminder-bell motion-reduce:animate-none" strokeWidth={2.2} />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-semibold">နေ့စဉ် သတိပေးချက်</span>
+          <span className="mt-1 block text-[13px] leading-5 font-medium text-primary">နှိပ်၍ သတ်မှတ်ရန်</span>
         </span>
+        <Bell aria-hidden="true" className="size-6 shrink-0 text-tomato" strokeWidth={2.2} />
+        <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-text/80" />
       </button>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
