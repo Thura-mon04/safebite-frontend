@@ -308,6 +308,8 @@ export interface StoredReminderSubscription {
   timezone: string
   verificationStatus: 'pending' | 'verified'
   enabled: boolean
+  otpExpiresAt?: number
+  resendAvailableAt?: number
 }
 
 const isReminderVerificationStatus = (value: unknown): value is StoredReminderSubscription['verificationStatus'] =>
@@ -326,7 +328,9 @@ export const readReminderSubscription = (): StoredReminderSubscription | null =>
       typeof parsed.email !== 'string' ||
       typeof parsed.timezone !== 'string' ||
       !isReminderVerificationStatus(parsed.verificationStatus) ||
-      typeof parsed.enabled !== 'boolean'
+      typeof parsed.enabled !== 'boolean' ||
+      (parsed.otpExpiresAt !== undefined && (typeof parsed.otpExpiresAt !== 'number' || !Number.isFinite(parsed.otpExpiresAt))) ||
+      (parsed.resendAvailableAt !== undefined && (typeof parsed.resendAvailableAt !== 'number' || !Number.isFinite(parsed.resendAvailableAt)))
     ) return null
 
     return parsed as unknown as StoredReminderSubscription

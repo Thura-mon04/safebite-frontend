@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
+import { Bell, ChevronLeft, LoaderCircle, Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -9,15 +16,19 @@ import {
   type StoredReminderSubscription,
 } from "@/lib/storage";
 import {
-  createEmailReminderSubscription,
+  confirmEmailVerification,
   deleteCurrentReminderSubscription,
   readCurrentReminderSubscription,
   ReminderApiError,
+  resendEmailVerification,
+  startEmailVerification,
   updateCurrentReminderSubscription,
   type ReminderSubscriptionStatus,
 } from "@/services/reminderService.http";
 
-const DEFAULT_REMINDER_TIMEZONE = "Asia/Rangoon";
+const DEFAULT_REMINDER_TIMEZONE = "Asia/Yangon";
+
+type ReminderDialogStep = "channels" | "email" | "otp" | "manage";
 
 const subscriptionFromStatus = (
   current: StoredReminderSubscription,
@@ -29,30 +40,77 @@ const subscriptionFromStatus = (
   enabled: status.enabled,
 });
 
+const formatSeconds = (seconds: number): string => {
+  const minutes = Math.floor(seconds / 60).toString().padStart(2, "0");
+  const remainder = (seconds % 60).toString().padStart(2, "0");
+  return `${minutes}:${remainder}`;
+};
+
+const normalizeOtp = (value: string): string =>
+  value
+    .replace(/[၀-၉]/gu, (digit) => String("၀၁၂၃၄၅၆၇၈၉".indexOf(digit)))
+    .replace(/\D/gu, "")
+    .slice(0, 6);
+
 const requestErrorMessage = (error: unknown, fallback: string): string => {
   if (error instanceof ReminderApiError && error.status === 409) {
-    return "အီးမေးလ်ကို အတည်ပြုပြီးမှ သတိပေးချက်ကို ဖွင့်နိုင်ပါသည်။";
+    return "အီးမေးလ်ကို အရင်အတည်ပြုပါ။";
+  }
+  if (
+    error instanceof ReminderApiError &&
+    error.status === 422 &&
+    error.code === "otp_invalid_or_expired"
+  ) {
+    return "ကုဒ်မမှန်ပါ သို့မဟုတ် သက်တမ်းကုန်ပါပြီ။";
+  }
+  if (error instanceof ReminderApiError && error.status >= 500) {
+    return "ဆာဗာတွင် ပြဿနာရှိနေသည်။ ခဏအကြာတွင် ထပ်စမ်းပါ။";
   }
   return fallback;
 };
 
-/** Optional email reminder setup; Telegram remains unavailable until configured. */
+/** Minimal notification entry with email OTP verification and separate reminder controls. */
 export const ReminderSettings = () => {
   const [stored, setStored] = useState(() => readReminderSubscription());
   const [email, setEmail] = useState(() => readReminderSubscription()?.email ?? "");
+  const [otp, setOtp] = useState("");
   const [status, setStatus] = useState<ReminderSubscriptionStatus | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [step, setStep] = useState<ReminderDialogStep>("channels");
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [otpExpiresAt, setOtpExpiresAt] = useState<number | null>(
+    () => readReminderSubscription()?.otpExpiresAt ?? null,
+  );
+  const [resendAvailableAt, setResendAvailableAt] = useState<number | null>(
+    () => readReminderSubscription()?.resendAvailableAt ?? null,
+  );
+  const [clockNow, setClockNow] = useState(() => Date.now());
   const [refreshVersion, setRefreshVersion] = useState(0);
   const deviceToken = stored?.deviceToken;
   const isChecking = deviceToken !== undefined && status === null && error.length === 0;
+  const pending = status?.verification_status === "pending";
+  const verified = status?.verification_status === "verified";
+  const otpSecondsRemaining = otpExpiresAt === null
+    ? null
+    : Math.max(0, Math.ceil((otpExpiresAt - clockNow) / 1000));
+  const resendSecondsRemaining = resendAvailableAt === null
+    ? 0
+    : Math.max(0, Math.ceil((resendAvailableAt - clockNow) / 1000));
+
+  useEffect(() => {
+    const expiryActive = otpExpiresAt !== null && otpExpiresAt > clockNow;
+    const resendCooldownActive = resendAvailableAt !== null && resendAvailableAt > clockNow;
+    if (!expiryActive && !resendCooldownActive) return;
+
+    const timeout = window.setTimeout(() => setClockNow(Date.now()), 1000);
+    return () => window.clearTimeout(timeout);
+  }, [clockNow, otpExpiresAt, resendAvailableAt]);
 
   useEffect(() => {
     if (!deviceToken) return;
 
     let active = true;
-
     void readCurrentReminderSubscription(deviceToken)
       .then((nextStatus) => {
         if (!active) return;
@@ -65,9 +123,7 @@ export const ReminderSettings = () => {
         }
       })
       .catch(() => {
-        if (active) {
-          setError("သတိပေးချက်အခြေအနေကို ယခု မဖတ်နိုင်ပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းပါ။");
-        }
+        if (active) setError("အခြေအနေ မရနိုင်ပါ။ ထပ်စမ်းပါ။");
       });
 
     return () => {
@@ -75,77 +131,158 @@ export const ReminderSettings = () => {
     };
   }, [deviceToken, refreshVersion]);
 
-  const handleCreate = async (event: React.FormEvent<HTMLFormElement>) => {
+  const openSettings = () => {
+    setError("");
+    setStep(stored ? "manage" : "channels");
+    if (stored && status === null) {
+      setRefreshVersion((version) => version + 1);
+    }
+    setIsOpen(true);
+  };
+
+  const handleStartVerification = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const normalizedEmail = email.trim();
     if (!normalizedEmail || isBusy) return;
 
     setIsBusy(true);
     setError("");
-    setNotice("");
     try {
-      const created = await createEmailReminderSubscription({
+      const requestedAt = Date.now();
+      const started = await startEmailVerification({
         email: normalizedEmail,
         timezone: DEFAULT_REMINDER_TIMEZONE,
       });
       const nextStored: StoredReminderSubscription = {
         version: 1,
-        deviceToken: created.device_token,
+        deviceToken: started.device_token,
         email: normalizedEmail,
         timezone: DEFAULT_REMINDER_TIMEZONE,
-        verificationStatus: created.verification_status,
+        verificationStatus: "pending",
         enabled: false,
+        otpExpiresAt: requestedAt + started.otp_expires_in_seconds * 1000,
+        resendAvailableAt: requestedAt + 60_000,
       };
 
       if (!saveReminderSubscription(nextStored)) {
         try {
-          await deleteCurrentReminderSubscription(created.device_token);
+          await deleteCurrentReminderSubscription(started.device_token);
         } catch {
-          // Keep the storage error as the useful message; the backend has no
-          // client-side recovery route if the browser cannot save its token.
+          // The browser cannot safely recover a token it could not store.
         }
-        setError("ဤစက်တွင် သတိပေးချက်ချိတ်ဆက်မှုကို မသိမ်းနိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။");
+        setError("ဤစက်တွင် မသိမ်းနိုင်ပါ။ ထပ်စမ်းပါ။");
         return;
       }
 
       setStored(nextStored);
-      setEmail(normalizedEmail);
-      setNotice("အတည်ပြုရန် လင့်ခ်ကို အီးမေးလ်သို့ ပို့ထားပါသည်။ လင့်ခ်ကိုဖွင့်ပြီးနောက် အခြေအနေကို ပြန်စစ်ပါ။");
-    } catch {
-      setError("အီးမေးလ်သတိပေးချက်ကို စတင်မရပါ။ အီးမေးလ်လိပ်စာနှင့် ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းပါ။");
+      setStatus({
+        channel: "email",
+        verification_status: "pending",
+        enabled: false,
+        timezone: DEFAULT_REMINDER_TIMEZONE,
+      });
+      setOtp("");
+      setClockNow(Date.now());
+      setOtpExpiresAt(nextStored.otpExpiresAt ?? null);
+      setResendAvailableAt(nextStored.resendAvailableAt ?? null);
+      setStep("otp");
+    } catch (caught) {
+      setError(requestErrorMessage(caught, "ကုဒ်မပို့နိုင်ပါ။ ထပ်စမ်းပါ။"));
     } finally {
       setIsBusy(false);
     }
   };
 
-  const handleRefresh = () => {
-    setStatus(null);
-    setError("");
-    setNotice("");
-    setRefreshVersion((version) => version + 1);
-  };
-
-  const handleToggle = async () => {
-    if (!stored || !status || isBusy) return;
+  const handleConfirmOtp = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!stored || !/^\d{6}$/u.test(otp) || isBusy) return;
 
     setIsBusy(true);
     setError("");
-    setNotice("");
     try {
-      await updateCurrentReminderSubscription(stored.deviceToken, {
-        enabled: !status.enabled,
-        timezone: status.timezone || DEFAULT_REMINDER_TIMEZONE,
-      });
-      const nextStatus = await readCurrentReminderSubscription(stored.deviceToken);
-      const nextStored = subscriptionFromStatus(stored, nextStatus);
+      await confirmEmailVerification(stored.deviceToken, otp);
+      const nextStatus: ReminderSubscriptionStatus = {
+        channel: "email",
+        verification_status: "verified",
+        enabled: false,
+        timezone: stored.timezone,
+      };
+      const nextStored: StoredReminderSubscription = {
+        ...subscriptionFromStatus(stored, nextStatus),
+        otpExpiresAt: undefined,
+        resendAvailableAt: undefined,
+      };
+      saveReminderSubscription(nextStored);
+      setStatus(nextStatus);
+      setStored(nextStored);
+      setOtp("");
+      setOtpExpiresAt(null);
+      setResendAvailableAt(null);
+      setStep("manage");
+    } catch (caught) {
+      setError(requestErrorMessage(caught, "အတည်ပြုမရပါ။ ထပ်စမ်းပါ။"));
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  const handleResendOtp = async () => {
+    if (!stored || isBusy || resendSecondsRemaining > 0) return;
+
+    setIsBusy(true);
+    setError("");
+    try {
+      const requestedAt = Date.now();
+      const resent = await resendEmailVerification(stored.deviceToken);
+      const nextStored: StoredReminderSubscription = {
+        ...stored,
+        otpExpiresAt: requestedAt + resent.otp_expires_in_seconds * 1000,
+        resendAvailableAt: requestedAt + 60_000,
+      };
       saveReminderSubscription(nextStored);
       setStored(nextStored);
-      setStatus(nextStatus);
-      setNotice(nextStatus.enabled
-        ? "အီးမေးလ်သတိပေးချက်ကို ဖွင့်ပြီးပါပြီ။"
-        : "အီးမေးလ်သတိပေးချက်ကို ပိတ်ပြီးပါပြီ။");
+      setClockNow(Date.now());
+      setOtpExpiresAt(nextStored.otpExpiresAt ?? null);
+      setResendAvailableAt(nextStored.resendAvailableAt ?? null);
+      setOtp("");
     } catch (caught) {
-      setError(requestErrorMessage(caught, "သတိပေးချက်ဆက်တင်ကို မပြောင်းနိုင်ပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းပါ။"));
+      if (caught instanceof ReminderApiError && caught.status === 429) {
+        const retryAfter = caught.retryAfterSeconds ?? 60;
+        const retryAt = Date.now() + retryAfter * 1000;
+        const nextStored: StoredReminderSubscription = {
+          ...stored,
+          resendAvailableAt: retryAt,
+        };
+        saveReminderSubscription(nextStored);
+        setStored(nextStored);
+        setClockNow(Date.now());
+        setResendAvailableAt(retryAt);
+        setError("ခဏစောင့်ပြီး ပြန်ပို့ပါ။");
+      } else {
+        setError(requestErrorMessage(caught, "ကုဒ်ပြန်မပို့နိုင်ပါ။ ထပ်စမ်းပါ။"));
+      }
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  const handleToggle = async () => {
+    if (!stored || !status || !verified || isBusy) return;
+
+    setIsBusy(true);
+    setError("");
+    try {
+      const nextStatus: ReminderSubscriptionStatus = {
+        ...status,
+        enabled: !status.enabled,
+      };
+      await updateCurrentReminderSubscription(stored.deviceToken, nextStatus.enabled);
+      const nextStored = subscriptionFromStatus(stored, nextStatus);
+      saveReminderSubscription(nextStored);
+      setStatus(nextStatus);
+      setStored(nextStored);
+    } catch (caught) {
+      setError(requestErrorMessage(caught, "မပြောင်းနိုင်ပါ။ ထပ်စမ်းပါ။"));
     } finally {
       setIsBusy(false);
     }
@@ -156,133 +293,248 @@ export const ReminderSettings = () => {
 
     setIsBusy(true);
     setError("");
-    setNotice("");
     try {
       await deleteCurrentReminderSubscription(stored.deviceToken);
       if (!clearReminderSubscription()) {
-        setError("Backend ချိတ်ဆက်မှုကို ဖယ်ရှားပြီးပါပြီ၊ သို့သော် ဤစက်မှ ဆက်တင်ကို မဖျက်နိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။");
+        setError("ဤစက်မှ မဖယ်ရှားနိုင်ပါ။ ထပ်စမ်းပါ။");
         return;
       }
       setStored(null);
       setStatus(null);
       setEmail("");
-      setNotice("အီးမေးလ်သတိပေးချက်ချိတ်ဆက်မှုကို ဖယ်ရှားပြီးပါပြီ။");
+      setOtp("");
+      setClockNow(Date.now());
+      setOtpExpiresAt(null);
+      setResendAvailableAt(null);
+      setStep("channels");
+      setIsOpen(false);
     } catch {
-      setError("သတိပေးချက်ချိတ်ဆက်မှုကို မဖယ်ရှားနိုင်ပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းပါ။");
+      setError("မဖယ်ရှားနိုင်ပါ။ ထပ်စမ်းပါ။");
     } finally {
       setIsBusy(false);
     }
   };
 
-  const pending = status?.verification_status === "pending";
-  const verified = status?.verification_status === "verified";
+  const handleRefreshStatus = () => {
+    setStatus(null);
+    setError("");
+    setRefreshVersion((version) => version + 1);
+  };
 
   return (
-    <section aria-labelledby="reminder-settings-title" className="mt-7">
-      <div className="rounded-card border border-text/10 bg-surface p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 id="reminder-settings-title" className="text-[16px] leading-6 font-bold text-text">
-              ကယ်လိုရီမှတ်တမ်း သတိပေးချက်
-            </h2>
-            <p className="mt-1 max-w-[60ch] text-[13px] leading-5 text-text/80">
-              ယနေ့ စားသုံးမှုမမှတ်တမ်းတင်ရသေးပါက နေ့လယ် ၁၂ နာရီကျော်တွင် အီးမေးလ်တစ်စောင် ပို့ပါမည်။ မဖွင့်ဘဲထားလည်း ရပါသည်။
-            </p>
-          </div>
-          <span className="inline-flex min-h-7 items-center rounded-pill border border-primary/20 bg-soft-green px-2.5 text-[12px] font-semibold text-text">
-            Email · Gmail ပို့ဆောင်မှု
-          </span>
-        </div>
+    <section className="mt-5">
+      <button
+        type="button"
+        onClick={openSettings}
+        aria-haspopup="dialog"
+        aria-label="နေ့စဉ် သတိပေးချက်ဆက်တင်များ"
+        className="flex min-h-12 w-full items-center gap-3 rounded-input px-2 py-2 text-left text-text transition-colors hover:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <Bell aria-hidden="true" className="size-5 shrink-0 text-tomato" />
+        <span className="min-w-0 flex-1 text-[14px] font-semibold">နေ့စဉ် သတိပေးချက်</span>
+      </button>
 
-        {!stored ? (
-          <form onSubmit={handleCreate} className="mt-4 space-y-3">
-            <div>
-              <Label htmlFor="reminder-email">အီးမေးလ်လိပ်စာ</Label>
-              <Input
-                id="reminder-email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="name@example.com"
-                required
-                disabled={isBusy}
-                className="mt-2"
-              />
-            </div>
-            <Button type="submit" disabled={isBusy || email.trim().length === 0}>
-              {isBusy ? "စတင်နေသည်…" : "အီးမေးလ်အတည်ပြုရန်"}
-            </Button>
-          </form>
-        ) : (
-          <div className="mt-4 space-y-3">
-            <p className="text-[14px] leading-6 text-text">
-              <span className="font-semibold">အီးမေးလ်:</span> <span className="font-en break-all">{stored.email}</span>
-            </p>
-
-            {isChecking && (
-              <p role="status" aria-live="polite" className="text-[13px] leading-5 text-text/80">
-                အတည်ပြုမှုအခြေအနေကို စစ်ဆေးနေပါသည်…
-              </p>
-            )}
-            {!isChecking && status === null && !error && (
-              <p className="text-[13px] leading-5 text-text/80">
-                Backend အခြေအနေကို မစစ်ရသေးပါ။
-              </p>
-            )}
-            {pending && (
-              <p role="status" aria-live="polite" className="text-[13px] leading-5 text-text">
-                အီးမေးလ်အတည်ပြုရန် လင့်ခ်ကို ဖွင့်ပါ။ အတည်ပြုပြီးပါက သတိပေးချက်ကို ဖွင့်နိုင်ပါမည်။
-              </p>
-            )}
-            {verified && (
-              <p role="status" aria-live="polite" className="text-[13px] leading-5 text-text">
-                အီးမေးလ်ကို အတည်ပြုပြီးပါပြီ။ {status.enabled ? "သတိပေးချက် ဖွင့်ထားပါသည်။" : "သတိပေးချက် ပိတ်ထားပါသည်။"}
-              </p>
-            )}
-
-            <div className="flex flex-wrap gap-2">
-              {verified && status && (
-                <Button
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <DialogContent showCloseButton>
+          {step === "channels" && (
+            <>
+              <DialogTitle>သတိပေးချက်နည်းလမ်း</DialogTitle>
+              <DialogDescription>ပို့ဆောင်မည့်နည်းလမ်းကို ရွေးပါ။</DialogDescription>
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <button
                   type="button"
-                  onClick={handleToggle}
-                  disabled={isBusy || isChecking}
+                  onClick={() => {
+                    setError("");
+                    setStep("email");
+                  }}
+                  className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-primary/20 bg-surface p-4 text-text transition-colors hover:bg-soft-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  {status.enabled ? "သတိပေးချက် ပိတ်မည်" : "သတိပေးချက် ဖွင့်မည်"}
-                </Button>
-              )}
-              <Button
-                type="button"
-                variant="outline"
-                onClick={handleRefresh}
-                disabled={isBusy || isChecking}
-                className="rounded-input"
-              >
-                အခြေအနေ ပြန်စစ်မည်
-              </Button>
+                  <Mail aria-hidden="true" className="size-6 text-primary" />
+                  <span className="text-[14px] font-semibold">Gmail</span>
+                </button>
+                <button
+                  type="button"
+                  disabled
+                  aria-describedby="telegram-coming-soon"
+                  className="flex min-h-28 cursor-not-allowed flex-col items-center justify-center gap-2 rounded-card border border-border bg-subtle p-4 text-muted opacity-70"
+                >
+                  <Send aria-hidden="true" className="size-6" />
+                  <span className="text-[14px] font-semibold">Telegram</span>
+                  <span id="telegram-coming-soon" className="font-en text-[11px]">Coming soon</span>
+                </button>
+              </div>
+            </>
+          )}
+
+          {step === "email" && (
+            <>
               <Button
                 type="button"
                 variant="ghost"
-                onClick={handleDelete}
-                disabled={isBusy}
-                className="rounded-input"
+                aria-label="နည်းလမ်းရွေးချယ်မှုသို့ ပြန်သွားရန်"
+                onClick={() => setStep("channels")}
+                className="mb-3 -ml-2 min-h-10 rounded-input px-2 text-[12px] text-muted"
               >
-                ချိတ်ဆက်မှု ဖယ်ရှားမည်
+                <ChevronLeft aria-hidden="true" className="size-4" />
+                နောက်သို့
               </Button>
-            </div>
-          </div>
-        )}
+              <DialogTitle>အီးမေးလ်အတည်ပြုရန်</DialogTitle>
+              <DialogDescription>အတည်ပြုကုဒ်ကို သင့်အီးမေးလ်သို့ ပို့ပါမည်။</DialogDescription>
+              <form onSubmit={handleStartVerification} className="mt-5 space-y-4">
+                <div>
+                  <Label htmlFor="reminder-email">အီးမေးလ်လိပ်စာ</Label>
+                  <Input
+                    id="reminder-email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    placeholder="name@example.com"
+                    required
+                    disabled={isBusy}
+                    className="mt-2 h-12"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  className="w-full"
+                  disabled={isBusy || email.trim().length === 0}
+                  aria-busy={isBusy}
+                >
+                  {isBusy ? (
+                    <span role="status" className="inline-flex items-center justify-center gap-2">
+                      <LoaderCircle
+                        aria-hidden="true"
+                        className="size-4 animate-spin motion-reduce:animate-none"
+                      />
+                      ကုဒ်ပို့နေသည်…
+                    </span>
+                  ) : "ကုဒ်ပို့မည်"}
+                </Button>
+              </form>
+            </>
+          )}
 
-        <div className="mt-4 rounded-input border border-text/10 bg-subtle px-3 py-2.5">
-          <p className="text-[13px] leading-5 text-text">
-            Telegram <span className="font-en font-semibold">Coming soon</span> — လောလောဆယ် မချိတ်ဆက်နိုင်သေးပါ။
-          </p>
-        </div>
+          {step === "otp" && stored && (
+            <>
+              <DialogTitle>ကုဒ်ထည့်ပါ</DialogTitle>
+              <DialogDescription className="mt-1 break-all font-en">
+                {stored.email}
+              </DialogDescription>
+              <form onSubmit={handleConfirmOtp} className="mt-5 space-y-4">
+                <div>
+                  <Label htmlFor="reminder-otp">၆ လုံးကုဒ်</Label>
+                  <Input
+                    id="reminder-otp"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    value={otp}
+                    onChange={(event) => setOtp(normalizeOtp(event.target.value))}
+                    placeholder="000000"
+                    required
+                    aria-invalid={Boolean(error)}
+                    maxLength={6}
+                    disabled={isBusy}
+                    className="mt-2 h-12 text-center font-en text-[20px] tracking-[0.35em] tabular-nums"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-3 text-[12px] leading-4 text-text/75">
+                  <span>ကုဒ်သက်တမ်း</span>
+                  <span className="font-en font-semibold tabular-nums" aria-label={otpSecondsRemaining === null ? "ကုဒ်သက်တမ်း မသိရသေးပါ" : `ကုဒ်သက်တမ်း ${formatSeconds(otpSecondsRemaining)}`}>
+                    {otpSecondsRemaining === null ? "—" : formatSeconds(otpSecondsRemaining)}
+                  </span>
+                </div>
+                <Button
+                  type="submit"
+                  className="w-full"
+                  disabled={isBusy || !/^\d{6}$/u.test(otp) || otpSecondsRemaining === 0}
+                >
+                  {isBusy ? "စစ်ဆေးနေသည်…" : "အတည်ပြုမည်"}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleResendOtp}
+                  disabled={isBusy || resendSecondsRemaining > 0}
+                  className="min-h-10 w-full rounded-input text-[13px]"
+                >
+                  {resendSecondsRemaining > 0
+                    ? `ကုဒ်ပြန်ပို့ရန် · ${formatSeconds(resendSecondsRemaining)}`
+                    : "ကုဒ်ပြန်ပို့ရန်"}
+                </Button>
+              </form>
+            </>
+          )}
 
-        {notice && <p role="status" aria-live="polite" className="mt-3 text-[13px] leading-5 text-primary">{notice}</p>}
-        {error && <p role="alert" className="mt-3 text-[13px] leading-5 text-danger-text">{error}</p>}
-      </div>
+          {step === "manage" && stored && (
+            <>
+              <DialogTitle>နေ့စဉ် သတိပေးချက်</DialogTitle>
+              <DialogDescription className="sr-only">
+                အီးမေးလ်အတည်ပြုပြီးနောက် နေ့စဉ်သတိပေးချက်ကို ဖွင့်နိုင်သည်။
+              </DialogDescription>
+              <div className="mt-4 rounded-input border border-border bg-subtle px-3 py-3">
+                <p className="break-all font-en text-[14px] font-semibold text-text">{stored.email}</p>
+                <p role="status" aria-live="polite" className="mt-1 text-[12px] leading-4 text-text/75">
+                  {isChecking
+                    ? "စစ်ဆေးနေသည်…"
+                    : pending
+                      ? "အီးမေးလ်အတည်ပြုရန် လိုအပ်သည်"
+                      : status?.enabled
+                        ? "နေ့စဉ်သတိပေးချက် ဖွင့်ထားသည်"
+                        : verified
+                          ? "အီးမေးလ် အတည်ပြုပြီး"
+                          : "အခြေအနေ မရနိုင်ပါ"}
+                </p>
+              </div>
+              {pending && (
+                <Button type="button" onClick={() => setStep("otp")} className="mt-4 w-full">
+                  ကုဒ်ထည့်မည်
+                </Button>
+              )}
+              {verified && status && (
+                <Button
+                  type="button"
+                  variant={status.enabled ? "outline" : "default"}
+                  aria-pressed={status.enabled}
+                  onClick={handleToggle}
+                  disabled={isBusy}
+                  className="mt-4 w-full"
+                >
+                  {isBusy
+                    ? "စောင့်ပါ…"
+                    : status.enabled
+                      ? "သတိပေးချက် ပိတ်မည်"
+                      : "နေ့စဉ်သတိပေးချက် ဖွင့်မည်"}
+                </Button>
+              )}
+              <div className="mt-3 flex items-center justify-between">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleRefreshStatus}
+                  disabled={isBusy || isChecking}
+                  className="min-h-10 rounded-input px-2 text-[12px] text-muted"
+                >
+                  အခြေအနေ ပြန်စစ်မည်
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleDelete}
+                  disabled={isBusy}
+                  className="min-h-10 rounded-input px-2 text-[12px] text-muted"
+                >
+                  ဖယ်ရှားမည်
+                </Button>
+              </div>
+            </>
+          )}
+
+          {error && <p role="alert" className="mt-4 text-[13px] leading-5 text-danger-text">{error}</p>}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };

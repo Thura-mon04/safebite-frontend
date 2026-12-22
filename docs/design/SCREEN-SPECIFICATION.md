@@ -29,14 +29,16 @@ submission is blocked. It persists with the
 rest of the preferences, is cleared by
 clear-all and by first-run Skip, and is discarded by an edit-mode Skip.
 
-After the calorie target, include an optional reminder card. Email reminders
-are available; collect a visibly labeled email address and require the user to
-follow the verification link before offering an enabled state. Read and show
-the backend's pending/verified and enabled/disabled status, with a refresh
-action after verification. Keep setup usable with reminders off. Show Telegram
-as **Coming soon** without a connect action while its backend configuration is
-unavailable. Clear-all also revokes an existing reminder subscription and
-removes its local bearer token.
+After the calorie target, include one compact notification row with a Tomato
+bell icon and a short label. Clicking it opens Gmail and Telegram choices, with
+Telegram unavailable. Gmail opens an email field, sends a six-digit OTP, then
+shows an animated sending state while the request is pending, then an OTP field
+and a countdown from the server's `otp_expires_in_seconds`
+(180 seconds). Resending obeys the server's `retry_after_seconds` cooldown.
+OTP verification only proves control of the email address; it does not enable
+reminders. After verification, the user separately enables or disables daily
+reminders. Clear-all revokes an existing reminder subscription and removes its
+local bearer token.
 
 On first-run setup, include one required intake-plan choice with two selectable
 Surface options: **Daily Intake** and **Weekly Intake**. Present them as a

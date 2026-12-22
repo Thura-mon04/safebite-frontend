@@ -23,7 +23,7 @@
 | Soft Green | `#EAF5EE` | Selected states, positive supporting surfaces |
 | Mint Surface | `#49CB9D` | Retained Fresh & Friendly brand surface; not the current Home canvas; never an action or status color |
 | Paper | `#F3EADB` | Home, Preferences, and flow-screen canvas; pair with Text, never small Muted text |
-| Tomato | `#D65A3A` | Decorative Home photo block, step numerals, and Preferences hero stack only; never an action or status color |
+| Tomato | `#D65A3A` | Decorative Home photo block, step numerals, Preferences hero stack, and the small reminder-category marker; never an action or delivery-status color |
 | Background | `#F6F8F3` | Supporting app background behind primitives where Paper is not used |
 | Surface | `#FFFFFF` | Cards, dialogs, input backgrounds, photo frames, tab bar |
 | Text | `#26332C` | Main text and headings |
@@ -51,6 +51,8 @@ colors may communicate food safety, health, or an analysis result. On Home,
 green stays reserved for the Scan action and scan-frame motif; do not turn Home
 into a green-dominant hero. On Preferences, green may appear in selected chips,
 primary actions, and focus treatment, but never as a large decorative field.
+The Tomato dot beside the reminder heading identifies the notification feature;
+verification and enabled states remain explicit text.
 
 Mint Surface is retained for approved brand surfaces, but it is not the current
 Home field. It is a large decorative brand surface, not a button fill or a safety
@@ -222,10 +224,13 @@ Touch targets are at least 44×44px.
   text carrying the meaning. Keep the health disclaimer inside the Health
   Conditions editor, keep the local-storage note above the actions, and keep
   Save/Skip in a sticky Surface sheet. Do not add the Home tab bar to this form.
-  Place the optional email reminder setup below the calorie target as a calm
-  Surface card with a visible email label, text-based verification/enabled
-  status, and clear refresh, enable, disable, and disconnect actions. Telegram
-  stays a non-interactive **Coming soon** status until configured.
+  Place one compact notification row below the calorie target: a Tomato Bell
+  icon and a short Myanmar label, with no surrounding feature card. Clicking it
+  opens a small channel chooser with Gmail and Telegram icons; Telegram is
+  disabled and marked **Coming soon**. Gmail opens a concise email form, then a
+  six-digit OTP form with the backend expiry countdown and resend cooldown.
+  OTP proves email ownership only. Show reminder enable/disable controls after
+  verification as a separate action.
 - **Ingredient status summary:** Review and Results share one hairline
   composition band above the ingredient detail. It shows the total count, a
   segmented status bar, and a text-and-icon legend for readable, uncertain, and

@@ -1,16 +1,16 @@
 # SafeBite Reminder Backend Handoff
 
-**Status:** Gmail reminder contract confirmed for frontend integration. Gmail
-SMTP is configured in the backend's local environment. Telegram remains
-unconfigured and is unavailable in the frontend for now.
+**Status:** Gmail reminder and email OTP contract confirmed for frontend
+integration. Gmail SMTP is configured in the backend's local environment.
+Telegram remains unavailable in the frontend for now.
 
 ## Product behavior
 
 - Reminder setup is optional and does not create an account or password. Users
   can leave reminders off.
 - Email reminders are available through the backend's Gmail SMTP setup. The
-  recipient may use any valid email address and must follow the verification
-  link before reminders can be enabled.
+  recipient may use any valid email address and must enter a six-digit OTP
+  before reminders can be enabled. The OTP email contains the code only.
 - Keep Telegram as a future channel. The UI may label it **Coming soon**, but
   must not call its API until the backend is configured for use.
 - Store the IANA timezone. The backend checks every minute and sends at most
@@ -53,8 +53,43 @@ credentials.
 }
 ```
 
-The response includes `device_token`. Store it through `src/lib/storage.ts`.
-The user must follow the email verification link before enabling reminders.
+Return `201` with:
+
+```json
+{
+  "verification_status": "pending",
+  "enabled": false,
+  "otp_expires_in_seconds": 180,
+  "device_token": "one-time-random-secret"
+}
+```
+
+Store the token through `src/lib/storage.ts` and start the three-minute
+countdown from `otp_expires_in_seconds`.
+
+### Confirm the email OTP
+
+`POST /api/reminders/subscriptions/current/verification/confirm`
+
+Authenticated by the device token.
+
+```json
+{
+  "otp": "123456"
+}
+```
+
+A successful response reports `verification_status: "verified"`. Wrong,
+expired, or exhausted attempts return `422` with code
+`otp_invalid_or_expired`.
+
+### Resend the email OTP
+
+`POST /api/reminders/subscriptions/current/verification`
+
+Authenticated by the device token. Return `202` with a new
+`otp_expires_in_seconds: 180`. Resends have a 60-second cooldown; during that
+period, return `429` and `retry_after_seconds`.
 
 ### Read verification and subscription status
 
@@ -75,7 +110,7 @@ verification status, enabled state, and timezone, for example:
 The frontend must not claim reminders are active until the backend returns
 `verification_status: "verified"` and `enabled: true`. The frontend can read
 this route when it finds a saved device token and let the user refresh status
-after following the verification link.
+after OTP verification.
 
 ### Record that intake was logged today
 
@@ -92,13 +127,13 @@ trust a client-supplied date or accept/persist calorie values or food details.
 
 ```json
 {
-  "timezone": "Asia/Rangoon",
   "enabled": false
 }
 ```
 
-Only verified subscriptions can be enabled. Enabling before email verification
-returns `409`.
+Only verified subscriptions can be enabled. Enabling before OTP verification
+returns `409`. After verification, the user separately enables daily reminders
+with `{"enabled": true}`.
 
 ### Delete a subscription
 
@@ -125,9 +160,12 @@ reminder settings, and activity dates from KV storage.
 
 ## Frontend integration requirements
 
-- Offer optional email reminders in Preferences and allow the user to leave
-  them off. Show verification-pending and verified states.
-- Show Telegram as **Coming soon** or hide it. Never call its unconfigured API.
+- Show a compact notification entry in Preferences. On click, show Gmail and
+  Telegram channel options; keep Telegram unavailable. Gmail asks for an email,
+  sends an OTP, and asks for the six-digit code. Show the server-reported
+  three-minute expiry and enforce the resend cooldown shown by the API.
+- Keep OTP verification separate from reminder delivery. After verification,
+  let the user separately enable or disable daily reminders.
 - Save the device token and notification choice through `src/lib/storage.ts`.
   Revoke the subscription and clear the local token with SafeBite's existing
   **delete all** action.
