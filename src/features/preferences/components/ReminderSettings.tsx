@@ -384,7 +384,7 @@ export const ReminderSettings = () => {
       >
         <span className="min-w-0 flex-1">
           <span className="block text-[15px] font-semibold">နေ့စဉ် သတိပေးချက်</span>
-          <span className="mt-1 block text-[13px] leading-5 font-medium text-primary">နှိပ်၍ သတ်မှတ်ရန်</span>
+          <span className="mt-1 block text-[13px] leading-5 font-medium text-primary">click ပါ</span>
         </span>
         <Bell aria-hidden="true" className="size-6 shrink-0 text-tomato" strokeWidth={2.2} />
         <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-text/80" />
