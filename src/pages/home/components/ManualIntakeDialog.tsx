@@ -10,7 +10,11 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { localDay, readReminderSubscription, saveIntakeEntry } from "@/lib/storage";
+import {
+  localDay,
+  readReminderSubscription,
+  saveIntakeEntry,
+} from "@/lib/storage";
 import { recordReminderIntakeActivity } from "@/services/reminderService.http";
 
 interface ManualIntakeDialogProps {
@@ -18,9 +22,9 @@ interface ManualIntakeDialogProps {
 }
 
 const parseCalories = (value: string): number | null => {
-  const normalized = value.trim().replace(/[၀-၉]/gu, (digit) =>
-    String("၀၁၂၃၄၅၆၇၈၉".indexOf(digit)),
-  );
+  const normalized = value
+    .trim()
+    .replace(/[၀-၉]/gu, (digit) => String("၀၁၂၃၄၅၆၇၈၉".indexOf(digit)));
   if (!/^(?:\d+)(?:\.\d{1,2})?$/u.test(normalized)) return null;
   const calories = Number(normalized);
   return Number.isFinite(calories) && calories > 0 ? calories : null;
@@ -71,7 +75,9 @@ export const ManualIntakeDialog = ({ onSaved }: ManualIntakeDialogProps) => {
 
     const reminder = readReminderSubscription();
     if (reminder) {
-      void recordReminderIntakeActivity(reminder.deviceToken).catch(() => undefined);
+      void recordReminderIntakeActivity(reminder.deviceToken).catch(
+        () => undefined,
+      );
     }
     handleOpenChange(false);
     onSaved();
@@ -91,7 +97,7 @@ export const ManualIntakeDialog = ({ onSaved }: ManualIntakeDialogProps) => {
       </DialogTrigger>
       <DialogContent>
         <DialogTitle className="pr-8 text-[18px] leading-7 text-text">
-          စားသုံးကယ်လိုရီကို ကိုယ်တိုင်မှတ်မည်
+          စားသုံးမှုကို ကိုယ်တိုင်ထည့်ပါ
         </DialogTitle>
         <DialogDescription className="mt-2 text-[14px] leading-6 text-text/80">
           ယနေ့ သင်အမှန်တကယ် စားသုံးပြီးသော ကယ်လိုရီပမာဏကို ထည့်ပါ။
@@ -124,13 +130,26 @@ export const ManualIntakeDialog = ({ onSaved }: ManualIntakeDialogProps) => {
               onChange={(event) => setFoodName(event.target.value)}
             />
           </div>
-          {error && <p role="alert" className="text-[13px] leading-5 text-danger-text">{error}</p>}
+          {error && (
+            <p role="alert" className="text-[13px] leading-5 text-danger-text">
+              {error}
+            </p>
+          )}
           <div className="flex gap-3">
-            <Button type="button" variant="outline" className="flex-1" onClick={() => handleOpenChange(false)}>
-              မထည့်တော့ပါ
+            <Button
+              type="button"
+              variant="outline"
+              className="flex-1"
+              onClick={() => handleOpenChange(false)}
+            >
+              ပယ်ဖျက်မည်
             </Button>
-            <Button type="submit" className="flex-1" disabled={calories === null}>
-              မှတ်တမ်းတင်မည်
+            <Button
+              type="submit"
+              className="flex-1"
+              disabled={calories === null}
+            >
+              သိမ်းမည်
             </Button>
           </div>
         </form>
