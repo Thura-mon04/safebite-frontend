@@ -4,11 +4,11 @@ SafeBite is a Myanmar-first web app that helps people read food ingredient label
 
 ## Main screens
 
-- [SafeBite home](https://safebite.premiumthura-dev.tech/): product overview and how the scan flow works.
-- [Preferences](https://safebite.premiumthura-dev.tech/#/preferences): choose dietary preferences, allergies, and avoided ingredients. Saved only in this browser.
-- [Scan](https://safebite.premiumthura-dev.tech/#/scan): choose or take one food-label photo and start an analysis.
-- [Review](https://safebite.premiumthura-dev.tech/#/review): check the ingredients read from the label before showing the result.
-- [Results](https://safebite.premiumthura-dev.tech/#/results): Myanmar explanations, nutrition, and how each ingredient compares with saved preferences.
+- [SafeBite home](https://safebite-vision.vercel.app/): product overview and how the scan flow works.
+- [Preferences](https://safebite-vision.vercel.app/#/preferences): choose dietary preferences, allergies, and avoided ingredients. Saved only in this browser.
+- [Scan](https://safebite-vision.vercel.app/#/scan): choose or take one food-label photo and start an analysis.
+- [Review](https://safebite-vision.vercel.app/#/review): check the ingredients read from the label before showing the result.
+- [Results](https://safebite-vision.vercel.app/#/results): Myanmar explanations, nutrition, and how each ingredient compares with saved preferences.
 
 ## Facts for answers
 
@@ -20,6 +20,6 @@ SafeBite is a Myanmar-first web app that helps people read food ingredient label
 
 ## Machine-readable resources
 
-- [Web app manifest](https://safebite.premiumthura-dev.tech/manifest.webmanifest)
-- [Agentic Resource Discovery manifest](https://safebite.premiumthura-dev.tech/.well-known/ard.json)
-- [Robots policy](https://safebite.premiumthura-dev.tech/robots.txt)
+- [Web app manifest](https://safebite-vision.vercel.app/manifest.webmanifest)
+- [Agentic Resource Discovery manifest](https://safebite-vision.vercel.app/.well-known/ard.json)
+- [Robots policy](https://safebite-vision.vercel.app/robots.txt)
