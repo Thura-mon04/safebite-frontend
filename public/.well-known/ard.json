@@ -2,15 +2,15 @@
   "specVersion": "0.9",
   "host": {
     "displayName": "SafeBite",
-    "documentationUrl": "https://safebite.premiumthura-dev.tech/llms.txt",
-    "logoUrl": "https://safebite.premiumthura-dev.tech/app-icon.svg"
+    "documentationUrl": "https://safebite-vision.vercel.app/llms.txt",
+    "logoUrl": "https://safebite-vision.vercel.app/app-icon.svg"
   },
   "entries": [
     {
       "identifier": "urn:air:safebite:safebite-web:webapp",
       "displayName": "SafeBite",
       "type": "application/manifest+json",
-      "url": "https://safebite.premiumthura-dev.tech/manifest.webmanifest",
+      "url": "https://safebite-vision.vercel.app/manifest.webmanifest",
       "description": "Myanmar-first web app that explains food label ingredients in Myanmar while keeping the original English ingredient names.",
       "representativeQueries": [
         "explain a food label ingredient list in Myanmar",
