@@ -31,6 +31,7 @@
 | Border | `#E5EAE5` | Dividers, card and input borders |
 | Subtle | `#F1F3EF` | Secondary surfaces and skeleton backgrounds |
 | Food Accent | `#C99043` | Decorative Home highlight/tape, Preferences hero kicker, preference sticker-tile wash, and the unselected calorie-plan card edge; never a safety or analysis signal |
+| Food Accent Ink | `#97692B` | AA-contrast shade of Food Accent (4.8:1 on Surface) for small accent text such as the unselected intake-plan label; never a fill, border, glow, or signal |
 
 Error, warning, and informational states must remain distinguishable by text,
 icon, and layout—not color alone. Do not introduce a new semantic color without
@@ -41,7 +42,8 @@ Use Text at 80% opacity or higher on Paper (Text at 80% is about 6.25:1); do
 not use small Muted text there. Tomato is a flat decorative block, step-numeral
 color, and Preferences hero-stack color only. Food Accent is the flat headline
 highlight, `ဥပမာ` tape, Preferences kicker, and preference sticker-tile wash
-only. None of these decorative
+only. Food Accent Ink is the AA-contrast shade for small accent text on
+Surface (4.8:1) — never a fill, border, glow, or signal. None of these decorative
 colors may communicate food safety, health, or an analysis result. On Home,
 green stays reserved for the Scan action and scan-frame motif; do not turn Home
 into a green-dominant hero. On Preferences, green may appear in selected chips,

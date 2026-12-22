@@ -240,7 +240,7 @@ export const PreferencesSetupPage = () => {
                     </span>
                   </span>
                   <span className={`mt-1 block text-[13px] leading-5 ${faded ? "text-muted" : "text-text/80"}`}>{description}</span>
-                  <span className={`mt-3 inline-flex items-center gap-1 text-[12px] font-semibold ${selected ? "text-primary" : faded ? "text-muted" : "text-food-accent"}`}>
+                  <span className={`mt-3 inline-flex items-center gap-1 text-[12px] font-semibold ${selected ? "text-primary" : faded ? "text-muted" : "text-food-accent-ink"}`}>
                     {selected ? "ရွေးချယ်ထားသည်" : "နှိပ်၍ ရွေးချယ်ရန်"}
                     {!selected && <ChevronRight aria-hidden="true" className="size-3.5" />}
                   </span>
