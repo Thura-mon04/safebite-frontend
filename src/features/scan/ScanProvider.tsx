@@ -46,6 +46,13 @@ export const ScanProvider = ({ children }: { children: ReactNode }) => {
       dispatch({ type: 'analysis-error', error: 'configuration-error' })
       return false
     }
+    if (!navigator.onLine) {
+      // Offline detection feeds the network-error path directly (T6.3):
+      // skip the request that cannot succeed and surface the same error
+      // the fetch would have produced.
+      dispatch({ type: 'analysis-error', error: 'network-error' })
+      return false
+    }
 
     const request = new AbortController()
     activeAnalysis.current = request

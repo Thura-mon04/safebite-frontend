@@ -1,7 +1,8 @@
 {
+  "id": "/",
   "name": "SafeBite — Food Label Companion",
   "short_name": "SafeBite",
-  "description": "Understand food ingredient labels with Myanmar-first explanations.",
+  "description": "SafeBite scans food labels to show calories per serving and whole-pack totals, with Myanmar-first explanations of every ingredient.",
   "lang": "my",
   "dir": "ltr",
   "start_url": "/",
@@ -17,10 +18,22 @@
       "purpose": "any"
     },
     {
-      "src": "/app-icon.png",
-      "sizes": "607x614",
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

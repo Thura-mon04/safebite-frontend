@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { PAGE_METADATA, usePageMetadata } from "@/lib/pageMetadata";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { TopBar } from "./components/TopBar";
+import { OfflineBanner } from "./components/OfflineBanner";
 import { Hero } from "./components/Hero";
 import { HowItWorks } from "./components/HowItWorks";
 import { Disclaimer } from "./components/Disclaimer";
@@ -26,6 +27,7 @@ export const HomePage = () => {
       <div className="mx-auto w-full max-w-180 sm:px-6 sm:pt-8">
         <section className="relative px-4 pb-10 pt-[max(1rem,env(safe-area-inset-top))] sm:px-0 sm:pb-12 sm:pt-6">
           <TopBar showingProgress={showingProgress} />
+          <OfflineBanner />
           {!showingProgress && <Hero />}
         </section>
 
