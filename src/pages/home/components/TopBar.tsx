@@ -31,7 +31,7 @@ export const TopBar = ({ showingProgress = false }: { showingProgress?: boolean 
         className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-pill bg-text px-4 text-[13px] font-semibold text-white shadow-[0_6px_18px_-10px_rgba(38,51,44,0.55)] transition-colors hover:bg-text/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <UserRound aria-hidden="true" className="size-5 shrink-0 animate-personal-icon motion-reduce:animate-none" strokeWidth={2.2} />
-        {!showingProgress && <span>ကိုယ်ပိုင်မှတ်တမ်း</span>}
+        {!showingProgress && <span>မှတ်တမ်း</span>}
       </Link>
     </header>
   );
