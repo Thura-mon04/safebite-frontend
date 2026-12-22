@@ -40,11 +40,7 @@ export const PreferencesHero = ({ isEditMode }: PreferencesHeroProps) => {
             </span>
           </h1>
 
-          <p className="mt-4 max-w-[35ch] text-[16px] leading-6.5 text-text/90">
-            {isEditMode
-              ? "ရွေးထားတာတွေကို ပြောင်းပြီး သိမ်းနိုင်ပါတယ်။"
-              : "Scan တစ်ခုစီမှာ သတိထားရမယ့်အရာတွေကို ပြပေးမယ်။"}
-          </p>
+
         </div>
 
         <PreferenceHeroArt />
