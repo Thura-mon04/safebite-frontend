@@ -47,9 +47,12 @@ approved Fresh Green focus/selection tokens. Give the cards clear pointer,
 hover, and focus-visible affordances. Before a plan is selected, both cards have
 a restrained Food Accent edge glow. After selection, the chosen card uses a
 soft radiant Primary Green edge and the other card fades onto Subtle grey; keep
-the faded card actionable and restore its warm edge on hover. If Save or Skip
-is attempted before a required choice, shake both cards once, focus the first
-card, and show a short inline instruction; respect reduced-motion preferences.
+ow a short inline instruction; respect reduced-motion preferences.
+
+the faded card actionable and restore its warm edge on hover. The unselected
+card's small accent label uses Food Accent Ink — the AA-contrast shade of Food
+Accent — while the base Food Accent stays decorative only.
+
 Neither option is preselected. Save the chosen period locally; first-run Skip
 skips the optional dietary preferences and target while keeping the chosen
 period. Returning

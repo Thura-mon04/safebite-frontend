@@ -1,8 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect } from "react";
 
-export const DEFAULT_TITLE = 'SafeBite — Food Label Companion'
+export const DEFAULT_TITLE = "SafeBite — Food Label Companion";
 export const DEFAULT_DESCRIPTION =
-  'SafeBite helps you understand food ingredient labels with Myanmar-first explanations.'
+  "SafeBite scans food labels to show calories per serving and whole-pack totals, with Myanmar-first explanations of every ingredient.";
 
 // Browser theme color follows each page surface, so the browser bar matches
 // the page it sits above. Home uses the Paper canvas; flow pages use
@@ -11,55 +11,51 @@ export const PAGE_METADATA = {
   home: {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    themeColor: '#F3EADB',
+    themeColor: "#F3EADB",
   },
   preferences: {
-    title: 'သင့်အစားအသောက် နှစ်သက်မှုများ — SafeBite',
-    description:
-      'သင့်အစားအသောက် နှစ်သက်မှုများကို ရွေးချယ်ပြီး SafeBite ကို စတင်အသုံးပြုပါ။',
-    themeColor: '#F3EADB',
+    title: "သင့်အစားအသောက် နှစ်သက်မှုများ — SafeBite",
+    description: "သင့်အစားအသောက် နှစ်သက်မှုများကို ရွေးချယ်ပြီး SafeBite ကို စတင်အသုံးပြုပါ။",
+    themeColor: "#F3EADB",
   },
   scan: {
-    title: 'Label ပုံစစ်ဆေးရန် — SafeBite',
-    description:
-      'အစားအစာ label ပုံတစ်ပုံရွေးပြီး ပါဝင်ပစ္စည်းများကို မြန်မာဘာသာဖြင့် နားလည်ပါ။',
-    themeColor: '#26332C',
+    title: "Label ပုံစစ်ဆေးရန် — SafeBite",
+    description: "အစားအစာ label ပုံတစ်ပုံရွေးပြီး ပါဝင်ပစ္စည်းများကို မြန်မာဘာသာဖြင့် ကြည့်ရှု့ပါ။",
+    themeColor: "#26332C",
   },
   review: {
-    title: 'ပါဝင်ပစ္စည်း ပြန်စစ်ရန် — SafeBite',
-    description:
-      'ဖတ်ထားသော ပါဝင်ပစ္စည်းများကို ပြန်စစ်ပြီး မသေချာသည့်အချက်များကို ပြင်ဆင်ပါ။',
-    themeColor: '#F3EADB',
+    title: "ပါဝင်ပစ္စည်း ပြန်စစ်ရန် — SafeBite",
+    description: "ဖတ်ထားသော ပါဝင်ပစ္စည်းများကို ပြန်စစ်ပြီး မသေချာသည့်အချက်များကို ပြင်ဆင်ပါ။",
+    themeColor: "#F3EADB",
   },
   results: {
-    title: 'အချက်အလက်ရလဒ် — SafeBite',
+    title: "အချက်အလက်ရလဒ် — SafeBite",
     description:
-      'ပြန်စစ်ထားသော ပါဝင်ပစ္စည်းများနှင့် မသေချာသေးသည့်အချက်များကို ကြည့်ရှုပါ။',
-    themeColor: '#F3EADB',
+      "ကယ်လိုရီပမာဏနှင့် အထုပ်အတွင်းစုစုပေါင်း ပါဝင်ပစ္စည်းများကို မြန်မာဘာသာဖြင့် ကြည့်ရှု့ပါ။",
+    themeColor: "#F3EADB",
   },
   notFound: {
-    title: 'စာမျက်နှာ မတွေ့ပါ — SafeBite',
-    description:
-      'သင်ရှာနေသော စာမျက်နှာကို ရှာမတွေ့ပါ။ SafeBite ပင်မစာမျက်နှာသို့ ပြန်သွားပါ။',
-    themeColor: '#F3EADB',
+    title: "စာမျက်နှာ မတွေ့ပါ — SafeBite",
+    description: "သင်ရှာနေသော စာမျက်နှာကို ရှာမတွေ့ပါ။ SafeBite ပင်မစာမျက်နှာသို့ ပြန်သွားပါ။",
+    themeColor: "#F3EADB",
   },
   serverError: {
-    title: 'တစ်ခုခု မှားယွင်းနေပါသည် — SafeBite',
+    title: "တစ်ခုခု မှားယွင်းနေပါသည် — SafeBite",
     description:
-      'SafeBite က ဒီစာမျက်နှာကို မပြသနိုင်သေးပါ။ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် ပင်မသို့ ပြန်သွားပါ။',
-    themeColor: '#F3EADB',
+      "SafeBite က ဒီစာမျက်နှာကို မပြသနိုင်သေးပါ။ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် ပင်မသို့ ပြန်သွားပါ။",
+    themeColor: "#F3EADB",
   },
   routeLoading: {
-    title: 'စာမျက်နှာ ဖွင့်နေပါသည် — SafeBite',
-    description: 'SafeBite စာမျက်နှာကို ဖွင့်နေပါသည်။ ခဏစောင့်ပါ။',
-    themeColor: '#F3EADB',
+    title: "စာမျက်နှာ ဖွင့်နေပါသည် — SafeBite",
+    description: "SafeBite စာမျက်နှာကို ဖွင့်နေပါသည်။ ခဏစောင့်ပါ။",
+    themeColor: "#F3EADB",
   },
-} as const
+} as const;
 
 interface PageMetadata {
-  title: string
-  description?: string
-  themeColor?: string
+  title: string;
+  description?: string;
+  themeColor?: string;
 }
 
 /**
@@ -74,18 +70,21 @@ export const usePageMetadata = ({
   themeColor,
 }: PageMetadata) => {
   useEffect(() => {
-    document.title = title
+    document.title = title;
 
     const descriptionMeta = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
-    )
-    descriptionMeta?.setAttribute('content', description ?? DEFAULT_DESCRIPTION)
+    );
+    descriptionMeta?.setAttribute(
+      "content",
+      description ?? DEFAULT_DESCRIPTION,
+    );
 
     const themeColorMeta = document.querySelector<HTMLMetaElement>(
       'meta[name="theme-color"]',
-    )
+    );
     if (themeColorMeta && themeColor) {
-      themeColorMeta.setAttribute('content', themeColor)
+      themeColorMeta.setAttribute("content", themeColor);
     }
-  }, [title, description, themeColor])
-}
+  }, [title, description, themeColor]);
+};

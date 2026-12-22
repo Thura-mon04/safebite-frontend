@@ -125,6 +125,9 @@
   --sb-tomato: #d65a3a;
   /* Approved warm food accent: decorative only, never safety status. */
   --sb-food-accent: #c99043;
+  /* Darker same-hue shade for small accent TEXT on Surface: #97692b is
+     4.8:1 on white (WCAG AA). Fills/borders/glows keep the base accent. */
+  --sb-food-accent-ink: #97692b;
   /* Approved danger tokens (C-1): system errors and destructive-action
      feedback only. Strictly prohibited for food-safety verdicts or
      ingredient safety judgments (C-2). Error communication must always
@@ -168,6 +171,7 @@
   --color-paper: var(--sb-paper);
   --color-tomato: var(--sb-tomato);
   --color-food-accent: var(--sb-food-accent);
+  --color-food-accent-ink: var(--sb-food-accent-ink);
   /* Approved danger utilities (C-1) — system errors/destructive only (C-2) */
   --color-danger: var(--sb-danger);
   --color-danger-text: var(--sb-danger-text);
