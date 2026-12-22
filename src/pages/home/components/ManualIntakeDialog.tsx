@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -39,10 +39,46 @@ const createManualScanId = (): string => {
 
 export const ManualIntakeDialog = ({ onSaved }: ManualIntakeDialogProps) => {
   const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [calorieDraft, setCalorieDraft] = useState("");
   const [foodName, setFoodName] = useState("");
   const [error, setError] = useState("");
   const calories = parseCalories(calorieDraft);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const dialog = dialogRef.current;
+    if (!open || !viewport || !dialog) return;
+
+    let frame = 0;
+    const updateViewport = () => {
+      dialog.style.top = `${viewport.offsetTop + viewport.height / 2}px`;
+      dialog.style.maxHeight = `${Math.max(0, viewport.height - 32)}px`;
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        const focused = document.activeElement;
+        if (!(focused instanceof HTMLElement) || !dialog.contains(focused)) return;
+        const bounds = dialog.getBoundingClientRect();
+        const field = focused.getBoundingClientRect();
+        if (field.bottom > bounds.bottom - 16) {
+          dialog.scrollTop += field.bottom - bounds.bottom + 16;
+        } else if (field.top < bounds.top + 16) {
+          dialog.scrollTop -= bounds.top + 16 - field.top;
+        }
+      });
+    };
+
+    updateViewport();
+    viewport.addEventListener("resize", updateViewport);
+    viewport.addEventListener("scroll", updateViewport);
+    dialog.addEventListener("focusin", updateViewport);
+    return () => {
+      viewport.removeEventListener("resize", updateViewport);
+      viewport.removeEventListener("scroll", updateViewport);
+      dialog.removeEventListener("focusin", updateViewport);
+      window.cancelAnimationFrame(frame);
+    };
+  }, [open]);
 
   const reset = () => {
     setCalorieDraft("");
@@ -95,7 +131,10 @@ export const ManualIntakeDialog = ({ onSaved }: ManualIntakeDialogProps) => {
           ကိုယ်တိုင်ထည့်မည်
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent
+        ref={dialogRef}
+        className="bottom-auto top-1/2 max-h-[calc(100dvh-2rem)] -translate-y-1/2 overflow-y-auto overscroll-contain"
+      >
         <DialogTitle className="pr-8 text-[18px] leading-7 text-text">
           စားသုံးမှုကို ကိုယ်တိုင်ထည့်ပါ
         </DialogTitle>
