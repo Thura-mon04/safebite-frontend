@@ -23,7 +23,7 @@ interface ClearAllControlProps {
   selectedCount: number;
   selectedSectionIds: SectionId[];
   confirming: boolean;
-  onConfirm: () => boolean;
+  onConfirm: () => Promise<boolean>;
   onCancel: () => void;
   onRequest: () => void;
 }
@@ -52,16 +52,24 @@ export const ClearAllControl = ({
   const confirmedRef = useRef(false);
   const [confirmationText, setConfirmationText] = useState("");
   const [clearError, setClearError] = useState(false);
+  const [clearing, setClearing] = useState(false);
 
-  const handleConfirm = () => {
-    if (confirmationText !== "delete") return;
-    if (!onConfirm()) {
+  const handleConfirm = async () => {
+    if (confirmationText !== "delete" || clearing) return;
+    setClearing(true);
+    try {
+      if (!await onConfirm()) {
+        setClearError(true);
+        return;
+      }
+      confirmedRef.current = true;
+      setConfirmationText("");
+      setClearError(false);
+    } catch {
       setClearError(true);
-      return;
+    } finally {
+      setClearing(false);
     }
-    confirmedRef.current = true;
-    setConfirmationText("");
-    setClearError(false);
   };
 
   const handleRequest = () => {
@@ -180,7 +188,7 @@ export const ClearAllControl = ({
       <Dialog
         open={confirming}
         onOpenChange={(open) => {
-          if (!open) handleCancel();
+          if (!open && !clearing) handleCancel();
         }}
       >
         <DialogContent
@@ -226,7 +234,8 @@ export const ClearAllControl = ({
               </DialogTitle>
               <DialogDescription className="mt-1 text-[13px] leading-5">
                 နှစ်သက်မှုများ၊ ကယ်လိုရီသတ်မှတ်ချက်များ၊ ရွေးထားသောကာလနှင့်
-                စားသုံးမှုမှတ်တမ်းများအားလုံးကို ဤစက်မှ အပြီးဖျက်ပါမည်။
+                စားသုံးမှုမှတ်တမ်းများနှင့် ချိတ်ထားသော အီးမေးလ်သတိပေးချက်ကို
+                ဤစက်မှ အပြီးဖျက်ပါမည်။
               </DialogDescription>
             </div>
           </div>
@@ -252,7 +261,7 @@ export const ClearAllControl = ({
             />
             {clearError && (
               <p id="clear-all-error" role="alert" className="text-[13px] text-danger-text">
-                မှတ်တမ်းများကို ဖျက်မရပါ။ ထပ်စမ်းကြည့်ပါ။
+                SafeBite data မဖျက်ရသေးပါ။ သတိပေးချက်ချိတ်ဆက်မှု သို့မဟုတ် စက်သိမ်းဆည်းမှုကို စစ်ဆေးပြီး ထပ်စမ်းပါ။
               </p>
             )}
           </div>
@@ -262,16 +271,17 @@ export const ClearAllControl = ({
               type="button"
               variant="destructive"
               onClick={handleConfirm}
-              disabled={confirmationText !== "delete"}
+              disabled={confirmationText !== "delete" || clearing}
               className="rounded-input"
             >
-              အားလုံးဖျက်မည်
+              {clearing ? "ဖျက်နေသည်…" : "အားလုံးဖျက်မည်"}
             </Button>
             <Button
               ref={cancelRef}
               type="button"
               variant="outline"
               onClick={handleCancel}
+              disabled={clearing}
               className="rounded-input"
             >
               မဖျက်တော့ပါ

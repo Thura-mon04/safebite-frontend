@@ -1,6 +1,6 @@
 import { useReducer } from "react";
 import type { ReactNode } from "react";
-import { Leaf, ShieldCheck } from "lucide-react";
+import { Leaf, PartyPopper, ShieldCheck, Sparkles } from "lucide-react";
 import { getSectionSummary } from "@/features/preferences/preferencesState";
 import type { PreferencesState } from "@/features/preferences/preferencesState";
 import { getIntakeEntries, getIntakeForDays, getRecentLocalDays, type IntakePlan } from "@/lib/storage";
@@ -49,6 +49,7 @@ export const IntakeDashboard = ({ plan, target, preferences }: IntakeDashboardPr
   const total = totals ? visibleDays.reduce((sum, day) => sum + totals[day], 0) : null;
   const entries = getIntakeEntries(visibleDays[0], visibleDays[visibleDays.length - 1]);
   const progress = total !== null && target !== null ? Math.min(100, Math.round((total / target) * 100)) : null;
+  const goalReached = total !== null && target !== null && total >= target;
   const allergies = preferences ? getSectionSummary(preferences, "allergies").names : [];
   const habits = preferences
     ? [...getSectionSummary(preferences, "restrictions").names, ...getSectionSummary(preferences, "otherPreferences").names]
@@ -103,9 +104,27 @@ export const IntakeDashboard = ({ plan, target, preferences }: IntakeDashboardPr
                   aria-valuetext={total === null ? "မှတ်တမ်း မဖတ်နိုင်ပါ" : `${formatCalories(total)} of ${formatCalories(target)} kcal`}
                   className="h-3 overflow-hidden rounded-pill bg-subtle"
                 >
-                  <span className="block h-full rounded-pill bg-primary transition-[width]" style={{ width: `${progress ?? 0}%` }} />
+                  <span
+                    className="block h-full rounded-pill transition-[width]"
+                    style={{
+                      width: `${progress ?? 0}%`,
+                      background: "linear-gradient(90deg, #FACC15 0%, #A3C94A 52%, #287A55 100%)",
+                    }}
+                  />
                 </div>
                 <p className="mt-1 text-right font-en text-[11px] tabular-nums text-text/75">{progress ?? 0}%</p>
+              </div>
+            )}
+            {goalReached && (
+              <div role="status" aria-live="polite" className="mt-4 flex items-center gap-3 rounded-card border border-primary/20 bg-soft-green px-4 py-3 animate-goal-celebration">
+                <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-surface text-primary">
+                  <PartyPopper aria-hidden="true" className="size-5" />
+                  <Sparkles aria-hidden="true" className="absolute -right-1 -top-1 size-3.5 text-food-accent animate-goal-sparkle" />
+                </span>
+                <div>
+                  <p className="text-[14px] font-bold text-primary">ဂုဏ်ယူပါတယ်!</p>
+                  <p className="text-[13px] leading-5 text-text/80">သင်ရွေးချယ်ထားသော ကယ်လိုရီသတ်မှတ်ချက် ပြည့်မီပါပြီ။</p>
+                </div>
               </div>
             )}
             {target === null && (

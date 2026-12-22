@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Check, ChevronRight, Flame } from "lucide-react";
+import { Check, ChevronRight, Flame, Leaf, ShieldCheck } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -17,6 +17,7 @@ import { savePreferences } from "./mockSavePreferences";
 import {
   clearSafeBiteData,
   hasStoredSafeBiteData,
+  readReminderSubscription,
   readCalorieTarget,
   readIntakePlan,
   readPreferencesRecord,
@@ -34,6 +35,8 @@ import { PreferenceEditorDialog } from "./components/PreferenceEditorDialog";
 import { PreferenceProfileCard } from "./components/PreferenceProfileCard";
 import { PAGE_METADATA, usePageMetadata } from "../../lib/pageMetadata";
 import { InfoIcon } from "../../components/icons/InfoIcon";
+import { ReminderSettings } from "./components/ReminderSettings";
+import { deleteCurrentReminderSubscription } from "../../services/reminderService.http";
 
 const SAVE_SUCCESS_TOAST_MS = 1600;
 
@@ -41,8 +44,8 @@ type SaveStatus = "idle" | "saving" | "success" | "error";
 
 /**
  * Preferences Setup Step 1 (DS-02).
- * Myanmar-first, mobile-first, local draft state only — saving is mocked
- * (see mockSavePreferences.ts).
+ * Preference selections use a Myanmar-first, mobile-first local draft and
+ * mocked preference save. Reminder settings use their separate confirmed API.
  */
 export const PreferencesSetupPage = () => {
   usePageMetadata(PAGE_METADATA.preferences);
@@ -62,24 +65,49 @@ export const PreferencesSetupPage = () => {
     String(readCalorieTarget(intakePlan ?? "daily") ?? ""),
   );
   const calorieTarget = parseDailyCalorieTarget(calorieDraft);
-  const calorieInvalid =
-    calorieDraft.trim().length > 0 && calorieTarget === null;
+  const calorieRequired = intakePlan !== null && calorieDraft.trim().length === 0;
+  const calorieInvalid = calorieDraft.trim().length > 0 && calorieTarget === null;
+  const calorieHasError = calorieRequired || calorieInvalid;
+  const calorieTargetSectionRef = useRef<HTMLElement | null>(null);
   const [activeSectionId, setActiveSectionId] = useState<SectionId | null>(
     null,
   );
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
+  const [planSelectionError, setPlanSelectionError] = useState(false);
+  const [shakePlanCards, setShakePlanCards] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
+  const [reminderResetSignal, setReminderResetSignal] = useState(0);
   const [showToast, setShowToast] = useState(false);
   const isMountedRef = useRef(false);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const shouldRestoreFocusRef = useRef(false);
+  const planShakeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
+      if (planShakeTimerRef.current !== null) {
+        window.clearTimeout(planShakeTimerRef.current);
+      }
     };
   }, []);
+
+  const requireIntakePlan = () => {
+    setPlanSelectionError(true);
+    setShakePlanCards(false);
+    if (planShakeTimerRef.current !== null) {
+      window.clearTimeout(planShakeTimerRef.current);
+    }
+    window.requestAnimationFrame(() => {
+      setShakePlanCards(true);
+      document.getElementById("intake-plan-daily")?.focus();
+    });
+    planShakeTimerRef.current = window.setTimeout(() => {
+      setShakePlanCards(false);
+      planShakeTimerRef.current = null;
+    }, 500);
+  };
 
   useEffect(() => {
     if (activeSectionId || !shouldRestoreFocusRef.current) return;
@@ -107,11 +135,20 @@ export const PreferencesSetupPage = () => {
     setActiveSectionId(null);
   };
 
-  const handleClearAll = (): boolean => {
+  const handleClearAll = async (): Promise<boolean> => {
+    const reminder = readReminderSubscription();
+    if (reminder) {
+      try {
+        await deleteCurrentReminderSubscription(reminder.deviceToken);
+      } catch {
+        return false;
+      }
+    }
     if (!clearSafeBiteData()) return false;
     dispatch({ type: "clear-all" });
     setCalorieDraft("");
     setIntakePlan(null);
+    setReminderResetSignal((signal) => signal + 1);
     setShowClearConfirm(false);
     return true;
   };
@@ -119,10 +156,10 @@ export const PreferencesSetupPage = () => {
   const handleSave = async () => {
     if (saveStatus === "saving" || saveStatus === "success") return;
     if (!isEditMode && intakePlan === null) {
-      document.getElementById("intake-plan-daily")?.focus();
+      requireIntakePlan();
       return;
     }
-    if (calorieInvalid) {
+    if (calorieHasError) {
       document.getElementById("daily-calorie-target")?.focus();
       return;
     }
@@ -157,7 +194,15 @@ export const PreferencesSetupPage = () => {
   const handleSkip = () => {
     if (saveStatus === "saving") return;
     if (!isEditMode && intakePlan === null) {
-      document.getElementById("intake-plan-daily")?.focus();
+      requireIntakePlan();
+      return;
+    }
+    if (calorieHasError) {
+      document.getElementById("daily-calorie-target")?.focus();
+      calorieTargetSectionRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center",
+      });
       return;
     }
     if (!isEditMode) {
@@ -175,6 +220,9 @@ export const PreferencesSetupPage = () => {
     (total, section) => total + getSectionSummary(state, section.id).count,
     calorieTarget === null ? 0 : 1,
   );
+  const allergyCount = getSectionSummary(state, "allergies").count;
+  const eatingHabitCount = getSectionSummary(state, "restrictions").count
+    + getSectionSummary(state, "otherPreferences").count;
   const selectedSectionIds = PREFERENCE_SECTIONS.filter(
     (section) => !getSectionSummary(state, section.id).isEmpty,
   ).map((section) => section.id);
@@ -210,7 +258,7 @@ export const PreferencesSetupPage = () => {
           <p id="intake-plan-help" className="mt-1 text-[13px] leading-5 text-text/80">
             သင့်တော်သော ကြည့်ရှုချိန်ကို ရွေးပါ။ Scan ပြီးတိုင်း မှတ်တမ်းထည့်မထည့် အတည်ပြုနိုင်ပါသည်။
           </p>
-          <div role="radiogroup" aria-required={!isEditMode} aria-labelledby="intake-plan-title" aria-describedby="intake-plan-help" className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div role="radiogroup" aria-required={!isEditMode} aria-invalid={planSelectionError} aria-labelledby="intake-plan-title" aria-describedby={planSelectionError ? "intake-plan-help intake-plan-error" : "intake-plan-help"} className="mt-3 grid gap-3 sm:grid-cols-2">
             {([
               { value: "daily", title: "နေ့စဉ် စားသုံးမှု", description: "ယနေ့ မှတ်တမ်းတင်ထားသော ကယ်လိုရီ" },
               { value: "weekly", title: "အပတ်စဉ် စားသုံးမှု", description: "ပြီးခဲ့သည့် ၇ ရက်၏ စုစုပေါင်း" },
@@ -229,9 +277,17 @@ export const PreferencesSetupPage = () => {
                   onClick={() => {
                     if (selected) return;
                     setIntakePlan(value);
+                    setPlanSelectionError(false);
+                    setShakePlanCards(false);
                     setCalorieDraft(String(readCalorieTarget(value) ?? ""));
+                    window.requestAnimationFrame(() => {
+                      calorieTargetSectionRef.current?.scrollIntoView({
+                        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                        block: "center",
+                      });
+                    });
                   }}
-                  className={`group min-h-28 cursor-pointer rounded-card border p-4 text-left transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 ${selected ? "border-primary bg-soft-green shadow-[0_0_0_2px_rgba(40,122,85,0.10),0_0_18px_rgba(40,122,85,0.23)]" : faded ? "border-text/10 bg-subtle shadow-none hover:-translate-y-0.5 hover:border-food-accent/70 hover:bg-surface hover:shadow-[0_0_14px_rgba(201,144,67,0.20)] active:translate-y-0" : "border-food-accent/45 bg-surface shadow-[0_0_14px_rgba(201,144,67,0.15)] hover:-translate-y-0.5 hover:border-food-accent hover:shadow-[0_0_18px_rgba(201,144,67,0.24)] active:translate-y-0"}`}
+                  className={`group min-h-28 cursor-pointer rounded-card border p-4 text-left transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 ${shakePlanCards ? "animate-intake-plan-shake" : ""} ${selected ? "border-primary bg-soft-green shadow-[0_0_0_2px_rgba(40,122,85,0.10),0_0_18px_rgba(40,122,85,0.23)]" : faded ? "border-text/10 bg-subtle shadow-none hover:-translate-y-0.5 hover:border-food-accent/70 hover:bg-surface hover:shadow-[0_0_14px_rgba(201,144,67,0.20)] active:translate-y-0" : "border-food-accent/45 bg-surface shadow-[0_0_14px_rgba(201,144,67,0.15)] hover:-translate-y-0.5 hover:border-food-accent hover:shadow-[0_0_18px_rgba(201,144,67,0.24)] active:translate-y-0"}`}
                 >
                   <span className="flex items-start justify-between gap-3">
                     <span className={`text-[15px] font-bold ${faded ? "text-muted" : "text-text"}`}>{title}</span>
@@ -248,11 +304,17 @@ export const PreferencesSetupPage = () => {
               );
             })}
           </div>
+          {planSelectionError && (
+            <p id="intake-plan-error" role="alert" className="mt-2 text-[13px] leading-5 font-semibold text-danger-text">
+              နေ့စဉ် သို့မဟုတ် အပတ်စဉ် ပုံစံတစ်ခုကို အရင်ရွေးပါ။
+            </p>
+          )}
         </section>
 
         {/* The daily calorie target leads the form: calorie calculation is the
             app's primary purpose and the preference groups support it. */}
         <section
+          ref={calorieTargetSectionRef}
           aria-labelledby="daily-calorie-title"
           className="mt-5 rounded-card border border-text/10 bg-surface p-4 sm:p-5"
         >
@@ -265,7 +327,7 @@ export const PreferencesSetupPage = () => {
                 {intakePlan === "weekly" ? "တစ်ပတ်တာ" : "တစ်နေ့တာ"} ကယ်လိုရီ သတ်မှတ်ချက်
               </h2>
               <p id="daily-calorie-help" className="mt-1 text-[13px] leading-5 text-text/80">
-                မိမိသတ်မှတ်လိုသော ပမာဏကို ထည့်ပါ။ မသတ်မှတ်လိုပါက အလွတ်ထားနိုင်ပါသည်။
+                {intakePlan ? "သင်ရွေးချယ်ထားသော ပုံစံအတွက် ကယ်လိုရီသတ်မှတ်ချက်ကို ဖြည့်ပါ။" : "ကယ်လိုရီသတ်မှတ်ချက်ကို ရွေးချယ်နိုင်ပါသည်။"}
               </p>
             </div>
           </div>
@@ -282,19 +344,21 @@ export const PreferencesSetupPage = () => {
                 value={calorieDraft}
                 onChange={(event) => setCalorieDraft(event.target.value)}
                 placeholder="ပမာဏ ထည့်ပါ"
-                aria-invalid={calorieInvalid}
-                aria-describedby={calorieInvalid ? "daily-calorie-help daily-calorie-error" : "daily-calorie-help"}
+                aria-invalid={calorieHasError}
+                aria-describedby={calorieHasError ? "daily-calorie-help daily-calorie-error" : "daily-calorie-help"}
                 disabled={actionsLocked}
               />
               <span className="shrink-0 text-[13px] font-semibold text-muted">kcal</span>
             </div>
-            {calorieInvalid && (
+            {calorieHasError && (
               <p id="daily-calorie-error" role="alert" className="mt-2 text-[13px] leading-5 text-danger-text">
-                သုညထက်ကြီးသော ကိန်းပြည့်တစ်ခု ထည့်ပါ။
+                {calorieRequired ? "ရွေးချယ်ထားသော ပုံစံအတွက် ကယ်လိုရီသတ်မှတ်ချက်ကို ဖြည့်ပါ။" : "သုညထက်ကြီးသော ကိန်းပြည့်တစ်ခု ထည့်ပါ။"}
               </p>
             )}
           </div>
         </section>
+
+        <ReminderSettings key={reminderResetSignal} />
 
         <div className="mt-5">
           <ClearAllControl
@@ -322,6 +386,27 @@ export const PreferencesSetupPage = () => {
             </p>
           </div>
 
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <div className="flex items-center gap-2.5 rounded-card border border-text/10 bg-surface px-3 py-2.5">
+              <ShieldCheck aria-hidden="true" className={`size-4 shrink-0 ${allergyCount > 0 ? "text-primary" : "text-muted"}`} />
+              <p className="min-w-0 text-[12px] leading-5">
+                <span className="font-semibold text-text">ဓာတ်မတည့်မှု</span>
+                <span className={`ml-2 ${allergyCount > 0 ? "text-primary" : "text-muted"}`}>
+                  {allergyCount > 0 ? `ဖြည့်ထားသည် (${allergyCount})` : "မဖြည့်ရသေးပါ"}
+                </span>
+              </p>
+            </div>
+            <div className="flex items-center gap-2.5 rounded-card border border-text/10 bg-surface px-3 py-2.5">
+              <Leaf aria-hidden="true" className={`size-4 shrink-0 ${eatingHabitCount > 0 ? "text-primary" : "text-muted"}`} />
+              <p className="min-w-0 text-[12px] leading-5">
+                <span className="font-semibold text-text">စားသောက်ပုံစံ</span>
+                <span className={`ml-2 ${eatingHabitCount > 0 ? "text-primary" : "text-muted"}`}>
+                  {eatingHabitCount > 0 ? `ဖြည့်ထားသည် (${eatingHabitCount})` : "မဖြည့်ရသေးပါ"}
+                </span>
+              </p>
+            </div>
+          </div>
+
           <div className="mt-3 grid items-stretch gap-3 sm:grid-cols-2">
             {PREFERENCE_SECTIONS.map((section) => (
               <PreferenceProfileCard
@@ -340,7 +425,7 @@ export const PreferencesSetupPage = () => {
         >
           <InfoIcon className="mt-0.5 h-4 w-4 text-text/60" />
           <p className="max-w-[62ch] text-[13px] leading-5 text-text/80">
-            ရွေးချယ်မှုများကို ဤစက်ပစ္စည်းပေါ်တွင်သာ သိမ်းထားပါသည်။
+            နှစ်သက်မှုများကို ဤစက်တွင်သာ သိမ်းထားပါသည်။ သတိပေးချက်အတွက် အီးမေးလ်နှင့် ချိတ်ဆက်မှုအချက်အလက်ကို ဤစက်တွင်သိမ်းပြီး ပို့ဆောင်မှုကို backend က စီမံပါသည်။
           </p>
         </aside>
       </main>

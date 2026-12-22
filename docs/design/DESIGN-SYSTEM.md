@@ -31,6 +31,8 @@
 | Border | `#E5EAE5` | Dividers, card and input borders |
 | Subtle | `#F1F3EF` | Secondary surfaces and skeleton backgrounds |
 | Food Accent | `#C99043` | Decorative Home highlight/tape, Preferences hero kicker, preference sticker-tile wash, and the unselected calorie-plan card edge; never a safety or analysis signal |
+| Calorie progress yellow | `#FACC15` | Start of the calorie-goal progress gradient only |
+| Calorie progress yellow-green | `#A3C94A` | Middle of the calorie-goal progress gradient only |
 
 Error, warning, and informational states must remain distinguishable by text,
 icon, and layout—not color alone. Do not introduce a new semantic color without
@@ -186,7 +188,8 @@ Touch targets are at least 44×44px.
   compact horizontal strip, and the disclaimer is a quiet footnote. Do not add
   delivery/cart/map patterns, health claims, or generated labels. The approved
   intake dashboard extends Home under the approved calorie-tracking flow while retaining the Pantry Paper
-  composition: an elegant Surface panel, precise Fresh Green progress, restrained
+  composition: an elegant Surface panel, a three-color calorie progress gradient
+  from yellow through yellow-green to Primary Green, restrained
   Food Accent details, and readable Myanmar copy. Progress is always paired with
   numbers and text; it never implies medical advice or food safety. Keep the scan
   hero and its single Scan action intact. On narrow screens stack the dashboard
@@ -216,6 +219,10 @@ Touch targets are at least 44×44px.
   text carrying the meaning. Keep the health disclaimer inside the Health
   Conditions editor, keep the local-storage note above the actions, and keep
   Save/Skip in a sticky Surface sheet. Do not add the Home tab bar to this form.
+  Place the optional email reminder setup below the calorie target as a calm
+  Surface card with a visible email label, text-based verification/enabled
+  status, and clear refresh, enable, disable, and disconnect actions. Telegram
+  stays a non-interactive **Coming soon** status until configured.
 - **Ingredient status summary:** Review and Results share one hairline
   composition band above the ingredient detail. It shows the total count, a
   segmented status bar, and a text-and-icon legend for readable, uncertain, and

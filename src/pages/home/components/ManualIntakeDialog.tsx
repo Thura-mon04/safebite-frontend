@@ -10,7 +10,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { localDay, saveIntakeEntry } from "@/lib/storage";
+import { localDay, readReminderSubscription, saveIntakeEntry } from "@/lib/storage";
+import { recordReminderIntakeActivity } from "@/services/reminderService.http";
 
 interface ManualIntakeDialogProps {
   onSaved: () => void;
@@ -68,6 +69,10 @@ export const ManualIntakeDialog = ({ onSaved }: ManualIntakeDialogProps) => {
       return;
     }
 
+    const reminder = readReminderSubscription();
+    if (reminder) {
+      void recordReminderIntakeActivity(reminder.deviceToken).catch(() => undefined);
+    }
     handleOpenChange(false);
     onSaved();
   };

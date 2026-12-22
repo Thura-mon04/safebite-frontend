@@ -6,7 +6,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getConsumedCalories, type CalorieBasis } from "@/lib/nutrition";
-import { getIntakeForDays, getRecentLocalDays, hasIntakeEntry, localDay, readIntakePlan, saveIntakeEntry, type IntakePlan } from "@/lib/storage";
+import { getIntakeForDays, getRecentLocalDays, hasIntakeEntry, localDay, readIntakePlan, readReminderSubscription, saveIntakeEntry, type IntakePlan } from "@/lib/storage";
+import { recordReminderIntakeActivity } from "@/services/reminderService.http";
 
 const dismissedScans = new Set<string>();
 
@@ -71,6 +72,10 @@ export const IntakeConfirmationDialog = ({
     if (result === "duplicate") {
       close();
       return;
+    }
+    const reminder = readReminderSubscription();
+    if (reminder) {
+      void recordReminderIntakeActivity(reminder.deviceToken).catch(() => undefined);
     }
     setError("");
     const days = plan === "weekly" ? getRecentLocalDays(7) : [day];

@@ -19,14 +19,24 @@ calorie target card before the selection tally and preference groups:
 calculating calories is the
 app's primary purpose and the preference groups support it. The card is a
 Surface card with the green calorie icon tile, a Myanmar-first title and help
-line, and one optional numeric input labeled `သတ်မှတ်ချက် (kcal / day)` for
+line, and one required numeric input labeled `သတ်မှတ်ချက် (kcal / day)` for
 Daily Intake or `သတ်မှတ်ချက် (kcal / week)` for Weekly Intake, with a quiet
-`kcal` suffix. Save a separate target for each selected plan. Accept digits
-only, normalizing Burmese digits to Latin;
-reject zero and non-numeric input with an inline `role="alert"` error that
-takes focus when Save is blocked, and keep an empty value valid — the target
-is optional. It persists with the rest of the preferences, is cleared by
+`kcal` suffix. A selected plan requires its matching target before Save or Skip;
+save a separate target for each selected plan. Accept digits only, normalizing
+Burmese digits to Latin; reject zero and non-numeric input with an inline
+`role="alert"` error. The field takes focus and scrolls into view when
+submission is blocked. It persists with the
+rest of the preferences, is cleared by
 clear-all and by first-run Skip, and is discarded by an edit-mode Skip.
+
+After the calorie target, include an optional reminder card. Email reminders
+are available; collect a visibly labeled email address and require the user to
+follow the verification link before offering an enabled state. Read and show
+the backend's pending/verified and enabled/disabled status, with a refresh
+action after verification. Keep setup usable with reminders off. Show Telegram
+as **Coming soon** without a connect action while its backend configuration is
+unavailable. Clear-all also revokes an existing reminder subscription and
+removes its local bearer token.
 
 On first-run setup, include one required intake-plan choice with two selectable
 Surface options: **Daily Intake** and **Weekly Intake**. Present them as a
@@ -37,7 +47,9 @@ approved Fresh Green focus/selection tokens. Give the cards clear pointer,
 hover, and focus-visible affordances. Before a plan is selected, both cards have
 a restrained Food Accent edge glow. After selection, the chosen card uses a
 soft radiant Primary Green edge and the other card fades onto Subtle grey; keep
-the faded card actionable and restore its warm edge on hover.
+the faded card actionable and restore its warm edge on hover. If Save or Skip
+is attempted before a required choice, shake both cards once, focus the first
+card, and show a short inline instruction; respect reduced-motion preferences.
 Neither option is preselected. Save the chosen period locally; first-run Skip
 skips the optional dietary preferences and target while keeping the chosen
 period. Returning
@@ -71,7 +83,8 @@ the cards. The tally uses the custom pantry basket and trash icons; the count,
 progress text, and visible `ဖျက်မည်` label carry the meaning. Clear-all
 confirmation is a centered Radix modal that explains it removes every SafeBite
 item stored on this device, including preferences, both calorie targets, the
-selected plan, and confirmed intake entries. Require the exact text `delete`
+selected plan, confirmed intake entries, and any reminder subscription. Require
+the exact text `delete`
 before enabling its destructive action. Selected chips use a Soft Green fill,
 Primary Green border, a check icon, and `aria-pressed`;
 color alone must never communicate selection. Keep the health disclaimer inside the Health
@@ -111,12 +124,14 @@ concise history of confirmed entries in that period. Daily view groups entries
 by local date; Weekly view shows seven local dates and each day's confirmed
 total. Include the user's selected allergies and eating habits in a clearly
 labeled supporting section, using saved Myanmar preference names. Use a calm
-Surface panel on Paper, Soft Green/Primary Green progress, approved typography,
+Surface panel on Paper, a yellow → yellow-green → Primary Green progress bar, approved typography,
 and explicit kcal/date labels. The bar has an accessible name and numeric text
 equivalent; color alone never communicates goal state. Explain that unlogged
 food is absent. When the goal is unset or there are no entries, show a useful
 empty state without fabricated values. Changing the plan changes the view only;
-it does not rewrite or delete entries. Include a `ကိုယ်တိုင်ထည့်မည်` action that
+it does not rewrite or delete entries. Show whether the allergy and eating
+preference groups contain choices in the Preferences form. Include a
+`ကိုယ်တိုင်ထည့်မည်` action that
 lets a user record calories already consumed today, with an optional food name;
 the saved amount immediately updates period totals and history. Give this
 secondary action a restrained Food Accent border and warm Surface tint, with a

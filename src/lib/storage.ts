@@ -298,6 +298,68 @@ export const saveIntakePlan = (plan: IntakePlan | null): boolean => {
   }
 }
 
+const REMINDER_SUBSCRIPTION_KEY = 'safebite.reminderSubscription'
+const REMINDER_SUBSCRIPTION_VERSION = 1
+
+export interface StoredReminderSubscription {
+  version: typeof REMINDER_SUBSCRIPTION_VERSION
+  deviceToken: string
+  email: string
+  timezone: string
+  verificationStatus: 'pending' | 'verified'
+  enabled: boolean
+}
+
+const isReminderVerificationStatus = (value: unknown): value is StoredReminderSubscription['verificationStatus'] =>
+  value === 'pending' || value === 'verified'
+
+export const readReminderSubscription = (): StoredReminderSubscription | null => {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.localStorage.getItem(REMINDER_SUBSCRIPTION_KEY)
+    if (raw === null) return null
+    const parsed: unknown = JSON.parse(raw)
+    if (
+      !isRecord(parsed) ||
+      parsed.version !== REMINDER_SUBSCRIPTION_VERSION ||
+      typeof parsed.deviceToken !== 'string' || parsed.deviceToken.length === 0 ||
+      typeof parsed.email !== 'string' ||
+      typeof parsed.timezone !== 'string' ||
+      !isReminderVerificationStatus(parsed.verificationStatus) ||
+      typeof parsed.enabled !== 'boolean'
+    ) return null
+
+    return parsed as unknown as StoredReminderSubscription
+  } catch {
+    return null
+  }
+}
+
+export const saveReminderSubscription = (
+  subscription: Omit<StoredReminderSubscription, 'version'>,
+): boolean => {
+  if (typeof window === 'undefined') return false
+  try {
+    window.localStorage.setItem(
+      REMINDER_SUBSCRIPTION_KEY,
+      JSON.stringify({ version: REMINDER_SUBSCRIPTION_VERSION, ...subscription }),
+    )
+    return true
+  } catch {
+    return false
+  }
+}
+
+export const clearReminderSubscription = (): boolean => {
+  if (typeof window === 'undefined') return false
+  try {
+    window.localStorage.removeItem(REMINDER_SUBSCRIPTION_KEY)
+    return true
+  } catch {
+    return false
+  }
+}
+
 export interface DailyIntakeEntry {
   scanId: string
   day: string
@@ -389,6 +451,7 @@ const SAFE_BITE_STORAGE_KEYS = [
   WEEKLY_CALORIE_TARGET_KEY,
   INTAKE_PLAN_KEY,
   INTAKE_STORAGE_KEY,
+  REMINDER_SUBSCRIPTION_KEY,
 ] as const
 
 /** True when any SafeBite-owned browser data exists on this device. */
