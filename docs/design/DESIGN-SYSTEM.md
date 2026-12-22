@@ -192,7 +192,7 @@ Touch targets are at least 44×44px.
   scan; the circles are not additional upload slots. The three steps are a
   compact horizontal strip, and the disclaimer is a quiet footnote. Do not add
   delivery/cart/map patterns, health claims, or generated labels. The approved
-  intake dashboard extends Home under the approved calorie-tracking flow while retaining the Pantry Paper
+  intake dashboard opens from the top-right personal control in a separate view while retaining the Pantry Paper
   composition: an elegant Surface panel, a three-color calorie progress gradient
   from yellow through yellow-green to Primary Green, restrained
   Food Accent details, and readable Myanmar copy. Progress is always paired with
@@ -226,8 +226,9 @@ Touch targets are at least 44×44px.
   Save/Skip in a sticky Surface sheet. Do not add the Home tab bar to this form.
   Place one compact notification row below the calorie target: a Tomato Bell
   icon and a short Myanmar label, with no surrounding feature card. Clicking it
-  opens a small channel chooser with Gmail and Telegram icons; Telegram is
-  disabled and marked **Coming soon**. Gmail opens a concise email form, then a
+  opens a small channel chooser with Gmail and Telegram icons. Telegram opens a
+  bot link and requires the user to press Start and refresh the connection status.
+  Gmail opens a concise email form, then a
   six-digit OTP form with the backend expiry countdown and resend cooldown.
   OTP proves email ownership only. Show reminder enable/disable controls after
   verification as a separate action.

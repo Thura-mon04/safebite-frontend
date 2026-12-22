@@ -304,7 +304,37 @@
   }
 }
 
+@keyframes sb-personal-icon {
+  0%, 12%, 100% {
+    transform: rotate(0);
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35));
+  }
+  4%, 8% { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95)); }
+  2%, 6% { transform: rotate(-8deg); }
+  4%, 8% { transform: rotate(8deg); }
+  10% { transform: rotate(-4deg); }
+}
+
+@keyframes sb-reminder-bell {
+  0%, 12%, 100% {
+    transform: rotate(0);
+    filter: drop-shadow(0 0 3px rgba(214, 90, 58, 0.45));
+  }
+  4%, 8% { filter: drop-shadow(0 0 8px rgba(214, 90, 58, 1)) drop-shadow(0 0 14px rgba(214, 90, 58, 0.7)); }
+  2%, 6% { transform: rotate(-8deg); }
+  4%, 8% { transform: rotate(8deg); }
+  10% { transform: rotate(-4deg); }
+}
+
 @layer utilities {
+  .animate-reminder-bell {
+    animation: sb-reminder-bell 4s ease-in-out infinite;
+  }
+
+  .animate-personal-icon {
+    animation: sb-personal-icon 4s ease-in-out infinite;
+  }
+
   .animate-intake-plan-shake {
     animation: sb-intake-plan-shake 460ms ease-in-out;
   }

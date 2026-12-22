@@ -29,9 +29,12 @@ submission is blocked. It persists with the
 rest of the preferences, is cleared by
 clear-all and by first-run Skip, and is discarded by an edit-mode Skip.
 
-After the calorie target, include one compact notification row with a Tomato
-bell icon and a short label. Clicking it opens Gmail and Telegram choices, with
-Telegram unavailable. Gmail opens an email field, sends a six-digit OTP, then
+After the calorie target, include one compact notification row with a prominent
+Tomato bell icon on a Surface tile to the right of its short label. Gently
+vibrate and glow the bell periodically, disabling the animation when reduced motion is requested. Clicking
+the row opens Gmail and Telegram choices.
+Telegram opens a bot link; after pressing Start, users return and refresh the
+connection status. Gmail opens an email field, sends a six-digit OTP, then
 shows an animated sending state while the request is pending, then an OTP field
 and a countdown from the server's `otp_expires_in_seconds`
 (180 seconds). Resending obeys the server's `retry_after_seconds` cooldown.
@@ -122,8 +125,9 @@ take or choose one label photo, read the ingredients, and understand them in
 Myanmar. Keep the labels short. Follow it with the informational disclaimer as a
 quiet footnote, not a bordered card. Keep the page focused on a new scan; do not
 add scan history or account UI. Do not add nutrition scores, meal suggestions,
-or safety verdicts. Under the approved calorie-tracking scope, place a graceful intake
-dashboard below the existing hero and steps. It shows the selected Daily or
+or safety verdicts. Place a prominent personal icon and short label in a dark
+pill at the top right that toggles a separate intake progress view. Give the
+icon a subtle periodic vibration and glow, disabled for reduced motion. Its intake dashboard shows the selected Daily or
 Weekly period, current total versus its goal, a labeled progress bar, and a
 concise history of confirmed entries in that period. Daily view groups entries
 by local date; Weekly view shows seven local dates and each day's confirmed
@@ -161,6 +165,8 @@ button. **Settings** opens the existing preferences form, which keeps its own
 sticky Save/Skip
 actions instead of stacking a second bottom bar. Review and Results never show
 the tab bar. Do not add History, Account, or Favorites destinations in MVP.
+Results also provides a Home icon in its existing footer. After confirming a
+saved intake, Continue opens the personal progress view.
 
 ### Scanner Camera
 
