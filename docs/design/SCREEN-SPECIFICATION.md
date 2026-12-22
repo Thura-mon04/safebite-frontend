@@ -29,9 +29,10 @@ submission is blocked. It persists with the
 rest of the preferences, is cleared by
 clear-all and by first-run Skip, and is discarded by an edit-mode Skip.
 
-After the calorie target, include one compact notification row with a short
-label, the Burmese action cue `နှိပ်၍ သတ်မှတ်ရန်`, and a Tomato bell icon.
-Clicking the row opens Gmail and Telegram choices.
+After the calorie target, include one compact Surface notification button with a
+Tomato bell, a short label, and the action `သတ်မှတ်မည်`. Show `ဖွင့်ထားသည်`
+when the backend confirms that reminders are enabled. Clicking the row opens
+Gmail and Telegram choices.
 Telegram opens a bot link; after pressing Start, users return and refresh the
 connection status. Gmail opens an email field, sends a six-digit OTP, then
 shows an animated sending state while the request is pending, then an OTP field

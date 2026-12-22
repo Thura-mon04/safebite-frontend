@@ -380,13 +380,19 @@ export const ReminderSettings = () => {
         type="button"
         onClick={openSettings}
         aria-haspopup="dialog"
-        className="flex min-h-12 w-full items-center gap-3 rounded-input px-2 py-2 text-left text-text transition-colors hover:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="flex min-h-14 w-full items-center gap-3 rounded-card border border-border bg-surface px-4 py-3 text-left text-text transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-semibold">နေ့စဉ် သတိပေးချက်ရယူရန် click ပါ</span>
-        </span>
         <Bell aria-hidden="true" className="size-6 shrink-0 text-tomato" strokeWidth={2.2} />
-        <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-text/80" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[14px] leading-6 font-semibold">နေ့စဉ် သတိပေးချက်</span>
+          {verified && status?.enabled && (
+            <span className="block text-[12px] leading-5 text-text/80">ဖွင့်ထားသည်</span>
+          )}
+        </span>
+        <span className="flex shrink-0 items-center gap-1 text-[13px] font-semibold text-primary">
+          သတ်မှတ်မည်
+          <ChevronRight aria-hidden="true" className="size-4" />
+        </span>
       </button>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>

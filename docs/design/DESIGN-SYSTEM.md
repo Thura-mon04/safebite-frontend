@@ -224,8 +224,9 @@ Touch targets are at least 44×44px.
   text carrying the meaning. Keep the health disclaimer inside the Health
   Conditions editor, keep the local-storage note above the actions, and keep
   Save/Skip in a sticky Surface sheet. Do not add the Home tab bar to this form.
-  Place one compact notification row below the calorie target: a Tomato Bell
-  icon, a short Myanmar label, and a Burmese action cue, with no surrounding feature card. Clicking it
+  Place one compact Surface notification button below the calorie target: a
+  Tomato Bell icon, a short Myanmar label, and a Burmese action cue. Show an
+  enabled status only when verified by the backend. Clicking it
   opens a small channel chooser with Gmail and Telegram icons. Telegram opens a
   bot link and requires the user to press Start and refresh the connection status.
   Gmail opens a concise email form, then a
