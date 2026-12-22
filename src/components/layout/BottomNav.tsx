@@ -16,6 +16,7 @@ const NavTab = ({ to, active, label, icon }: NavTabProps) => {
   return (
     <Link
       to={to}
+      search={{}}
       aria-label={label}
       aria-current={active ? "page" : undefined}
       className={cn(
@@ -40,8 +41,8 @@ const NavTab = ({ to, active, label, icon }: NavTabProps) => {
  * save/cancel actions.
  */
 export const BottomNav = () => {
-  const pathname = useRouterState({
-    select: (state) => state.location.pathname,
+  const location = useRouterState({
+    select: (state) => state.location,
   });
 
   return (
@@ -53,7 +54,7 @@ export const BottomNav = () => {
       <div className="pointer-events-auto mx-auto grid w-full max-w-66 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center rounded-pill bg-surface px-1.5 py-1 shadow-[0_6px_18px_-8px_rgba(38,51,44,0.28)]">
         <NavTab
           to="/"
-          active={pathname === "/"}
+          active={location.pathname === "/" && location.search.view !== "progress"}
           label="Home"
           icon={<HomeIcon />}
         />
@@ -68,7 +69,7 @@ export const BottomNav = () => {
 
         <NavTab
           to="/preferences"
-          active={pathname === "/preferences"}
+          active={location.pathname === "/preferences"}
           label="Settings"
           icon={<SlidersIcon />}
         />

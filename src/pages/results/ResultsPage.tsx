@@ -17,6 +17,7 @@ import { FlowSheet } from "@/components/layout/FlowSheet";
 import { useSheetExit } from "@/components/layout/useSheetExit";
 import { Button } from "@/components/ui/button";
 import { InfoIcon } from "@/components/icons/InfoIcon";
+import { HomeIcon } from "@/components/icons/HomeIcon";
 import { useScan } from "../../features/scan/scanContext";
 import {
   getIngredientDisplayStatus,
@@ -201,6 +202,11 @@ export const ResultsPage = () => {
   const dismissTo = (to: "/scan" | "/review") =>
     requestExit(() => navigate({ to }));
 
+  const leaveResults = (showProgress: boolean) => requestExit(() => {
+    resetScan();
+    void navigate({ to: "/", search: showProgress ? { view: "progress" } : {} });
+  });
+
   if (!state.file || state.status !== "results") return <EmptyResults />;
 
   return (
@@ -215,6 +221,16 @@ export const ResultsPage = () => {
       onExited={handleExited}
       footer={
         <div className="flex gap-3">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="ပင်မစာမျက်နှာသို့ သွားရန်"
+            onClick={() => leaveResults(false)}
+            className="min-h-12 shrink-0 border-text/15 bg-surface"
+          >
+            <HomeIcon />
+          </Button>
           <Button
             type="button"
             variant="outline"
@@ -358,6 +374,7 @@ export const ResultsPage = () => {
         declaredBasis={declaredCalories.basis}
         target={calorieTarget}
         foodName={label?.productName ?? label?.brand ?? null}
+        onContinue={() => leaveResults(true)}
       />
     )}
     </>

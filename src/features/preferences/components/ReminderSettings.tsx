@@ -19,9 +19,11 @@ import {
   confirmEmailVerification,
   deleteCurrentReminderSubscription,
   readCurrentReminderSubscription,
+  refreshTelegramVerification,
   ReminderApiError,
   resendEmailVerification,
   startEmailVerification,
+  startTelegramVerification,
   updateCurrentReminderSubscription,
   type ReminderSubscriptionStatus,
 } from "@/services/reminderService.http";
@@ -35,6 +37,7 @@ const subscriptionFromStatus = (
   status: ReminderSubscriptionStatus,
 ): StoredReminderSubscription => ({
   ...current,
+  channel: status.channel,
   timezone: status.timezone,
   verificationStatus: status.verification_status,
   enabled: status.enabled,
@@ -54,7 +57,7 @@ const normalizeOtp = (value: string): string =>
 
 const requestErrorMessage = (error: unknown, fallback: string): string => {
   if (error instanceof ReminderApiError && error.status === 409) {
-    return "အီးမေးလ်ကို အရင်အတည်ပြုပါ။";
+    return "ချိတ်ဆက်မှုအခြေအနေကို အရင်စစ်ဆေးပါ။";
   }
   if (
     error instanceof ReminderApiError &&
@@ -74,6 +77,7 @@ export const ReminderSettings = () => {
   const [stored, setStored] = useState(() => readReminderSubscription());
   const [email, setEmail] = useState(() => readReminderSubscription()?.email ?? "");
   const [otp, setOtp] = useState("");
+  const [telegramUrl, setTelegramUrl] = useState<string | null>(null);
   const [status, setStatus] = useState<ReminderSubscriptionStatus | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<ReminderDialogStep>("channels");
@@ -156,6 +160,7 @@ export const ReminderSettings = () => {
       const nextStored: StoredReminderSubscription = {
         version: 1,
         deviceToken: started.device_token,
+        channel: "email",
         email: normalizedEmail,
         timezone: DEFAULT_REMINDER_TIMEZONE,
         verificationStatus: "pending",
@@ -193,6 +198,52 @@ export const ReminderSettings = () => {
     }
   };
 
+  const handleStartTelegram = async () => {
+    if (isBusy) return;
+    setIsBusy(true);
+    setError("");
+    try {
+      const started = await startTelegramVerification(DEFAULT_REMINDER_TIMEZONE);
+      const nextStored: StoredReminderSubscription = {
+        version: 1,
+        deviceToken: started.deviceToken,
+        channel: "telegram",
+        email: "",
+        timezone: DEFAULT_REMINDER_TIMEZONE,
+        verificationStatus: "pending",
+        enabled: false,
+      };
+      if (!saveReminderSubscription(nextStored)) {
+        try { await deleteCurrentReminderSubscription(started.deviceToken); } catch { /* Token could not be stored. */ }
+        setError("ဤစက်တွင် မသိမ်းနိုင်ပါ။ ထပ်စမ်းပါ။");
+        return;
+      }
+      setStored(nextStored);
+      setStatus({ channel: "telegram", verification_status: "pending", enabled: false, timezone: DEFAULT_REMINDER_TIMEZONE });
+      setTelegramUrl(started.startUrl);
+      setStep("manage");
+    } catch (caught) {
+      setError(caught instanceof ReminderApiError && caught.status === 503
+        ? "Telegram ဝန်ဆောင်မှုကို ယခုမရနိုင်သေးပါ။ နောက်မှ ထပ်စမ်းပါ။"
+        : requestErrorMessage(caught, "Telegram ချိတ်ဆက်မရပါ။ ထပ်စမ်းပါ။"));
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  const handleRefreshTelegramLink = async () => {
+    if (!stored || isBusy) return;
+    setIsBusy(true);
+    setError("");
+    try {
+      setTelegramUrl(await refreshTelegramVerification(stored.deviceToken));
+    } catch (caught) {
+      setError(requestErrorMessage(caught, "Telegram လင့်ခ် မရနိုင်ပါ။ အခြေအနေ ပြန်စစ်ပါ။"));
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
   const handleConfirmOtp = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!stored || !/^\d{6}$/u.test(otp) || isBusy) return;
@@ -216,6 +267,7 @@ export const ReminderSettings = () => {
       setStatus(nextStatus);
       setStored(nextStored);
       setOtp("");
+      setTelegramUrl(null);
       setOtpExpiresAt(null);
       setResendAvailableAt(null);
       setStep("manage");
@@ -303,6 +355,7 @@ export const ReminderSettings = () => {
       setStatus(null);
       setEmail("");
       setOtp("");
+      setTelegramUrl(null);
       setClockNow(Date.now());
       setOtpExpiresAt(null);
       setResendAvailableAt(null);
@@ -330,8 +383,10 @@ export const ReminderSettings = () => {
         aria-label="နေ့စဉ် သတိပေးချက်ဆက်တင်များ"
         className="flex min-h-12 w-full items-center gap-3 rounded-input px-2 py-2 text-left text-text transition-colors hover:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <Bell aria-hidden="true" className="size-5 shrink-0 text-tomato" />
-        <span className="min-w-0 flex-1 text-[14px] font-semibold">နေ့စဉ် သတိပေးချက်</span>
+        <span className="min-w-0 flex-1 text-[15px] font-semibold">နေ့စဉ် သတိပေးချက်</span>
+        <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-input border border-tomato/40 bg-surface text-tomato shadow-[0_0_18px_3px_rgba(214,90,58,0.28)]">
+          <Bell className="size-7 animate-reminder-bell motion-reduce:animate-none" strokeWidth={2.2} />
+        </span>
       </button>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -354,13 +409,12 @@ export const ReminderSettings = () => {
                 </button>
                 <button
                   type="button"
-                  disabled
-                  aria-describedby="telegram-coming-soon"
-                  className="flex min-h-28 cursor-not-allowed flex-col items-center justify-center gap-2 rounded-card border border-border bg-subtle p-4 text-muted opacity-70"
+                  onClick={handleStartTelegram}
+                  disabled={isBusy}
+                  className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-primary/20 bg-surface p-4 text-text transition-colors hover:bg-soft-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
                 >
-                  <Send aria-hidden="true" className="size-6" />
-                  <span className="text-[14px] font-semibold">Telegram</span>
-                  <span id="telegram-coming-soon" className="font-en text-[11px]">Coming soon</span>
+                  {isBusy ? <LoaderCircle aria-hidden="true" className="size-6 animate-spin motion-reduce:animate-none" /> : <Send aria-hidden="true" className="size-6 text-primary" />}
+                  <span className="text-[14px] font-semibold">{isBusy ? "ချိတ်ဆက်နေသည်…" : "Telegram"}</span>
                 </button>
               </div>
             </>
@@ -472,26 +526,39 @@ export const ReminderSettings = () => {
             <>
               <DialogTitle>နေ့စဉ် သတိပေးချက်</DialogTitle>
               <DialogDescription className="sr-only">
-                အီးမေးလ်အတည်ပြုပြီးနောက် နေ့စဉ်သတိပေးချက်ကို ဖွင့်နိုင်သည်။
+                ချိတ်ဆက်ပြီးနောက် နေ့စဉ်သတိပေးချက်ကို ဖွင့်နိုင်သည်။
               </DialogDescription>
               <div className="mt-4 rounded-input border border-border bg-subtle px-3 py-3">
-                <p className="break-all font-en text-[14px] font-semibold text-text">{stored.email}</p>
+                <p className="break-all font-en text-[14px] font-semibold text-text">{(status?.channel ?? stored.channel) === "telegram" ? "Telegram" : stored.email}</p>
                 <p role="status" aria-live="polite" className="mt-1 text-[12px] leading-4 text-text/75">
                   {isChecking
                     ? "စစ်ဆေးနေသည်…"
                     : pending
-                      ? "အီးမေးလ်အတည်ပြုရန် လိုအပ်သည်"
+                      ? status?.channel === "telegram" ? "Telegram ချိတ်ဆက်ရန် လိုအပ်သည်" : "အီးမေးလ်အတည်ပြုရန် လိုအပ်သည်"
                       : status?.enabled
                         ? "နေ့စဉ်သတိပေးချက် ဖွင့်ထားသည်"
                         : verified
-                          ? "အီးမေးလ် အတည်ပြုပြီး"
+                          ? status?.channel === "telegram" ? "Telegram ချိတ်ဆက်ပြီး" : "အီးမေးလ် အတည်ပြုပြီး"
                           : "အခြေအနေ မရနိုင်ပါ"}
                 </p>
               </div>
-              {pending && (
+              {pending && status?.channel === "email" && (
                 <Button type="button" onClick={() => setStep("otp")} className="mt-4 w-full">
                   ကုဒ်ထည့်မည်
                 </Button>
+              )}
+              {pending && status?.channel === "telegram" && (
+                <div className="mt-4 space-y-3">
+                  <p className="text-[13px] leading-5 text-text/80">Telegram တွင် Start ကိုနှိပ်ပြီး ဤနေရာသို့ ပြန်လာကာ အခြေအနေ ပြန်စစ်ပါ။</p>
+                  {telegramUrl ? (
+                    <Button asChild className="w-full">
+                      <a href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram ဖွင့်မည်</a>
+                    </Button>
+                  ) : (
+                    <Button type="button" className="w-full" disabled={isBusy} onClick={handleRefreshTelegramLink}>Telegram လင့်ခ် ရယူမည်</Button>
+                  )}
+                  {telegramUrl && <Button type="button" variant="ghost" className="w-full" disabled={isBusy} onClick={handleRefreshTelegramLink}>လင့်ခ်အသစ် ရယူမည်</Button>}
+                </div>
               )}
               {verified && status && (
                 <Button
@@ -529,6 +596,7 @@ export const ReminderSettings = () => {
                   ဖယ်ရှားမည်
                 </Button>
               </div>
+              <p className="mt-1 text-[12px] leading-5 text-text/75">နည်းလမ်းပြောင်းရန် လက်ရှိချိတ်ဆက်မှုကို ဖယ်ရှားပြီး ပြန်ရွေးပါ။</p>
             </>
           )}
 

@@ -38,11 +38,12 @@ interface IntakeConfirmationDialogProps {
   declaredBasis: CalorieBasis | null;
   target: number | null;
   foodName?: string | null;
+  onContinue: () => void;
 }
 
 /** A scan is counted only when the user confirms both the basis and portion. */
 export const IntakeConfirmationDialog = ({
-  scanId, calories, declaredBasis, target, foodName,
+  scanId, calories, declaredBasis, target, foodName, onContinue,
 }: IntakeConfirmationDialogProps) => {
   const [open, setOpen] = useState(() => !hasIntakeEntry(scanId) && !dismissedScans.has(scanId));
   const [basis, setBasis] = useState<CalorieBasis | "">(declaredBasis ?? "");
@@ -137,7 +138,7 @@ export const IntakeConfirmationDialog = ({
               </p>
             )}
             <p className="text-[12px] leading-5 text-text/80">မှတ်တမ်းမတင်ထားသော အစားအစာများ မပါဝင်ပါ။</p>
-            <Button type="button" className="w-full" onClick={close}>ပြီးပါပြီ</Button>
+            <Button type="button" className="w-full" onClick={() => { close(); onContinue(); }}>ဆက်လက်ကြည့်မည်</Button>
           </div>
         )}
       </DialogContent>

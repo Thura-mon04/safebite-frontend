@@ -1,8 +1,7 @@
 # SafeBite Reminder Backend Handoff
 
-**Status:** Gmail reminder and email OTP contract confirmed for frontend
-integration. Gmail SMTP is configured in the backend's local environment.
-Telegram remains unavailable in the frontend for now.
+**Status:** Gmail OTP and Telegram bot reminder contracts are available for
+frontend integration. Configuration depends on the target backend environment.
 
 ## Product behavior
 
@@ -11,8 +10,8 @@ Telegram remains unavailable in the frontend for now.
 - Email reminders are available through the backend's Gmail SMTP setup. The
   recipient may use any valid email address and must enter a six-digit OTP
   before reminders can be enabled. The OTP email contains the code only.
-- Keep Telegram as a future channel. The UI may label it **Coming soon**, but
-  must not call its API until the backend is configured for use.
+- Telegram setup returns a bot link. The user opens it, presses Start, and
+  refreshes the subscription status before separately enabling reminders.
 - Store the IANA timezone. The backend checks every minute and sends at most
   one reminder after 12:00 local time if no intake was recorded for that local
   date.
@@ -23,8 +22,8 @@ Telegram remains unavailable in the frontend for now.
   it does not send calorie amounts, food names, scans, preferences, or
   allergens.
 - The user can turn reminders off or delete the subscription. Email messages
-  need an unsubscribe link. Telegram stop/disconnect behavior belongs to the
-  later Telegram integration.
+  need an unsubscribe link. The Telegram bot also accepts `/stop` and
+  `/disconnect`.
 
 ## Anonymous device identity
 
@@ -161,7 +160,7 @@ reminder settings, and activity dates from KV storage.
 ## Frontend integration requirements
 
 - Show a compact notification entry in Preferences. On click, show Gmail and
-  Telegram channel options; keep Telegram unavailable. Gmail asks for an email,
+  Telegram channel options. Gmail asks for an email,
   sends an OTP, and asks for the six-digit code. Show the server-reported
   three-minute expiry and enforce the resend cooldown shown by the API.
 - Keep OTP verification separate from reminder delivery. After verification,
@@ -173,8 +172,11 @@ reminder settings, and activity dates from KV storage.
   activity signal. Do not send activity after a declined scan prompt or
   unsuccessful local save.
 
-## Telegram follow-up
+## Telegram setup
 
-The backend route is `POST /api/reminders/telegram/webhook`. It is a backend
-webhook route, not a browser endpoint. Keep Telegram UI/API integration for a
-later handoff after the bot is configured for use.
+Create with `POST /api/reminders/subscriptions` and `{"channel":"telegram","timezone":"Asia/Yangon"}`.
+The response contains `device_token` and `telegram_start_url`. Store the device
+token, open the returned link, and refresh the subscription status after the
+user presses Start. A pending user may request a new link with authenticated
+`POST /api/reminders/subscriptions/current/verification`. The backend route
+`POST /api/reminders/telegram/webhook` is used by Telegram, not by the browser.

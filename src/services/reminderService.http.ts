@@ -3,7 +3,7 @@ import { apiBaseUrl } from "../config/api";
 export type ReminderVerificationStatus = "pending" | "verified";
 
 export interface ReminderSubscriptionStatus {
-  channel: "email";
+  channel: "email" | "telegram";
   verification_status: ReminderVerificationStatus;
   enabled: boolean;
   timezone: string;
@@ -81,6 +81,43 @@ const parseOtpExpiry = (value: unknown): number | null =>
   typeof value === "number" && Number.isInteger(value) && value > 0
     ? value
     : null;
+
+const parseTelegramStartUrl = (value: unknown): string => {
+  if (typeof value !== "string") throw new Error("Missing Telegram link");
+  const url = new URL(value);
+  if (url.protocol !== "https:" || url.hostname !== "t.me" || url.port || url.username || url.password) {
+    throw new Error("Invalid Telegram link");
+  }
+  return url.href;
+};
+
+export const startTelegramVerification = async (timezone: string): Promise<{ deviceToken: string; startUrl: string }> => {
+  const response = await fetch(reminderSubscriptionsUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ channel: "telegram", timezone }),
+  });
+  if (!response.ok) throw await errorFromResponse(response);
+  const payload = responseData(await parseJson(response));
+  if (!payload || typeof payload.device_token !== "string" || !payload.device_token ||
+    payload.verification_status !== "pending" || payload.enabled !== false) {
+    throw new Error("Telegram subscription response has an unexpected shape");
+  }
+  return { deviceToken: payload.device_token, startUrl: parseTelegramStartUrl(payload.telegram_start_url) };
+};
+
+export const refreshTelegramVerification = async (deviceToken: string): Promise<string> => {
+  const response = await fetch(`${reminderSubscriptionsUrl}/current/verification`, {
+    method: "POST",
+    headers: authorizationHeaders(deviceToken),
+  });
+  if (!response.ok) throw await errorFromResponse(response);
+  const payload = responseData(await parseJson(response));
+  if (payload?.channel !== "telegram" || payload.verification_status !== "pending") {
+    throw new Error("Telegram verification response has an unexpected shape");
+  }
+  return parseTelegramStartUrl(payload.telegram_start_url);
+};
 
 export const startEmailVerification = async (input: {
   email: string;
@@ -172,7 +209,7 @@ export const readCurrentReminderSubscription = async (
   const payload = responseData(await parseJson(response));
   if (
     !payload ||
-    payload.channel !== "email" ||
+    (payload.channel !== "email" && payload.channel !== "telegram") ||
     !isVerificationStatus(payload.verification_status) ||
     typeof payload.enabled !== "boolean" ||
     typeof payload.timezone !== "string"
@@ -181,7 +218,7 @@ export const readCurrentReminderSubscription = async (
   }
 
   return {
-    channel: "email",
+    channel: payload.channel,
     verification_status: payload.verification_status,
     enabled: payload.enabled,
     timezone: payload.timezone,

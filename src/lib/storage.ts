@@ -304,6 +304,7 @@ const REMINDER_SUBSCRIPTION_VERSION = 1
 export interface StoredReminderSubscription {
   version: typeof REMINDER_SUBSCRIPTION_VERSION
   deviceToken: string
+  channel?: 'email' | 'telegram'
   email: string
   timezone: string
   verificationStatus: 'pending' | 'verified'
@@ -325,6 +326,7 @@ export const readReminderSubscription = (): StoredReminderSubscription | null =>
       !isRecord(parsed) ||
       parsed.version !== REMINDER_SUBSCRIPTION_VERSION ||
       typeof parsed.deviceToken !== 'string' || parsed.deviceToken.length === 0 ||
+      (parsed.channel !== undefined && parsed.channel !== 'email' && parsed.channel !== 'telegram') ||
       typeof parsed.email !== 'string' ||
       typeof parsed.timezone !== 'string' ||
       !isReminderVerificationStatus(parsed.verificationStatus) ||
