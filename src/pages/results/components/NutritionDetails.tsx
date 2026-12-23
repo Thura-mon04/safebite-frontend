@@ -55,7 +55,7 @@ export const NutritionDetails = ({
         </summary>
         <div className="mt-3">
           <p className="text-[13px] leading-5 text-text/80">
-            Label တွင် မဖော်ပြထားသော အချက်များကို Not available ဟု ပြထားပါသည်။
+            Label တွင် မဖော်ပြထားသော အချက်များကို N/A ဟု ပြထားပါသည်။
           </p>
 
           <div className="mt-3 space-y-4">
@@ -76,7 +76,7 @@ export const NutritionDetails = ({
                     >
                       <dt className="text-text/80">{NUTRITION_FIELDS[field]}</dt>
                       <dd className="font-en text-right wrap-break-word font-semibold text-text">
-                        {nutrition[field] ?? "Not available"}
+                        {nutrition[field] ?? "N/A"}
                       </dd>
                     </div>
                   ))}

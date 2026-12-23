@@ -95,7 +95,7 @@ const CalorieSummary = ({
                   <span className="text-[14px] font-semibold">kcal</span>
                 </>
               ) : (
-                "Not available"
+                "N/A"
               )}
             </p>
             {basis !== null ? (
