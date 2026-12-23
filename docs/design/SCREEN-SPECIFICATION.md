@@ -14,20 +14,28 @@ equivalent accessible controls. Explain that preferences are saved on this
 device with `localStorage`; no account is required. Continue/save must be clear,
 and the user can return to edit preferences. Do not present medical claims.
 
-Place the required daily/weekly intake-plan choice under the hero, then the
-calorie target card before the selection tally and preference groups:
-calculating calories is the
-app's primary purpose and the preference groups support it. The card is a
+In edit mode, order the page profile-first: a compact title (tape-style
+kicker and headline, no hero illustration), then the preference section whose
+header carries the inline tally, then the `စားသုံးမှတ်တမ်း` settings group
+with the required daily/weekly intake-plan choice and the calorie target card,
+the reminder row, and finally the clear-all row at the bottom: editing this
+profile is the screen's job, so it starts near the top while rarely-changed
+settings sit below it. First-run splits the same content into two steps (see
+the first-run flow below): step 1 holds the hero, plan, calorie target, and
+reminder row; step 2 holds the preference section (tally in the header plus
+cards). The card is a
 Surface card with the green calorie icon tile, a Myanmar-first title and help
 line, and one required numeric input labeled `သတ်မှတ်ချက် (kcal / day)` for
 Daily Intake or `သတ်မှတ်ချက် (kcal / week)` for Weekly Intake, with a quiet
-`kcal` suffix. A selected plan requires its matching target before Save or Skip;
+`kcal` suffix. A selected plan requires its matching target before
+`ဆက်ရန်` and before Save;
 save a separate target for each selected plan. Accept digits only, normalizing
 Burmese digits to Latin; reject zero and non-numeric input with an inline
 `role="alert"` error. The field takes focus and scrolls into view when
 submission is blocked. It persists with the
 rest of the preferences, is cleared by
-clear-all and by first-run Skip, and is discarded by an edit-mode Skip.
+clear-all, and is discarded by the edit-mode discard action
+(`ထွက်မည်`).
 
 After the calorie target, include one compact Surface notification button with a
 Tomato bell, a short label, and the action `သတ်မှတ်မည်`. Show `ဖွင့်ထားသည်`
@@ -58,14 +66,28 @@ the faded card actionable and restore its warm edge on hover. The unselected
 card's small accent label uses Food Accent Ink — the AA-contrast shade of Food
 Accent — while the base Food Accent stays decorative only.
 
-Neither option is preselected. Save the chosen period locally; first-run Skip
-skips the optional dietary preferences and target while keeping the chosen
-period. Returning
-users can change the period in Settings without erasing their saved entries.
+Neither option is preselected. First-run setup is a two-step flow with no
+Skip action. Step 1 (required) shows the `အဆင့် 1 / 2` indicator, the hero,
+the intake-plan choice, the calorie target, and the reminder row behind a
+gated primary `ဆက်ရန်`: it advances only when a plan and its valid calorie
+target are present, focusing and scrolling to the blocked field otherwise.
+Step 2 shows `အဆင့် 2 / 2` with the tally and the four preference cards
+behind secondary `နောက်သို့` (returns to step 1 with the draft intact) and
+primary `သိမ်းမည်`; nothing on step 2 is required, so the finish action
+never blocks. On each step change, move focus to the step heading
+(`intake-plan-title` / `preference-sections-title`) so assistive technology
+announces the new step. The two summary chips do not exist in any mode; the
+clear-all action is edit-mode-only (step 2 keeps the tally as progress in the
+section header). Save persists the chosen period together with any optional dietary
+preferences. Returning users can change the period in Settings without
+erasing their saved entries.
 
 Use the Pantry Paper canvas as a compact, friendly profile-card layout rather
-than a newspaper-style list. Keep the brand header, then a short hero with one
-tape-style kicker, a two-line Myanmar-first headline, and one instruction. The
+than a newspaper-style list. Keep the brand header; first-run step 1 then
+shows a short hero with one tape-style kicker, a two-line Myanmar-first
+headline, and one instruction, while edit mode replaces it with a compact
+title (same kicker and headline at page-title size, no instruction or
+illustration) so the profile starts near the top. The
 four fixed preference groups are always-visible Surface summary cards in a
 single column on mobile and a 2×2 grid from `sm` up. Each card has a custom
 pantry-sticker icon, the section title, a selection count, a short selected-name
@@ -83,24 +105,33 @@ editor's `ပြီးပါပြီ` action only closes the editor; the sticky
 action remains the only local-storage save. Changes update the draft immediately
 while the editor is open.
 
-Keep a compact selection-tally card above the cards in both empty and populated
-states. It shows the total selected count and, from `sm` up, four group-progress
-segments with a selected-group count; it shows a clear-all action when something
-is selected. Reserve its height so selecting the first preference never moves
-the cards. The tally uses the custom pantry basket and trash icons; the count,
-progress text, and visible `ဖျက်မည်` label carry the meaning. Clear-all
-confirmation is a centered Radix modal that explains it removes every SafeBite
+Keep the selection tally inline in the profile-section header (beside
+`ရွေးချယ်ရန်`) in both empty and populated states. It shows the
+preference-only total count — the same number as the per-card badges, so the
+tally always reconciles with the cards — and, from `sm` up, four
+group-progress segments with a selected-group count. The tally uses the
+custom pantry basket icon; the count text carries the meaning, and an empty
+tally reads `မရွေးရသေးပါ`. Reserve the header's height so selecting the
+first preference never moves the cards. The destructive clear-all action
+lives alone in a quiet bottom row at the end of edit mode (never in
+first-run, where nothing is stored yet): a danger-tinted trash tile, a short
+stored-on-this-device label, and the visible `ဖျက်မည်` action with its
+full Myanmar `aria-label`. Clear-all confirmation is a centered Radix modal that explains it removes every SafeBite
 item stored on this device, including preferences, both calorie targets, the
 selected plan, confirmed intake entries, and any reminder subscription. Require
 the exact text `delete`
-before enabling its destructive action. Selected chips use a Soft Green fill,
+before enabling its destructive action. Selected option chips use a Soft Green fill,
 Primary Green border, a check icon, and `aria-pressed`;
 color alone must never communicate selection. Keep the health disclaimer inside the Health
 Conditions editor and keep the sticky actions.
 
-Save and Skip remain in a sticky Surface sheet with a rounded top edge and
-safe-area padding. Do not add the Home bottom navigation to this screen; the
-form's Save/Skip bar is its only bottom action surface. All existing option
+The sticky actions live in a step-aware Surface sheet with a rounded top edge
+and safe-area padding: first-run step 1 shows the single primary
+`ဆက်ရန်`; first-run step 2 shows secondary `နောက်သို့` beside primary
+`သိမ်းမည်`; edit mode shows the discard action (`ထွက်မည်`) beside
+`သိမ်းမည်`, with Save disabled until the draft differs from what is
+stored (discard stays enabled as the exit affordance). Do not add the Home bottom navigation to this
+screen; the form's action bar is its only bottom action surface. All existing option
 labels, English secondary names, custom-entry behavior, local persistence, and
 medical-safety boundaries stay unchanged.
 
@@ -164,8 +195,7 @@ The bar renders on Home only in this pass. The center Scan action opens the
 full-screen camera view described below; the camera keeps a clear Back path
 instead of a tab bar. The hero does not repeat this action with a second scan
 button. **Settings** opens the existing preferences form, which keeps its own
-sticky Save/Skip
-actions instead of stacking a second bottom bar. Review and Results never show
+sticky actions instead of stacking a second bottom bar. Review and Results never show
 the tab bar. Do not add History, Account, or Favorites destinations in MVP.
 Results also provides a Home icon in the sheet header, opposite the back
 control. After confirming a
@@ -336,15 +366,15 @@ as medical advice or food-safety certification.
 Every state must explain what happened in Myanmar, avoid fabricated content, and
 offer the next useful action (retry, replace image, or return home).
 
-| State | Required message/behavior |
-|---|---|
-| Partial result | Show only information returned, mark uncertainty/coverage clearly, and explain that missing fields are not known. Offer retry or continue with the partial result where appropriate. |
-| Unreadable label | Explain that the image could not be read. Do not render invented ingredients or nutrition. Offer Replace Image and retry. |
-| Network error | Explain that the connection failed, preserve the selected image when safe, and offer Retry plus a route to replace the image. |
-| API quota error | Explain that the analysis service is temporarily unavailable due to usage limits. Do not imply user error; offer retry later and return home. |
-| Server error | Explain that SafeBite could not complete the analysis. Offer Retry and Replace Image/Back to Home. |
-| Unknown route | Explain that the page could not be found without blaming the user. Offer a clear return to Home. |
-| Unexpected app error | Explain that SafeBite could not render the page. Offer Retry and a return to Home; never expose a stack trace or raw error payload. |
+| State                | Required message/behavior                                                                                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Partial result       | Show only information returned, mark uncertainty/coverage clearly, and explain that missing fields are not known. Offer retry or continue with the partial result where appropriate. |
+| Unreadable label     | Explain that the image could not be read. Do not render invented ingredients or nutrition. Offer Replace Image and retry.                                                            |
+| Network error        | Explain that the connection failed, preserve the selected image when safe, and offer Retry plus a route to replace the image.                                                        |
+| API quota error      | Explain that the analysis service is temporarily unavailable due to usage limits. Do not imply user error; offer retry later and return home.                                        |
+| Server error         | Explain that SafeBite could not complete the analysis. Offer Retry and Replace Image/Back to Home.                                                                                   |
+| Unknown route        | Explain that the page could not be found without blaming the user. Offer a clear return to Home.                                                                                     |
+| Unexpected app error | Explain that SafeBite could not render the page. Offer Retry and a return to Home; never expose a stack trace or raw error payload.                                                  |
 
 The error state must be visually distinct through structure, icon, copy, and
 accessible labels; color alone is insufficient. Missing nutrition is not an
@@ -365,15 +395,15 @@ error by itself and uses `Not available` in the result table.
 
 ## Developer handoff
 
-| ID | Priority | Deliverable | Acceptance criteria | Owner |
-|---|---|---|---|---|
-| DS-01 | P0 | Implement Design System V1 tokens, type, spacing, radius, and components | Screens use approved tokens, responsive layout, Myanmar typography, and 44px touch targets | Junior developer |
-| DS-02 | P0 | Implement Preferences Setup and local persistence boundary | Preferences are editable, accessible, and persist locally without accounts | Junior developer |
-| DS-03 | P0 | Implement Home, Scanner Camera, and Preview flow | One image only; camera-first full-screen view with gallery fallback; supported formats are clear; three Home destinations; replace/analyze/back behavior matches this spec | Junior developer |
-| DS-04 | P0 | Implement Loading and Result states | Honest stage feedback; summary, original names, Myanmar explanations, matching, nutrition, and disclaimer render correctly | Junior developer |
-| DS-05 | P0 | Implement all incomplete/error states | Partial, unreadable, network, quota, and server states are distinct, safe, and recoverable | Junior developer |
-| DS-06 | P1 | Verify responsive and accessible behavior | 320/375/768/1024px checks pass; keyboard focus, live updates, contrast, and reduced motion are addressed | Junior developer |
-| DS-07 | P1 | Complete visual QA against approved documents | Screens match the design direction and this specification; issues are recorded for review | Product/design owner |
+| ID    | Priority | Deliverable                                                              | Acceptance criteria                                                                                                                                                        | Owner                |
+| ----- | -------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| DS-01 | P0       | Implement Design System V1 tokens, type, spacing, radius, and components | Screens use approved tokens, responsive layout, Myanmar typography, and 44px touch targets                                                                                 | Junior developer     |
+| DS-02 | P0       | Implement Preferences Setup and local persistence boundary               | Preferences are editable, accessible, and persist locally without accounts                                                                                                 | Junior developer     |
+| DS-03 | P0       | Implement Home, Scanner Camera, and Preview flow                         | One image only; camera-first full-screen view with gallery fallback; supported formats are clear; three Home destinations; replace/analyze/back behavior matches this spec | Junior developer     |
+| DS-04 | P0       | Implement Loading and Result states                                      | Honest stage feedback; summary, original names, Myanmar explanations, matching, nutrition, and disclaimer render correctly                                                 | Junior developer     |
+| DS-05 | P0       | Implement all incomplete/error states                                    | Partial, unreadable, network, quota, and server states are distinct, safe, and recoverable                                                                                 | Junior developer     |
+| DS-06 | P1       | Verify responsive and accessible behavior                                | 320/375/768/1024px checks pass; keyboard focus, live updates, contrast, and reduced motion are addressed                                                                   | Junior developer     |
+| DS-07 | P1       | Complete visual QA against approved documents                            | Screens match the design direction and this specification; issues are recorded for review                                                                                  | Product/design owner |
 
 The junior developer owns React/Tailwind implementation, routing, state,
 analysis services, responsive behavior, and testing. The product/design owner owns design
