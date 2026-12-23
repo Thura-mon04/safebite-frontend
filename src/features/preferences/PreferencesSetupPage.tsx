@@ -27,6 +27,7 @@ import {
 } from "../../lib/storage";
 import { parseDailyCalorieTarget } from "../../lib/nutrition";
 import { StickyActionBar } from "./components/StickyActionBar";
+import { SetupStepIndicator } from "./components/SetupStepIndicator";
 import { SuccessToast } from "./components/SuccessToast";
 import { SaveErrorAlert } from "./components/SaveErrorAlert";
 import { PreferencesHero } from "./components/PreferencesHero";
@@ -72,6 +73,10 @@ export const PreferencesSetupPage = () => {
     null,
   );
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
+  // First-run setup is a two-step flow (step 1 = required plan + target +
+  // reminders, step 2 = optional preference cards). Edit mode ignores this
+  // and keeps the single overview page.
+  const [setupStep, setSetupStep] = useState<1 | 2>(1);
   const [planSelectionError, setPlanSelectionError] = useState(false);
   const [shakePlanCards, setShakePlanCards] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
@@ -190,9 +195,18 @@ export const PreferencesSetupPage = () => {
     }
   };
 
-  const handleSkip = () => {
+  // Programmatic focus lands on the step heading so screen readers
+  // announce the new step; :focus-visible keeps the ring for keyboard users.
+  const focusStepHeading = (id: string) => {
+    window.requestAnimationFrame(() => {
+      document.getElementById(id)?.focus();
+    });
+  };
+
+  const handleContinue = () => {
     if (saveStatus === "saving") return;
-    if (!isEditMode && intakePlan === null) {
+    // Step 1 gates: the intake plan and calorie target stay required.
+    if (intakePlan === null) {
       requireIntakePlan();
       return;
     }
@@ -204,13 +218,20 @@ export const PreferencesSetupPage = () => {
       });
       return;
     }
-    if (!isEditMode) {
-      // First-run Skip completes onboarding with an empty draft.
-      writePreferencesRecord(createInitialState(), true);
-      saveCalorieTarget(null, intakePlan ?? "daily");
-      saveIntakePlan(intakePlan);
-    }
-    // Edit-mode Skip discards the draft without touching stored preferences.
+    setSetupStep(2);
+    focusStepHeading("preference-sections-title");
+  };
+
+  const handleBack = () => {
+    setSetupStep(1);
+    focusStepHeading("intake-plan-title");
+  };
+
+  const handleDiscard = () => {
+    if (saveStatus === "saving") return;
+    // Edit-mode only: first-run has no discard — setup completes through
+    // Save. It runs no validation, so an invalid draft can always be
+    // thrown away without touching stored preferences.
     navigate({ to: "/" });
   };
 
@@ -230,6 +251,10 @@ export const PreferencesSetupPage = () => {
       null)
     : null;
   const actionsLocked = saveStatus === "saving" || saveStatus === "success";
+  // First-run = step 1 (required) / step 2 (optional); edit mode shows
+  // everything on one page.
+  const showRequired = isEditMode || setupStep === 1;
+  const showOptional = isEditMode || setupStep === 2;
 
   return (
     <div className="min-h-dvh bg-paper text-text">
@@ -248,10 +273,17 @@ export const PreferencesSetupPage = () => {
           />
         </header>
 
-        <PreferencesHero isEditMode={isEditMode} />
+        {!isEditMode && (
+          <div className="mt-4">
+            <SetupStepIndicator step={setupStep} />
+          </div>
+        )}
 
+        {showRequired && <PreferencesHero isEditMode={isEditMode} />}
+
+        {showRequired && (
         <section aria-labelledby="intake-plan-title" className="mt-5">
-          <h2 id="intake-plan-title" className="text-[16px] leading-6 font-bold text-text">
+          <h2 id="intake-plan-title" tabIndex={-1} className="text-[16px] leading-6 font-bold text-text">
             ကယ်လိုရီမှတ်တမ်း ပုံစံ
           </h2>
           <div role="radiogroup" aria-required={!isEditMode} aria-invalid={planSelectionError} aria-labelledby="intake-plan-title" aria-describedby={planSelectionError ? "intake-plan-error" : undefined} className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -306,9 +338,11 @@ export const PreferencesSetupPage = () => {
             </p>
           )}
         </section>
+        )}
 
         {/* The daily calorie target leads the form: calorie calculation is the
             app's primary purpose and the preference groups support it. */}
+        {showRequired && (
         <section
           ref={calorieTargetSectionRef}
           aria-labelledby="daily-calorie-title"
@@ -353,12 +387,15 @@ export const PreferencesSetupPage = () => {
             )}
           </div>
         </section>
+        )}
 
-        <ReminderSettings key={reminderResetSignal} />
+        {showRequired && <ReminderSettings key={reminderResetSignal} />}
 
+        {showOptional && (
         <div className="mt-5">
           <ClearAllControl
             anythingSelected={anythingSelected}
+            allowClear={isEditMode}
             selectedCount={selectedCount}
             selectedSectionIds={selectedSectionIds}
             confirming={showClearConfirm}
@@ -367,19 +404,28 @@ export const PreferencesSetupPage = () => {
             onRequest={() => setShowClearConfirm(true)}
           />
         </div>
+        )}
 
-        {/* Four always-visible profile cards, fixed order */}
+        {/* Four always-visible profile cards, fixed order (edit mode keeps
+            the two summary chips; first-run step 2 drops them as redundant
+            with the tally + cards) */}
+        {showOptional && (
         <section aria-labelledby="preference-sections-title" className="mt-7">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h2
               id="preference-sections-title"
+              tabIndex={-1}
               className="text-[16px] leading-6 font-bold text-text"
             >
               ရွေးချယ်ရန်
             </h2>
           </div>
 
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          {isEditMode && (
+          <div
+            data-slot="preference-summary-chips"
+            className="mt-3 grid gap-2 sm:grid-cols-2"
+          >
             <div className="flex items-center gap-2.5 rounded-card border border-text/10 bg-surface px-3 py-2.5">
               <ShieldCheck aria-hidden="true" className={`size-4 shrink-0 ${allergyCount > 0 ? "text-primary" : "text-muted"}`} />
               <p className="min-w-0 text-[12px] leading-5">
@@ -399,6 +445,7 @@ export const PreferencesSetupPage = () => {
               </p>
             </div>
           </div>
+          )}
 
           <div className="mt-3 grid items-stretch gap-3 sm:grid-cols-2">
             {PREFERENCE_SECTIONS.map((section) => (
@@ -411,6 +458,7 @@ export const PreferencesSetupPage = () => {
             ))}
           </div>
         </section>
+        )}
 
       </main>
 
@@ -423,9 +471,12 @@ export const PreferencesSetupPage = () => {
         )}
         <StickyActionBar
           isEditMode={isEditMode}
+          step={setupStep}
           saving={saveStatus === "saving"}
           locked={actionsLocked}
-          onSkip={handleSkip}
+          onBack={handleBack}
+          onContinue={handleContinue}
+          onDiscard={handleDiscard}
           onSave={handleSave}
         />
       </div>

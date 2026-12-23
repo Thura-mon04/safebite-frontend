@@ -162,8 +162,8 @@ Implementation boundary:
 - Scan is a focused full-screen camera, matching the reference. It keeps a clear
   Back path and does not show the tab bar over the viewfinder.
 - Settings opens the existing preferences form. That form keeps its own sticky
-  Save/Skip actions, so the tab bar is not duplicated there. Save or skip returns
-  to Home.
+  actions, so the tab bar is not duplicated there. Saving (or discarding in
+  edit mode) returns to Home.
 - Review and Results keep their in-flow Back path and never show the tab bar.
 - The active side tab uses Text-colored text and a 6px Primary Green dot with
   `aria-current="page"`; inactive side tabs use muted text. The center action is

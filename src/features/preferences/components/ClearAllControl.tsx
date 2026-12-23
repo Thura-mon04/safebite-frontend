@@ -20,6 +20,9 @@ import {
 
 interface ClearAllControlProps {
   anythingSelected: boolean;
+  /** First-run onboarding hides the destructive action (nothing is stored
+   * yet); the tally still shows selection progress. */
+  allowClear: boolean;
   selectedCount: number;
   selectedSectionIds: SectionId[];
   confirming: boolean;
@@ -39,6 +42,7 @@ interface ClearAllControlProps {
  */
 export const ClearAllControl = ({
   anythingSelected,
+  allowClear,
   selectedCount,
   selectedSectionIds,
   confirming,
@@ -151,7 +155,7 @@ export const ClearAllControl = ({
           </span>
         </div>
 
-        {anythingSelected && (
+        {anythingSelected && allowClear && (
           <span
             aria-hidden="true"
             className="hidden h-8 shrink-0 border-l border-dashed border-text/15 sm:block"
@@ -159,25 +163,27 @@ export const ClearAllControl = ({
         )}
 
         {anythingSelected ? (
-          <Button
-            ref={triggerRef}
-            type="button"
-            variant="ghost"
-            onClick={handleRequest}
-            aria-label="SafeBite အတွင်းသိမ်းထားသမျှကို ဖျက်မည်"
-            title="SafeBite အတွင်းသိမ်းထားသမျှကို ဖျက်မည်"
-            className="min-h-11 whitespace-nowrap rounded-pill px-2 text-text/75 hover:bg-danger-surface hover:text-danger-text"
-          >
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-input border border-danger-border/70 bg-danger-surface text-danger-text"
+          allowClear ? (
+            <Button
+              ref={triggerRef}
+              type="button"
+              variant="ghost"
+              onClick={handleRequest}
+              aria-label="SafeBite အတွင်းသိမ်းထားသမျှကို ဖျက်မည်"
+              title="SafeBite အတွင်းသိမ်းထားသမျှကို ဖျက်မည်"
+              className="min-h-11 whitespace-nowrap rounded-pill px-2 text-text/75 hover:bg-danger-surface hover:text-danger-text"
             >
-              <DeletePreferencesIcon className="h-4.5 w-4.5" />
-            </span>
-            <span className="text-[12px] leading-4 font-semibold">
-              ဖျက်မည်
-            </span>
-          </Button>
+              <span
+                aria-hidden="true"
+                className="flex h-8 w-8 items-center justify-center rounded-input border border-danger-border/70 bg-danger-surface text-danger-text"
+              >
+                <DeletePreferencesIcon className="h-4.5 w-4.5" />
+              </span>
+              <span className="text-[12px] leading-4 font-semibold">
+                ဖျက်မည်
+              </span>
+            </Button>
+          ) : null
         ) : (
           <p className="shrink-0 whitespace-nowrap text-[12px] leading-4.5 font-semibold text-muted">
             မရွေးရသေးပါ
