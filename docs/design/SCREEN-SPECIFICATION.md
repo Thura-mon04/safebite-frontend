@@ -164,7 +164,8 @@ button. **Settings** opens the existing preferences form, which keeps its own
 sticky Save/Skip
 actions instead of stacking a second bottom bar. Review and Results never show
 the tab bar. Do not add History, Account, or Favorites destinations in MVP.
-Results also provides a Home icon in its existing footer. After confirming a
+Results also provides a Home icon in the sheet header, opposite the back
+control. After confirming a
 saved intake, Continue opens the personal progress view.
 
 ### Scanner Camera
@@ -268,8 +269,9 @@ the heading and explanation carry the meaning. Never expose raw stack traces.
 
 Present the step as the same animated full-height bottom sheet as Ingredient
 Review, rising over the label photo when the review sheet hands off. The step
-action row (**ပြန်ပြင်မည်**, **Scan အသစ်**) lives in the sheet footer, and both
-actions dismiss the sheet before navigating. Without a finished scan there is
+action row (**ပြန်ပြင်မည်**, **Scan အသစ်**) lives in the sheet footer as an
+equal pair, with the Home icon in the sheet header opposite the back control;
+both actions dismiss the sheet before navigating. Without a finished scan there is
 no sheet — Empty Results stays a full page.
 
 Start with one product header built from the single scan image, product name,

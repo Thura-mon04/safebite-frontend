@@ -2,6 +2,7 @@ import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { MotionConfig, motion, useReducedMotion } from "motion/react";
 import { BackIcon } from "@/components/icons/BackIcon";
+import { HomeIcon } from "@/components/icons/HomeIcon";
 import { Button } from "@/components/ui/button";
 
 type FlowSheetBackTo = "/scan" | "/review";
@@ -17,6 +18,12 @@ interface FlowSheetProps {
   footer?: ReactNode;
   /** Called when the header back control is activated. */
   onBack: () => void;
+  /**
+   * Optional header Home control (Results only), rendered opposite the back
+   * control so navigation stays in the header and the footer holds only the
+   * step's paired actions. Review leaves it unset.
+   */
+  onHome?: () => void;
   /**
    * While true the sheet slides down and `onExited` fires once the animation
    * finishes (immediately under reduced motion), so the caller can delay its
@@ -46,6 +53,7 @@ export const FlowSheet = ({
   previewUrl,
   footer,
   onBack,
+  onHome,
   exitRequested = false,
   onExited,
   children,
@@ -135,7 +143,7 @@ export const FlowSheet = ({
                     <BackIcon />
                   </Link>
                 </Button>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="text-[12px] leading-4.5 font-semibold text-text/60">
                     {eyebrow}
                   </p>
@@ -143,6 +151,18 @@ export const FlowSheet = ({
                     {title}
                   </h1>
                 </div>
+                {onHome && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    aria-label="ပင်မစာမျက်နှာသို့ သွားရန်"
+                    onClick={onHome}
+                    className="shrink-0 border-text/15 bg-surface text-text hover:bg-surface"
+                  >
+                    <HomeIcon />
+                  </Button>
+                )}
               </div>
             </header>
 
