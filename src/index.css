@@ -304,22 +304,7 @@
   }
 }
 
-@keyframes sb-personal-icon {
-  0%, 12%, 100% {
-    transform: rotate(0);
-    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35));
-  }
-  4%, 8% { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95)); }
-  2%, 6% { transform: rotate(-8deg); }
-  4%, 8% { transform: rotate(8deg); }
-  10% { transform: rotate(-4deg); }
-}
-
 @layer utilities {
-  .animate-personal-icon {
-    animation: sb-personal-icon 4s ease-in-out infinite;
-  }
-
   .animate-intake-plan-shake {
     animation: sb-intake-plan-shake 460ms ease-in-out;
   }

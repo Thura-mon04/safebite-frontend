@@ -124,9 +124,12 @@ take or choose one label photo, read the ingredients, and understand them in
 Myanmar. Keep the labels short. Follow it with the informational disclaimer as a
 quiet footnote, not a bordered card. Keep the page focused on a new scan; do not
 add scan history or account UI. Do not add nutrition scores, meal suggestions,
-or safety verdicts. Place a prominent personal icon and short label in a dark
-pill at the top right that toggles a separate intake progress view. Give the
-icon a subtle periodic vibration and glow, disabled for reduced motion. Its intake dashboard shows the selected Daily or
+or safety verdicts. Place a quiet icon-only control at the top right with no
+fill and no label: a History glyph in Text color toggles a separate intake
+progress view, and while that view is open the same control becomes an X glyph
+that returns Home. It uses the shared Button icon treatment at the utility
+radius with a 44px target, hover feedback, a visible Primary Green focus
+outline, and its Myanmar accessible name; it has no idle animation. Its intake dashboard shows the selected Daily or
 Weekly period, current total versus its goal, a labeled progress bar, and a
 concise history of confirmed entries in that period. Daily view groups entries
 by local date; Weekly view shows seven local dates and each day's confirmed
