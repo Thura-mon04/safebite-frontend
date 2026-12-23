@@ -1,10 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { UserRound } from "lucide-react";
+import { History, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 /**
  * Home header on the Pantry Paper canvas. The full SafeBite lockup is used as
  * one asset so the mark and wordmark keep their designed proportions. The
- * personal control opens the locally stored intake progress view.
+ * intake-history control is an icon-only ghost Button in Text color on Paper:
+ * the History glyph opens the locally stored intake progress view, and an X
+ * glyph returns from it, so the icon matches the action in both states with
+ * no fill, no label, and no layout shift between them.
  */
 export const TopBar = ({ showingProgress = false }: { showingProgress?: boolean }) => {
   return (
@@ -23,16 +27,25 @@ export const TopBar = ({ showingProgress = false }: { showingProgress?: boolean 
           className="h-10 w-auto sm:h-11"
         />
       </Link>
-      <Link
-        to="/"
-        search={showingProgress ? {} : { view: "progress" }}
-        aria-label={showingProgress ? "ပင်မစာမျက်နှာသို့ ပြန်သွားရန်" : "သင့်စားသုံးမှုမှတ်တမ်းကို ကြည့်ရန်"}
-        aria-current={showingProgress ? "page" : undefined}
-        className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-pill bg-text px-4 text-[13px] font-semibold text-white shadow-[0_6px_18px_-10px_rgba(38,51,44,0.55)] transition-colors hover:bg-text/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      <Button
+        asChild
+        variant="ghost"
+        size="icon"
+        className="text-text"
       >
-        <UserRound aria-hidden="true" className="size-5 shrink-0 animate-personal-icon motion-reduce:animate-none" strokeWidth={2.2} />
-        {!showingProgress && <span>မှတ်တမ်း</span>}
-      </Link>
+        <Link
+          to="/"
+          search={showingProgress ? {} : { view: "progress" }}
+          aria-label={showingProgress ? "ပင်မစာမျက်နှာသို့ ပြန်သွားရန်" : "သင့်စားသုံးမှုမှတ်တမ်းကို ကြည့်ရန်"}
+          aria-current={showingProgress ? "page" : undefined}
+        >
+          {showingProgress ? (
+            <X aria-hidden="true" className="size-5 shrink-0" />
+          ) : (
+            <History aria-hidden="true" className="size-5 shrink-0" />
+          )}
+        </Link>
+      </Button>
     </header>
   );
 };
