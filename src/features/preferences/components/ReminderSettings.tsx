@@ -72,7 +72,7 @@ const requestErrorMessage = (error: unknown, fallback: string): string => {
   return fallback;
 };
 
-/** Minimal notification entry with email OTP verification and separate reminder controls. */
+/** Notification entry with email and Telegram reminder controls. */
 export const ReminderSettings = () => {
   const [stored, setStored] = useState(() => readReminderSubscription());
   const [email, setEmail] = useState(() => readReminderSubscription()?.email ?? "");
@@ -271,6 +271,19 @@ export const ReminderSettings = () => {
       setOtpExpiresAt(null);
       setResendAvailableAt(null);
       setStep("manage");
+      try {
+        await updateCurrentReminderSubscription(stored.deviceToken, true);
+        const enabledStatus = await readCurrentReminderSubscription(stored.deviceToken);
+        const enabledStored = subscriptionFromStatus(nextStored, enabledStatus);
+        saveReminderSubscription(enabledStored);
+        setStatus(enabledStatus);
+        setStored(enabledStored);
+        if (!enabledStatus.enabled || enabledStatus.verification_status !== "verified") {
+          setError("သတိပေးချက် မဖွင့်နိုင်သေးပါ။ အခြေအနေကို စစ်ဆေးပြီး ထပ်စမ်းပါ။");
+        }
+      } catch {
+        setError("အီးမေးလ် အတည်ပြုပြီးပါပြီ။ သတိပေးချက်အခြေအနေကို စစ်ဆေးပြီး လိုအပ်ပါက ထပ်ဖွင့်ပါ။");
+      }
     } catch (caught) {
       setError(requestErrorMessage(caught, "အတည်ပြုမရပါ။ ထပ်စမ်းပါ။"));
     } finally {
@@ -374,6 +387,34 @@ export const ReminderSettings = () => {
     setRefreshVersion((version) => version + 1);
   };
 
+  const handleSwitchChannel = async () => {
+    if (!stored || isBusy) return;
+
+    const nextChannel = (status?.channel ?? stored.channel) === "telegram" ? "email" : "telegram";
+    setIsBusy(true);
+    setError("");
+    try {
+      await deleteCurrentReminderSubscription(stored.deviceToken);
+      if (!clearReminderSubscription()) {
+        setError("ဤစက်မှ မဖယ်ရှားနိုင်ပါ။ ထပ်စမ်းပါ။");
+        return;
+      }
+      setStored(null);
+      setStatus(null);
+      setEmail("");
+      setOtp("");
+      setTelegramUrl(null);
+      setOtpExpiresAt(null);
+      setResendAvailableAt(null);
+      setStep(nextChannel === "email" ? "email" : "channels");
+      if (nextChannel === "telegram") await handleStartTelegram();
+    } catch {
+      setError("နည်းလမ်း မပြောင်းနိုင်ပါ။ ထပ်စမ်းပါ။");
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
   return (
     <section className="mt-5">
       <button
@@ -386,7 +427,7 @@ export const ReminderSettings = () => {
         <span className="min-w-0 flex-1">
           <span className="block text-[14px] leading-6 font-semibold">နေ့စဉ် သတိပေးချက်</span>
           {verified && status?.enabled && (
-            <span className="block text-[12px] leading-5 text-text/80">ဖွင့်ထားသည်</span>
+            <span className="block text-[12px] leading-5 text-primary">ဖွင့်ထားသည်</span>
           )}
         </span>
         <span className="flex shrink-0 items-center gap-1 text-[13px] font-semibold text-primary">
@@ -536,7 +577,7 @@ export const ReminderSettings = () => {
               </DialogDescription>
               <div className="mt-4 rounded-input border border-border bg-subtle px-3 py-3">
                 <p className="break-all font-en text-[14px] font-semibold text-text">{(status?.channel ?? stored.channel) === "telegram" ? "Telegram" : stored.email}</p>
-                <p role="status" aria-live="polite" className="mt-1 text-[12px] leading-4 text-text/75">
+                <p role="status" aria-live="polite" className={`mt-1 text-[12px] leading-4 ${!isChecking && verified && status?.enabled ? "text-primary" : "text-text/75"}`}>
                   {isChecking
                     ? "စစ်ဆေးနေသည်…"
                     : pending
@@ -573,7 +614,7 @@ export const ReminderSettings = () => {
                   aria-pressed={status.enabled}
                   onClick={handleToggle}
                   disabled={isBusy}
-                  className="mt-4 w-full"
+                  className={`mt-4 w-full ${status.enabled ? "border-danger text-danger-text hover:bg-danger-surface" : ""}`}
                 >
                   {isBusy
                     ? "စောင့်ပါ…"
@@ -582,27 +623,38 @@ export const ReminderSettings = () => {
                       : "နေ့စဉ်သတိပေးချက် ဖွင့်မည်"}
                 </Button>
               )}
-              <div className="mt-3 flex items-center justify-between">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2">
                 <Button
                   type="button"
                   variant="ghost"
-                  onClick={handleRefreshStatus}
+                  onClick={handleSwitchChannel}
                   disabled={isBusy || isChecking}
-                  className="min-h-10 rounded-input px-2 text-[12px] text-muted"
+                  className="min-h-10 rounded-input px-2 text-[12px] text-primary"
                 >
-                  အခြေအနေ ပြန်စစ်မည်
+                  {(status?.channel ?? stored.channel) === "telegram" ? "Gmail သို့ပြောင်းမည်" : "Telegram သို့ပြောင်းမည်"}
                 </Button>
                 <Button
                   type="button"
                   variant="ghost"
                   onClick={handleDelete}
                   disabled={isBusy}
-                  className="min-h-10 rounded-input px-2 text-[12px] text-muted"
+                  className="min-h-10 rounded-input px-2 text-[12px] text-danger-text hover:bg-danger-surface"
                 >
                   ဖယ်ရှားမည်
                 </Button>
               </div>
-              <p className="mt-1 text-[12px] leading-5 text-text/75">နည်းလမ်းပြောင်းရန် လက်ရှိချိတ်ဆက်မှုကို ဖယ်ရှားပြီး ပြန်ရွေးပါ။</p>
+              <p className="mt-1 text-[12px] leading-5 text-text/75">နည်းလမ်းပြောင်းလျှင် လက်ရှိချိတ်ဆက်မှုကို ဖယ်ရှားပါမည်။</p>
+              {(pending && status?.channel === "telegram" || error || !status) && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleRefreshStatus}
+                  disabled={isBusy || isChecking}
+                  className="mt-1 min-h-10 rounded-input px-2 text-[12px] text-muted"
+                >
+                  အခြေအနေ ပြန်စစ်မည်
+                </Button>
+              )}
             </>
           )}
 
