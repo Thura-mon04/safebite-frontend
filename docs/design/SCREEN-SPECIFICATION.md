@@ -14,12 +14,16 @@ equivalent accessible controls. Explain that preferences are saved on this
 device with `localStorage`; no account is required. Continue/save must be clear,
 and the user can return to edit preferences. Do not present medical claims.
 
-In edit mode, place the required daily/weekly intake-plan choice under the
-hero, then the calorie target card before the selection tally and preference
-groups: calculating calories is the app's primary purpose and the preference
-groups support it. First-run splits the same content into two steps (see the
-first-run flow below): step 1 holds the hero, plan, calorie target, and
-reminder row; step 2 holds the tally and preference cards. The card is a
+In edit mode, order the page profile-first: a compact title (tape-style
+kicker and headline, no hero illustration), then the preference section whose
+header carries the inline tally, then the `စားသုံးမှတ်တမ်း` settings group
+with the required daily/weekly intake-plan choice and the calorie target card,
+the reminder row, and finally the clear-all row at the bottom: editing this
+profile is the screen's job, so it starts near the top while rarely-changed
+settings sit below it. First-run splits the same content into two steps (see
+the first-run flow below): step 1 holds the hero, plan, calorie target, and
+reminder row; step 2 holds the preference section (tally in the header plus
+cards). The card is a
 Surface card with the green calorie icon tile, a Myanmar-first title and help
 line, and one required numeric input labeled `သတ်မှတ်ချက် (kcal / day)` for
 Daily Intake or `သတ်မှတ်ချက် (kcal / week)` for Weekly Intake, with a quiet
@@ -72,15 +76,18 @@ behind secondary `နောက်သို့` (returns to step 1 with the draft
 primary `သိမ်းမည်`; nothing on step 2 is required, so the finish action
 never blocks. On each step change, move focus to the step heading
 (`intake-plan-title` / `preference-sections-title`) so assistive technology
-announces the new step. During first-run, hide the two summary chips and the
-clear-all action (the tally remains as step-2 progress); edit mode keeps
-them. Save persists the chosen period together with any optional dietary
+announces the new step. The two summary chips do not exist in any mode; the
+clear-all action is edit-mode-only (step 2 keeps the tally as progress in the
+section header). Save persists the chosen period together with any optional dietary
 preferences. Returning users can change the period in Settings without
 erasing their saved entries.
 
 Use the Pantry Paper canvas as a compact, friendly profile-card layout rather
-than a newspaper-style list. Keep the brand header, then a short hero with one
-tape-style kicker, a two-line Myanmar-first headline, and one instruction. The
+than a newspaper-style list. Keep the brand header; first-run step 1 then
+shows a short hero with one tape-style kicker, a two-line Myanmar-first
+headline, and one instruction, while edit mode replaces it with a compact
+title (same kicker and headline at page-title size, no instruction or
+illustration) so the profile starts near the top. The
 four fixed preference groups are always-visible Surface summary cards in a
 single column on mobile and a 2×2 grid from `sm` up. Each card has a custom
 pantry-sticker icon, the section title, a selection count, a short selected-name
@@ -98,18 +105,22 @@ editor's `ပြီးပါပြီ` action only closes the editor; the sticky
 action remains the only local-storage save. Changes update the draft immediately
 while the editor is open.
 
-Keep a compact selection-tally card above the cards in both empty and populated
-states. It shows the total selected count and, from `sm` up, four group-progress
-segments with a selected-group count; in edit mode it shows a clear-all
-action when something is selected, while first-run step 2 shows progress
-without it. Reserve its height so selecting the first preference never moves
-the cards. The tally uses the custom pantry basket and trash icons; the count,
-progress text, and visible `ဖျက်မည်` label carry the meaning. Clear-all
-confirmation is a centered Radix modal that explains it removes every SafeBite
+Keep the selection tally inline in the profile-section header (beside
+`ရွေးချယ်ရန်`) in both empty and populated states. It shows the
+preference-only total count — the same number as the per-card badges, so the
+tally always reconciles with the cards — and, from `sm` up, four
+group-progress segments with a selected-group count. The tally uses the
+custom pantry basket icon; the count text carries the meaning, and an empty
+tally reads `မရွေးရသေးပါ`. Reserve the header's height so selecting the
+first preference never moves the cards. The destructive clear-all action
+lives alone in a quiet bottom row at the end of edit mode (never in
+first-run, where nothing is stored yet): a danger-tinted trash tile, a short
+stored-on-this-device label, and the visible `ဖျက်မည်` action with its
+full Myanmar `aria-label`. Clear-all confirmation is a centered Radix modal that explains it removes every SafeBite
 item stored on this device, including preferences, both calorie targets, the
 selected plan, confirmed intake entries, and any reminder subscription. Require
 the exact text `delete`
-before enabling its destructive action. Selected chips use a Soft Green fill,
+before enabling its destructive action. Selected option chips use a Soft Green fill,
 Primary Green border, a check icon, and `aria-pressed`;
 color alone must never communicate selection. Keep the health disclaimer inside the Health
 Conditions editor and keep the sticky actions.
@@ -118,7 +129,8 @@ The sticky actions live in a step-aware Surface sheet with a rounded top edge
 and safe-area padding: first-run step 1 shows the single primary
 `ဆက်ရန်`; first-run step 2 shows secondary `နောက်သို့` beside primary
 `သိမ်းမည်`; edit mode shows the discard action (`ထွက်မည်`) beside
-`သိမ်းမည်`. Do not add the Home bottom navigation to this
+`သိမ်းမည်`, with Save disabled until the draft differs from what is
+stored (discard stays enabled as the exit affordance). Do not add the Home bottom navigation to this
 screen; the form's action bar is its only bottom action surface. All existing option
 labels, English secondary names, custom-entry behavior, local persistence, and
 medical-safety boundaries stay unchanged.

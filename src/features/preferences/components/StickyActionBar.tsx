@@ -6,6 +6,8 @@ interface StickyActionBarProps {
   step: 1 | 2;
   saving: boolean;
   locked: boolean;
+  /** Edit mode: Save stays disabled until the draft differs from storage. */
+  saveDisabled?: boolean;
   onBack?: () => void;
   onContinue?: () => void;
   onDiscard?: () => void;
@@ -18,7 +20,8 @@ interface StickyActionBarProps {
  *   plan + calorie target) — setup cannot be skipped.
  * - First-run step 2: နောက်သို့ (secondary, keeps the draft) beside
  *   သိမ်းမည် (primary) — nothing here is required, so no dead buttons.
- * - Edit mode: ထွက်မည် (discard) beside သိမ်းမည်.
+ * - Edit mode: ထွက်မည် (discard) beside သိမ်းမည်, with Save disabled until
+ *   the draft differs from what is stored (no-op saves are hidden).
  * A solid Surface sheet with a rounded top edge separates the actions
  * from the Paper page. Safe-area aware; content padding must account
  * for its height. All actions are locked while saving to prevent
@@ -29,6 +32,7 @@ export const StickyActionBar = ({
   step,
   saving,
   locked,
+  saveDisabled,
   onBack,
   onContinue,
   onDiscard,
@@ -46,7 +50,7 @@ export const StickyActionBar = ({
             variant="outline"
             onClick={onDiscard}
             disabled={locked}
-            aria-label="Discard changes and exit"
+            aria-label="ထွက်မည်"
             className="flex-1 border-text/15 bg-surface hover:bg-surface"
           >
             ထွက်မည်
@@ -77,7 +81,7 @@ export const StickyActionBar = ({
           <Button
             type="button"
             onClick={onSave}
-            disabled={locked}
+            disabled={locked || (saveDisabled ?? false)}
             aria-busy={saving}
             className="flex-1 shadow-none hover:translate-y-0 hover:bg-primary/90"
           >

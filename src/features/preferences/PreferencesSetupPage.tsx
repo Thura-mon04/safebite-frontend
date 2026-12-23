@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Check, ChevronRight, Flame, Leaf, ShieldCheck } from "lucide-react";
+import { Check, ChevronRight, Flame } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -10,13 +10,12 @@ import {
 import {
   createInitialState,
   getSectionSummary,
-  hasAnySelection,
   preferenceReducer,
+  type PreferencesState,
 } from "./preferencesState";
 import { savePreferences } from "./mockSavePreferences";
 import {
   clearSafeBiteData,
-  hasStoredSafeBiteData,
   readReminderSubscription,
   readCalorieTarget,
   readIntakePlan,
@@ -28,6 +27,7 @@ import {
 import { parseDailyCalorieTarget } from "../../lib/nutrition";
 import { StickyActionBar } from "./components/StickyActionBar";
 import { SetupStepIndicator } from "./components/SetupStepIndicator";
+import { SelectionTally } from "./components/SelectionTally";
 import { SuccessToast } from "./components/SuccessToast";
 import { SaveErrorAlert } from "./components/SaveErrorAlert";
 import { PreferencesHero } from "./components/PreferencesHero";
@@ -39,6 +39,17 @@ import { ReminderSettings } from "./components/ReminderSettings";
 import { deleteCurrentReminderSubscription } from "../../services/reminderService.http";
 
 const SAVE_SUCCESS_TOAST_MS = 1600;
+
+const sameList = (a: string[], b: string[]): boolean =>
+  a.length === b.length &&
+  [...a].sort().join("\u0000") === [...b].sort().join("\u0000");
+
+const isSamePreferences = (a: PreferencesState, b: PreferencesState): boolean =>
+  PREFERENCE_SECTIONS.every(
+    (section) =>
+      sameList(a[section.id].selected, b[section.id].selected) &&
+      sameList(a[section.id].custom, b[section.id].custom),
+  );
 
 type SaveStatus = "idle" | "saving" | "success" | "error";
 
@@ -64,6 +75,11 @@ export const PreferencesSetupPage = () => {
   const [calorieDraft, setCalorieDraft] = useState(() =>
     String(readCalorieTarget(intakePlan ?? "daily") ?? ""),
   );
+  // Mount-time baselines for the edit-mode dirty check: Save stays
+  // disabled until the draft differs from what is stored. Captured once
+  // as state (refs must not be read during render).
+  const [initialPlan] = useState(intakePlan);
+  const [initialCalorieDraft] = useState(calorieDraft);
   const calorieTarget = parseDailyCalorieTarget(calorieDraft);
   const calorieRequired = intakePlan !== null && calorieDraft.trim().length === 0;
   const calorieInvalid = calorieDraft.trim().length > 0 && calorieTarget === null;
@@ -235,14 +251,12 @@ export const PreferencesSetupPage = () => {
     navigate({ to: "/" });
   };
 
-  const anythingSelected = hasAnySelection(state) || calorieDraft.trim().length > 0 || intakePlan !== null || hasStoredSafeBiteData();
+  // Preference-only total so the tally always reconciles with the card
+  // badges (the calorie target is no longer counted as a selection).
   const selectedCount = PREFERENCE_SECTIONS.reduce(
     (total, section) => total + getSectionSummary(state, section.id).count,
-    calorieTarget === null ? 0 : 1,
+    0,
   );
-  const allergyCount = getSectionSummary(state, "allergies").count;
-  const eatingHabitCount = getSectionSummary(state, "restrictions").count
-    + getSectionSummary(state, "otherPreferences").count;
   const selectedSectionIds = PREFERENCE_SECTIONS.filter(
     (section) => !getSectionSummary(state, section.id).isEmpty,
   ).map((section) => section.id);
@@ -255,6 +269,13 @@ export const PreferencesSetupPage = () => {
   // everything on one page.
   const showRequired = isEditMode || setupStep === 1;
   const showOptional = isEditMode || setupStep === 2;
+  // Edit mode: Save stays disabled until the draft differs from storage.
+  const draftDirty =
+    intakePlan !== initialPlan ||
+    calorieDraft !== initialCalorieDraft ||
+    (initialRead.status === "ok" &&
+      !isSamePreferences(state, initialRead.record.preferences));
+  const saveDisabled = isEditMode && !draftDirty;
 
   return (
     <div className="min-h-dvh bg-paper text-text">
@@ -279,13 +300,79 @@ export const PreferencesSetupPage = () => {
           </div>
         )}
 
-        {showRequired && <PreferencesHero isEditMode={isEditMode} />}
+        {/* First-run keeps the welcome hero (step 1); edit mode gets a
+            compact title so the profile starts near the top. */}
+        {showRequired && !isEditMode && (
+          <PreferencesHero isEditMode={false} />
+        )}
+        {isEditMode && (
+          <section aria-labelledby="preferences-title" className="mt-7">
+            <p className="inline-flex -rotate-1 items-center gap-2 bg-food-accent px-3 py-1 text-[12px] leading-4.5 font-semibold text-text shadow-[0_2px_8px_rgba(38,51,44,0.14)]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-pill bg-text/70"
+              />
+              သင့် profile ကို ပြင်ဆင်ရန်
+            </p>
+            <h1
+              id="preferences-title"
+              className="mt-3 text-[22px] leading-7 font-bold text-text sm:text-[26px] sm:leading-8"
+            >
+              သင့်အတွက်{" "}
+              <span className="relative inline-block bg-food-accent/60 px-1">
+                အရေးကြီးတာကို
+              </span>{" "}
+              ရွေးပါ
+            </h1>
+          </section>
+        )}
 
+        {/* Profile section: primary content. First-run shows it on step 2;
+            edit mode puts it first so the profile starts near the top. */}
+        {showOptional && (
+        <section aria-labelledby="preference-sections-title" className="mt-7">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <h2
+              id="preference-sections-title"
+              tabIndex={-1}
+              className="text-[16px] leading-6 font-bold text-text"
+            >
+              ရွေးချယ်ရန်
+            </h2>
+            <SelectionTally
+              selectedCount={selectedCount}
+              selectedSectionIds={selectedSectionIds}
+            />
+          </div>
+
+          <div className="mt-3 grid items-stretch gap-3 sm:grid-cols-2">
+            {PREFERENCE_SECTIONS.map((section) => (
+              <PreferenceProfileCard
+                key={section.id}
+                section={section}
+                summary={getSectionSummary(state, section.id)}
+                onOpen={(trigger) => handleOpenSection(section.id, trigger)}
+              />
+            ))}
+          </div>
+        </section>
+        )}
+
+        {/* Intake settings group: plan + calorie target (required content
+            on first-run step 1; a secondary group in edit mode). */}
         {showRequired && (
-        <section aria-labelledby="intake-plan-title" className="mt-5">
-          <h2 id="intake-plan-title" tabIndex={-1} className="text-[16px] leading-6 font-bold text-text">
-            ကယ်လိုရီမှတ်တမ်း ပုံစံ
+        <section aria-labelledby="intake-settings-title" className="mt-7">
+          <h2
+            id="intake-settings-title"
+            className="text-[16px] leading-6 font-bold text-text"
+          >
+            စားသုံးမှတ်တမ်း
           </h2>
+
+          <section aria-labelledby="intake-plan-title" className="mt-3">
+          <h3 id="intake-plan-title" tabIndex={-1} className="text-[16px] leading-6 font-bold text-text">
+            ကယ်လိုရီမှတ်တမ်း ပုံစံ
+          </h3>
           <div role="radiogroup" aria-required={!isEditMode} aria-invalid={planSelectionError} aria-labelledby="intake-plan-title" aria-describedby={planSelectionError ? "intake-plan-error" : undefined} className="mt-3 grid gap-3 sm:grid-cols-2">
             {([
               { value: "daily", title: "နေ့စဉ် စားသုံးမှု", description: "ယနေ့ မှတ်တမ်းတင်ထားသော ကယ်လိုရီ" },
@@ -338,24 +425,22 @@ export const PreferencesSetupPage = () => {
             </p>
           )}
         </section>
-        )}
 
         {/* The daily calorie target leads the form: calorie calculation is the
             app's primary purpose and the preference groups support it. */}
-        {showRequired && (
         <section
           ref={calorieTargetSectionRef}
           aria-labelledby="daily-calorie-title"
-          className="mt-5 rounded-card border border-text/10 bg-surface p-4 sm:p-5"
+          className="mt-4 rounded-card border border-text/10 bg-surface p-4 sm:p-5"
         >
           <div className="flex items-start gap-3">
             <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-input border border-primary/15 bg-soft-green text-primary">
               <Flame className="size-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 id="daily-calorie-title" className="text-[16px] leading-6 font-bold text-text">
+              <h3 id="daily-calorie-title" className="text-[16px] leading-6 font-bold text-text">
                 {intakePlan === "weekly" ? "တစ်ပတ်တာ" : "တစ်နေ့တာ"} ကယ်လိုရီ သတ်မှတ်ချက်
-              </h2>
+              </h3>
               <p id="daily-calorie-help" className="mt-1 text-[13px] leading-5 text-text/80">
                 {intakePlan ? "သင်ရွေးချယ်ထားသော ပုံစံအတွက် ကယ်လိုရီသတ်မှတ်ချက်ကို ဖြည့်ပါ။" : "ကယ်လိုရီသတ်မှတ်ချက်ကို ရွေးချယ်နိုင်ပါသည်။"}
               </p>
@@ -387,77 +472,22 @@ export const PreferencesSetupPage = () => {
             )}
           </div>
         </section>
+        </section>
         )}
 
         {showRequired && <ReminderSettings key={reminderResetSignal} />}
 
-        {showOptional && (
-        <div className="mt-5">
+        {/* Clear-all lives in its own quiet destructive row at the bottom
+            (edit mode only — first-run has nothing stored yet). */}
+        {isEditMode && (
+        <div className="mt-7">
           <ClearAllControl
-            anythingSelected={anythingSelected}
-            allowClear={isEditMode}
-            selectedCount={selectedCount}
-            selectedSectionIds={selectedSectionIds}
             confirming={showClearConfirm}
             onConfirm={handleClearAll}
             onCancel={() => setShowClearConfirm(false)}
             onRequest={() => setShowClearConfirm(true)}
           />
         </div>
-        )}
-
-        {/* Four always-visible profile cards, fixed order (edit mode keeps
-            the two summary chips; first-run step 2 drops them as redundant
-            with the tally + cards) */}
-        {showOptional && (
-        <section aria-labelledby="preference-sections-title" className="mt-7">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <h2
-              id="preference-sections-title"
-              tabIndex={-1}
-              className="text-[16px] leading-6 font-bold text-text"
-            >
-              ရွေးချယ်ရန်
-            </h2>
-          </div>
-
-          {isEditMode && (
-          <div
-            data-slot="preference-summary-chips"
-            className="mt-3 grid gap-2 sm:grid-cols-2"
-          >
-            <div className="flex items-center gap-2.5 rounded-card border border-text/10 bg-surface px-3 py-2.5">
-              <ShieldCheck aria-hidden="true" className={`size-4 shrink-0 ${allergyCount > 0 ? "text-primary" : "text-muted"}`} />
-              <p className="min-w-0 text-[12px] leading-5">
-                <span className="font-semibold text-text">ဓာတ်မတည့်မှု</span>
-                <span className={`ml-2 ${allergyCount > 0 ? "text-primary" : "text-muted"}`}>
-                  {allergyCount > 0 ? `ဖြည့်ထားသည် (${allergyCount})` : "မဖြည့်ရသေးပါ"}
-                </span>
-              </p>
-            </div>
-            <div className="flex items-center gap-2.5 rounded-card border border-text/10 bg-surface px-3 py-2.5">
-              <Leaf aria-hidden="true" className={`size-4 shrink-0 ${eatingHabitCount > 0 ? "text-primary" : "text-muted"}`} />
-              <p className="min-w-0 text-[12px] leading-5">
-                <span className="font-semibold text-text">စားသောက်ပုံစံ</span>
-                <span className={`ml-2 ${eatingHabitCount > 0 ? "text-primary" : "text-muted"}`}>
-                  {eatingHabitCount > 0 ? `ဖြည့်ထားသည် (${eatingHabitCount})` : "မဖြည့်ရသေးပါ"}
-                </span>
-              </p>
-            </div>
-          </div>
-          )}
-
-          <div className="mt-3 grid items-stretch gap-3 sm:grid-cols-2">
-            {PREFERENCE_SECTIONS.map((section) => (
-              <PreferenceProfileCard
-                key={section.id}
-                section={section}
-                summary={getSectionSummary(state, section.id)}
-                onOpen={(trigger) => handleOpenSection(section.id, trigger)}
-              />
-            ))}
-          </div>
-        </section>
         )}
 
       </main>
@@ -474,6 +504,7 @@ export const PreferencesSetupPage = () => {
           step={setupStep}
           saving={saveStatus === "saving"}
           locked={actionsLocked}
+          saveDisabled={saveDisabled}
           onBack={handleBack}
           onContinue={handleContinue}
           onDiscard={handleDiscard}
