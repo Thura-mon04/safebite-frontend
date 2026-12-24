@@ -25,6 +25,10 @@ export interface LabelDetails {
   servingSize: string | null
   servingsPerContainer: string | null
   countryOfOrigin: string | null
+  expiryDateText: string | null
+  expiryDate: string | null
+  expiryStatus: 'expired' | 'not_expired' | 'unknown'
+  expiryAlert: string | null
   allergens: string[]
   additives: string[]
   nutrition: Partial<Record<keyof typeof NUTRITION_FIELDS, string | null>>

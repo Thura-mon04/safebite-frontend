@@ -31,6 +31,7 @@ import { MacroSummary } from "./components/MacroSummary";
 import { NutritionDetails } from "./components/NutritionDetails";
 import { PreferenceCheck } from "./components/PreferenceCheck";
 import { ResultHeader } from "./components/ResultHeader";
+import { ExpiryNotice } from "./components/ExpiryNotice";
 
 const CALORIE_BASIS_COPY: Record<CalorieBasis, string> = {
   serving: "တစ်ကြိမ်စာလျှင်",
@@ -262,13 +263,20 @@ export const ResultsPage = () => {
           servingsPerContainer={label?.servingsPerContainer}
         />
 
+        {label && <ExpiryNotice label={label} />}
+
         <AnalysisNotice
           fields={
             state.analysis?.coverage === "partial"
               ? (label?.unreadableFields ?? [])
               : []
           }
-          warnings={label?.warnings ?? []}
+          warnings={(label?.warnings ?? []).filter((warning) =>
+            label?.expiryStatus !== "expired" || (
+              warning.trim() !== "This product has expired. Do not consume it."
+              && warning.trim() !== label.expiryAlert?.trim()
+            ),
+          )}
         />
 
         {/* Calorie calculation is the step's primary purpose, so it leads

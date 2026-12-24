@@ -107,6 +107,12 @@ const readLabel = (
     servingSize: isText(data.serving_size) ? data.serving_size : null,
     servingsPerContainer: isText(data.servings_per_container) ? data.servings_per_container : null,
     countryOfOrigin: isText(data.country_of_origin) ? data.country_of_origin : null,
+    expiryDateText: isText(data.expiry_date_text) ? data.expiry_date_text : null,
+    expiryDate: isText(data.expiry_date) && /^\d{4}-\d{2}-\d{2}$/u.test(data.expiry_date)
+      ? data.expiry_date : null,
+    expiryStatus: data.expiry_status === 'expired' || data.expiry_status === 'not_expired'
+      ? data.expiry_status : 'unknown',
+    expiryAlert: isText(data.expiry_alert) ? data.expiry_alert : null,
     allergens: readTextList(data.allergens),
     additives: readTextList(data.additives),
     nutrition: Object.fromEntries(fields.map((field) => [
@@ -171,6 +177,8 @@ export const createHttpAnalysisService = (baseUrl: string): AnalysisService => (
     const label = readLabel(data, selectedAllergens, reviewedIngredients.map(({ originalValue }) => originalValue))
     const hasReadableFacts = reviewedIngredients.length > 0
       || [label.productName, label.brand, label.servingSize, label.servingsPerContainer, label.countryOfOrigin].some(isText)
+      || [label.expiryDateText, label.expiryDate].some(isText)
+      || label.expiryStatus !== 'unknown'
       || Object.values(label.nutrition).some(isText)
       || label.allergens.length > 0
       || label.additives.length > 0
