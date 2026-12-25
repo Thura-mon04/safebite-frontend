@@ -82,6 +82,7 @@ export const ReminderSettings = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<ReminderDialogStep>("channels");
   const [isBusy, setIsBusy] = useState(false);
+  const [isAutoEnabling, setIsAutoEnabling] = useState(false);
   const [error, setError] = useState("");
   const [otpExpiresAt, setOtpExpiresAt] = useState<number | null>(
     () => readReminderSubscription()?.otpExpiresAt ?? null,
@@ -115,28 +116,75 @@ export const ReminderSettings = () => {
     if (!deviceToken) return;
 
     let active = true;
-    void readCurrentReminderSubscription(deviceToken)
-      .then((nextStatus) => {
-        if (!active) return;
-        setStatus(nextStatus);
+    let checking = false;
+    const syncStatus = async () => {
+      if (checking) return;
+      checking = true;
+      try {
+        const nextStatus = await readCurrentReminderSubscription(deviceToken);
         const current = readReminderSubscription();
-        if (current?.deviceToken === deviceToken) {
-          const nextStored = subscriptionFromStatus(current, nextStatus);
-          saveReminderSubscription(nextStored);
-          setStored(nextStored);
+        if (!active || current?.deviceToken !== deviceToken) return;
+        // A response started before OTP confirmation must not undo verification.
+        if (current.verificationStatus === "verified" && nextStatus.verification_status === "pending") return;
+
+        const shouldEnable = current.channel === "telegram" &&
+          current.verificationStatus === "pending" && nextStatus.verification_status === "verified";
+        const nextStored = subscriptionFromStatus(current, nextStatus);
+        saveReminderSubscription(nextStored);
+        setStored(nextStored);
+        setStatus(nextStatus);
+
+        if (shouldEnable && !nextStatus.enabled) {
+          setIsAutoEnabling(true);
+          try {
+            await updateCurrentReminderSubscription(deviceToken, true);
+            const enabledStatus = await readCurrentReminderSubscription(deviceToken);
+            const latest = readReminderSubscription();
+            if (!active || latest?.deviceToken !== deviceToken) return;
+            const enabledStored = subscriptionFromStatus(latest, enabledStatus);
+            saveReminderSubscription(enabledStored);
+            setStored(enabledStored);
+            setStatus(enabledStatus);
+            if (!enabledStatus.enabled || enabledStatus.verification_status !== "verified") {
+              setError("သတိပေးချက် မဖွင့်နိုင်သေးပါ။ အခြေအနေကို စစ်ဆေးပြီး ထပ်စမ်းပါ။");
+            } else {
+              setError("");
+            }
+          } catch {
+            if (active) setError("Telegram ချိတ်ဆက်ပြီးပါပြီ။ သတိပေးချက်ကို ဖွင့်ရန် ထပ်စမ်းပါ။");
+          } finally {
+            if (active) setIsAutoEnabling(false);
+          }
         }
-      })
-      .catch(() => {
+      } catch {
         if (active) setError("အခြေအနေ မရနိုင်ပါ။ ထပ်စမ်းပါ။");
-      });
+      } finally {
+        checking = false;
+      }
+    };
+    const checkPendingTelegram = () => {
+      const current = readReminderSubscription();
+      if (document.visibilityState === "visible" && current?.deviceToken === deviceToken &&
+        current.channel === "telegram" && current.verificationStatus === "pending") {
+        void syncStatus();
+      }
+    };
+
+    void syncStatus();
+    const interval = window.setInterval(checkPendingTelegram, 4000);
+    document.addEventListener("visibilitychange", checkPendingTelegram);
+    window.addEventListener("focus", checkPendingTelegram);
 
     return () => {
       active = false;
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", checkPendingTelegram);
+      window.removeEventListener("focus", checkPendingTelegram);
     };
   }, [deviceToken, refreshVersion]);
 
   const openSettings = () => {
-    setError("");
+    if (!stored || status?.verification_status !== "verified" || status.enabled) setError("");
     setStep(stored ? "manage" : "channels");
     if (stored && status === null) {
       setRefreshVersion((version) => version + 1);
@@ -332,7 +380,7 @@ export const ReminderSettings = () => {
   };
 
   const handleToggle = async () => {
-    if (!stored || !status || !verified || isBusy) return;
+    if (!stored || !status || !verified || isBusy || isAutoEnabling) return;
 
     setIsBusy(true);
     setError("");
@@ -354,7 +402,7 @@ export const ReminderSettings = () => {
   };
 
   const handleDelete = async () => {
-    if (!stored || isBusy) return;
+    if (!stored || isBusy || isAutoEnabling) return;
 
     setIsBusy(true);
     setError("");
@@ -388,7 +436,7 @@ export const ReminderSettings = () => {
   };
 
   const handleSwitchChannel = async () => {
-    if (!stored || isBusy) return;
+    if (!stored || isBusy || isAutoEnabling) return;
 
     const nextChannel = (status?.channel ?? stored.channel) === "telegram" ? "email" : "telegram";
     setIsBusy(true);
@@ -573,12 +621,14 @@ export const ReminderSettings = () => {
             <>
               <DialogTitle>နေ့စဉ် သတိပေးချက်</DialogTitle>
               <DialogDescription className="sr-only">
-                ချိတ်ဆက်ပြီးနောက် နေ့စဉ်သတိပေးချက်ကို ဖွင့်နိုင်သည်။
+                ချိတ်ဆက်မှု အတည်ပြုပြီးနောက် နေ့စဉ်သတိပေးချက်ကို အလိုအလျောက် ဖွင့်ပါမည်။
               </DialogDescription>
               <div className="mt-4 rounded-input border border-border bg-subtle px-3 py-3">
                 <p className="break-all font-en text-[14px] font-semibold text-text">{(status?.channel ?? stored.channel) === "telegram" ? "Telegram" : stored.email}</p>
                 <p role="status" aria-live="polite" className={`mt-1 text-[12px] leading-4 ${!isChecking && verified && status?.enabled ? "text-primary" : "text-text/75"}`}>
-                  {isChecking
+                  {isAutoEnabling
+                    ? "သတိပေးချက် ဖွင့်နေသည်…"
+                    : isChecking
                     ? "စစ်ဆေးနေသည်…"
                     : pending
                       ? status?.channel === "telegram" ? "Telegram ချိတ်ဆက်ရန် လိုအပ်သည်" : "အီးမေးလ်အတည်ပြုရန် လိုအပ်သည်"
@@ -596,7 +646,7 @@ export const ReminderSettings = () => {
               )}
               {pending && status?.channel === "telegram" && (
                 <div className="mt-4 space-y-3">
-                  <p className="text-[13px] leading-5 text-text/80">Telegram တွင် Start ကိုနှိပ်ပြီး ဤနေရာသို့ ပြန်လာကာ အခြေအနေ ပြန်စစ်ပါ။</p>
+                  <p className="text-[13px] leading-5 text-text/80">Telegram တွင် Start ကိုနှိပ်ပြီး ဤနေရာသို့ ပြန်လာပါ။ ချိတ်ဆက်ပြီးလျှင် သတိပေးချက် အလိုအလျောက် ဖွင့်ပါမည်။</p>
                   {telegramUrl ? (
                     <Button asChild className="w-full">
                       <a href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram ဖွင့်မည်</a>
@@ -613,10 +663,10 @@ export const ReminderSettings = () => {
                   variant={status.enabled ? "outline" : "default"}
                   aria-pressed={status.enabled}
                   onClick={handleToggle}
-                  disabled={isBusy}
+                  disabled={isBusy || isAutoEnabling}
                   className={`mt-4 w-full ${status.enabled ? "border-danger text-danger-text hover:bg-danger-surface" : ""}`}
                 >
-                  {isBusy
+                  {isBusy || isAutoEnabling
                     ? "စောင့်ပါ…"
                     : status.enabled
                       ? "သတိပေးချက် ပိတ်မည်"
@@ -628,7 +678,7 @@ export const ReminderSettings = () => {
                   type="button"
                   variant="ghost"
                   onClick={handleSwitchChannel}
-                  disabled={isBusy || isChecking}
+                  disabled={isBusy || isAutoEnabling || isChecking}
                   className="min-h-10 rounded-input px-2 text-[12px] text-primary"
                 >
                   {(status?.channel ?? stored.channel) === "telegram" ? "Gmail သို့ပြောင်းမည်" : "Telegram သို့ပြောင်းမည်"}
@@ -637,7 +687,7 @@ export const ReminderSettings = () => {
                   type="button"
                   variant="ghost"
                   onClick={handleDelete}
-                  disabled={isBusy}
+                  disabled={isBusy || isAutoEnabling}
                   className="min-h-10 rounded-input px-2 text-[12px] text-danger-text hover:bg-danger-surface"
                 >
                   ဖယ်ရှားမည်
@@ -649,7 +699,7 @@ export const ReminderSettings = () => {
                   type="button"
                   variant="ghost"
                   onClick={handleRefreshStatus}
-                  disabled={isBusy || isChecking}
+                  disabled={isBusy || isAutoEnabling || isChecking}
                   className="mt-1 min-h-10 rounded-input px-2 text-[12px] text-muted"
                 >
                   အခြေအနေ ပြန်စစ်မည်
