@@ -272,7 +272,7 @@ export const ResultsPage = () => {
               onClick={confirmResults}
               className="flex-1 items-center justify-center text-center leading-6"
             >
-              {canSaveCalories && !alreadySaved ? "အတည်ပြုမည်" : "မှတ်တမ်းကြည့်မည်"}
+              {canSaveCalories && !alreadySaved ? "ကယ်လိုရီမှတ်တမ်းတင်မည်" : "မှတ်တမ်းကြည့်မည်"}
             </Button>
           </div>
         </div>
