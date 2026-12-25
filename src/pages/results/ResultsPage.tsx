@@ -202,9 +202,9 @@ export const ResultsPage = () => {
   const dismissTo = (to: "/scan" | "/review") =>
     requestExit(() => navigate({ to }));
 
-  const leaveResults = (showProgress: boolean) => requestExit(() => {
+  const leaveResults = () => requestExit(() => {
     resetScan();
-    void navigate({ to: "/", search: showProgress ? { view: "progress" } : {} });
+    void navigate({ to: "/", search: {} });
   });
 
   if (!state.file || state.status !== "results") return <EmptyResults />;
@@ -217,7 +217,7 @@ export const ResultsPage = () => {
       backLabel="ပြန်စစ်စာမျက်နှာသို့ ပြန်သွားရန်"
       previewUrl={state.previewUrl}
       onBack={() => dismissTo("/review")}
-      onHome={() => leaveResults(false)}
+      onHome={leaveResults}
       exitRequested={exitRequested}
       onExited={handleExited}
       footer={
@@ -370,9 +370,7 @@ export const ResultsPage = () => {
         scanId={state.scanId}
         calories={declaredCalories.value}
         declaredBasis={declaredCalories.basis}
-        target={calorieTarget}
         foodName={label?.productName ?? label?.brand ?? null}
-        onContinue={() => leaveResults(true)}
       />
     )}
     </>
