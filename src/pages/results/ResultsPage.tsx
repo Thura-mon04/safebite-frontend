@@ -9,7 +9,8 @@ import {
   parseServingsPerContainer,
   type CalorieBasis,
 } from "@/lib/nutrition";
-import { readCalorieTarget, readIntakePlan, type IntakePlan } from "@/lib/storage";
+import { hasIntakeEntry, localDay, readCalorieTarget, readIntakePlan, readReminderSubscription, saveIntakeEntry, type IntakePlan } from "@/lib/storage";
+import { recordReminderIntakeActivity } from "@/services/reminderService.http";
 import type { LabelDetails } from "@/services/analysisService.interface";
 import { motion } from "motion/react";
 import { PAGE_METADATA, usePageMetadata } from "@/lib/pageMetadata";
@@ -26,7 +27,6 @@ import { AnalysisNotice } from "../../features/scan/components/AnalysisNotice";
 import { IngredientStatusSummary } from "../../features/scan/components/IngredientStatusSummary";
 import { EmptyResults } from "./components/EmptyResults";
 import { LabelFacts } from "./components/LabelFacts";
-import { IntakeConfirmationDialog } from "./components/IntakeConfirmationDialog";
 import { MacroSummary } from "./components/MacroSummary";
 import { NutritionDetails } from "./components/NutritionDetails";
 import { PreferenceCheck } from "./components/PreferenceCheck";
@@ -197,6 +197,7 @@ export const ResultsPage = () => {
   const declaredCalories = getCalorieSummary(label?.nutrition).parsed;
   const [intakePlan] = useState(readIntakePlan);
   const [calorieTarget] = useState(() => readCalorieTarget(intakePlan ?? "daily"));
+  const [intakeError, setIntakeError] = useState("");
   const { exitRequested, requestExit, handleExited } = useSheetExit();
 
   const dismissTo = (to: "/scan" | "/review") =>
@@ -206,6 +207,32 @@ export const ResultsPage = () => {
     resetScan();
     void navigate({ to: "/", search: {} });
   });
+
+  const alreadySaved = state.scanId ? hasIntakeEntry(state.scanId) : false;
+  const canSaveCalories = Boolean(state.scanId && declaredCalories);
+  const confirmResults = () => {
+    if (state.scanId && declaredCalories) {
+      const foodName = label?.productName ?? label?.brand;
+      const result = saveIntakeEntry({
+        scanId: state.scanId,
+        day: localDay(new Date()),
+        calories: declaredCalories.value,
+        ...(foodName ? { foodName } : {}),
+      });
+      if (result === "unavailable") {
+        setIntakeError("ဤစက်တွင် မှတ်တမ်း မသိမ်းနိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။");
+        return;
+      }
+      if (result === "saved") {
+        const reminder = readReminderSubscription();
+        if (reminder) void recordReminderIntakeActivity(reminder.deviceToken).catch(() => undefined);
+      }
+    }
+    requestExit(() => {
+      resetScan();
+      void navigate({ to: "/", search: { view: "progress" } });
+    });
+  };
 
   if (!state.file || state.status !== "results") return <EmptyResults />;
 
@@ -221,31 +248,33 @@ export const ResultsPage = () => {
       exitRequested={exitRequested}
       onExited={handleExited}
       footer={
-        <div className="flex gap-3">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => dismissTo("/review")}
-            className="min-h-12 flex-1 items-center justify-center border-text/15 bg-surface text-center leading-6"
-          >
-            ပြန်ပြင်မည်
-          </Button>
-          <Button
-            type="button"
-            size="lg"
-            onClick={() =>
-              // The scan is only cleared once the sheet has finished sliding
-              // away, so the label photo stays on the backdrop throughout the
-              // dismissal.
-              requestExit(() => {
-                resetScan();
-                navigate({ to: "/scan" });
-              })
-            }
-            className="flex-1 items-center justify-center text-center leading-6"
-          >
-            Scan အသစ်
-          </Button>
+        <div className="space-y-3">
+          <p className="text-[13px] leading-5 text-text/80">
+            {alreadySaved
+              ? "ဤကယ်လိုရီပမာဏကို မှတ်တမ်းတင်ပြီးပါပြီ။"
+              : canSaveCalories && declaredCalories
+                ? `အတည်ပြုပါက ${formatCalories(declaredCalories.value)} kcal${declaredCalories.basis ? ` (${CALORIE_BASIS_COPY[declaredCalories.basis]})` : " (Label ပါ ကယ်လိုရီအခြေခံ မသိရှိပါ)"} ကို သင့်ကယ်လိုရီမှတ်တမ်းတွင် ထည့်ပါမည်။ သင်အမှန်တကယ် စားသုံးခဲ့သော ပမာဏနှင့် ကိုက်ညီကြောင်း Label တွင် စစ်ဆေးပါ။`
+                : "Label ပါ ကယ်လိုရီပမာဏ မရရှိသဖြင့် ကယ်လိုရီမှတ်တမ်းတွင် မထည့်နိုင်ပါ။"}
+          </p>
+          {intakeError && <p role="alert" className="text-[13px] text-danger-text">{intakeError}</p>}
+          <div className="flex gap-3">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => dismissTo("/review")}
+              className="min-h-12 flex-1 items-center justify-center border-text/15 bg-surface text-center leading-6"
+            >
+              ပြန်ပြင်မည်
+            </Button>
+            <Button
+              type="button"
+              size="lg"
+              onClick={confirmResults}
+              className="flex-1 items-center justify-center text-center leading-6"
+            >
+              {canSaveCalories && !alreadySaved ? "အတည်ပြုမည်" : "မှတ်တမ်းကြည့်မည်"}
+            </Button>
+          </div>
         </div>
       }
     >
@@ -365,14 +394,6 @@ export const ResultsPage = () => {
         <LabelFacts label={label} />
       </motion.div>
     </FlowSheet>
-    {state.scanId && declaredCalories && (
-      <IntakeConfirmationDialog
-        scanId={state.scanId}
-        calories={declaredCalories.value}
-        declaredBasis={declaredCalories.basis}
-        foodName={label?.productName ?? label?.brand ?? null}
-      />
-    )}
     </>
   );
 };
