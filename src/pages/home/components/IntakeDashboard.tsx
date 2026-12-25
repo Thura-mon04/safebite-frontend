@@ -1,8 +1,6 @@
 import { useReducer } from "react";
 import type { ReactNode } from "react";
 import { Leaf, PartyPopper, ShieldCheck, Sparkles } from "lucide-react";
-import { Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
 import { getSectionSummary } from "@/features/preferences/preferencesState";
 import type { PreferencesState } from "@/features/preferences/preferencesState";
 import { getIntakeEntries, getIntakeForDays, getRecentLocalDays, type IntakePlan } from "@/lib/storage";
@@ -155,9 +153,6 @@ export const IntakeDashboard = ({ plan, target, preferences }: IntakeDashboardPr
           <PreferenceNames title="ဓာတ်မတည့်မှု" names={allergies} icon={<ShieldCheck className="size-4" />} />
           <PreferenceNames title="စားသောက်ပုံစံ" names={habits} icon={<Leaf className="size-4" />} />
         </div>
-        <Button asChild size="lg" className="mt-5 w-full">
-          <Link to="/scan">Scan မယ်</Link>
-        </Button>
       </div>
     </section>
   );
