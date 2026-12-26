@@ -9,7 +9,7 @@ import {
   parseServingsPerContainer,
   type CalorieBasis,
 } from "@/lib/nutrition";
-import { hasIntakeEntry, localDay, readCalorieTarget, readIntakePlan, readReminderSubscription, saveIntakeEntry, type IntakePlan } from "@/lib/storage";
+import { hasIntakeEntry, localDay, readCalorieTarget, readFirstScanFeedback, readIntakePlan, readReminderSubscription, saveFirstScanFeedback, saveIntakeEntry, type IntakePlan } from "@/lib/storage";
 import { recordReminderIntakeActivity } from "@/services/reminderService.http";
 import type { LabelDetails } from "@/services/analysisService.interface";
 import { motion } from "motion/react";
@@ -228,6 +228,7 @@ export const ResultsPage = () => {
         if (reminder) void recordReminderIntakeActivity(reminder.deviceToken).catch(() => undefined);
       }
     }
+    if (readFirstScanFeedback() === "eligible") saveFirstScanFeedback("ready");
     requestExit(() => {
       resetScan();
       void navigate({ to: "/", search: { view: "progress" } });

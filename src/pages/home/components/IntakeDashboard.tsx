@@ -5,6 +5,7 @@ import { getSectionSummary } from "@/features/preferences/preferencesState";
 import type { PreferencesState } from "@/features/preferences/preferencesState";
 import { getIntakeEntries, getIntakeForDays, getRecentLocalDays, type IntakePlan } from "@/lib/storage";
 import { ManualIntakeDialog } from "./ManualIntakeDialog";
+import { FirstScanFeedbackPrompt } from "./FirstScanFeedbackPrompt";
 
 interface IntakeDashboardProps {
   plan: IntakePlan | null;
@@ -96,6 +97,8 @@ export const IntakeDashboard = ({ plan, target, preferences }: IntakeDashboardPr
             {target !== null && (
               <div className="mt-3">
                 <div
+                  id="intake-calorie-progress"
+                  tabIndex={-1}
                   role="progressbar"
                   aria-label={plan === "weekly" ? "အပတ်စဉ် ကယ်လိုရီတိုးတက်မှု" : "ယနေ့ ကယ်လိုရီတိုးတက်မှု"}
                   aria-valuemin={0}
@@ -113,6 +116,7 @@ export const IntakeDashboard = ({ plan, target, preferences }: IntakeDashboardPr
                   />
                 </div>
                 <p className="mt-1 text-right font-en text-[11px] tabular-nums text-text/75">{progress ?? 0}%</p>
+                <FirstScanFeedbackPrompt />
               </div>
             )}
             {goalReached && (

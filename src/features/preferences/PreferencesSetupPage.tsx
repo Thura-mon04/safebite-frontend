@@ -22,6 +22,7 @@ import {
   readPreferencesRecord,
   saveCalorieTarget,
   saveIntakePlan,
+  saveFirstScanFeedback,
   writePreferencesRecord,
 } from "../../lib/storage";
 import { parseDailyCalorieTarget } from "../../lib/nutrition";
@@ -36,6 +37,7 @@ import { PreferenceEditorDialog } from "./components/PreferenceEditorDialog";
 import { PreferenceProfileCard } from "./components/PreferenceProfileCard";
 import { PAGE_METADATA, usePageMetadata } from "../../lib/pageMetadata";
 import { ReminderSettings } from "./components/ReminderSettings";
+import { FeedbackForm } from "./components/FeedbackForm";
 import { deleteCurrentReminderSubscription } from "../../services/reminderService.http";
 
 const SAVE_SUCCESS_TOAST_MS = 1600;
@@ -191,6 +193,9 @@ export const PreferencesSetupPage = () => {
       // Persist the draft and completion together only after the mock save
       // succeeds. The storage wrapper keeps a session fallback on I/O errors.
       writePreferencesRecord(state, true);
+      if (!isEditMode && initialRead.status === "missing") {
+        saveFirstScanFeedback("eligible");
+      }
       saveCalorieTarget(calorieTarget, intakePlan ?? "daily");
       if (intakePlan === null) {
         saveCalorieTarget(null, "daily");
@@ -476,6 +481,7 @@ export const PreferencesSetupPage = () => {
         )}
 
         {showRequired && <ReminderSettings key={reminderResetSignal} />}
+        <FeedbackForm />
 
         {/* Clear-all lives in its own quiet destructive row at the bottom
             (edit mode only — first-run has nothing stored yet). */}

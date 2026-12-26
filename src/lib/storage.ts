@@ -274,6 +274,31 @@ export const saveDailyCalorieTarget = (value: number | null): void => saveCalori
 const INTAKE_STORAGE_KEY = 'safebite.dailyIntake'
 const INTAKE_SCHEMA_VERSION = 1
 const INTAKE_PLAN_KEY = 'safebite.intakePlan'
+const FIRST_SCAN_FEEDBACK_KEY = 'safebite.firstScanFeedback'
+type FirstScanFeedbackState = 'eligible' | 'ready' | 'shown'
+let firstScanFeedbackFallback: FirstScanFeedbackState | null = null
+
+export const readFirstScanFeedback = (): FirstScanFeedbackState | null => {
+  if (firstScanFeedbackFallback !== null) return firstScanFeedbackFallback
+  if (typeof window === 'undefined') return null
+  try {
+    const value = window.localStorage.getItem(FIRST_SCAN_FEEDBACK_KEY)
+    return value === 'eligible' || value === 'ready' || value === 'shown' ? value : null
+  } catch {
+    return null
+  }
+}
+
+export const saveFirstScanFeedback = (value: FirstScanFeedbackState): void => {
+  firstScanFeedbackFallback = value
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(FIRST_SCAN_FEEDBACK_KEY, value)
+    firstScanFeedbackFallback = null
+  } catch {
+    // Keep the one-time state for this session if storage is unavailable.
+  }
+}
 
 export type IntakePlan = 'daily' | 'weekly'
 
@@ -458,11 +483,12 @@ const SAFE_BITE_STORAGE_KEYS = [
   INTAKE_PLAN_KEY,
   INTAKE_STORAGE_KEY,
   REMINDER_SUBSCRIPTION_KEY,
+  FIRST_SCAN_FEEDBACK_KEY,
 ] as const
 
 /** True when any SafeBite-owned browser data exists on this device. */
 export const hasStoredSafeBiteData = (): boolean => {
-  if (sessionRecord !== null || calorieSessionFallback.daily !== undefined || calorieSessionFallback.weekly !== undefined) return true
+  if (sessionRecord !== null || calorieSessionFallback.daily !== undefined || calorieSessionFallback.weekly !== undefined || firstScanFeedbackFallback !== null) return true
   if (typeof window === 'undefined') return false
   try {
     return SAFE_BITE_STORAGE_KEYS.some((key) => window.localStorage.getItem(key) !== null)
@@ -480,6 +506,7 @@ export const clearSafeBiteData = (): boolean => {
     useSessionFallback = false
     calorieSessionFallback.daily = undefined
     calorieSessionFallback.weekly = undefined
+    firstScanFeedbackFallback = null
     return true
   } catch {
     return false
