@@ -63,7 +63,7 @@ export const IntakeDashboard = ({ plan, target, preferences }: IntakeDashboardPr
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[11px] font-bold tracking-[0.12em] text-primary">သင့်စားသုံးမှုမှတ်တမ်း</p>
-            <h2 id="intake-dashboard-title" className="mt-1 text-[20px] leading-7 font-bold text-text">
+            <h2 id="intake-dashboard-title" tabIndex={-1} className="mt-1 text-[20px] leading-7 font-bold text-text">
               {plan === "weekly" ? "အပတ်စဉ် ကယ်လိုရီမှတ်တမ်း" : plan === "daily" ? "ယနေ့ ကယ်လိုရီမှတ်တမ်း" : "သင့်ကယ်လိုရီမှတ်တမ်းကို စတင်ပါ"}
             </h2>
           </div>
@@ -116,7 +116,6 @@ export const IntakeDashboard = ({ plan, target, preferences }: IntakeDashboardPr
                   />
                 </div>
                 <p className="mt-1 text-right font-en text-[11px] tabular-nums text-text/75">{progress ?? 0}%</p>
-                <FirstScanFeedbackPrompt />
               </div>
             )}
             {goalReached && (
@@ -157,6 +156,7 @@ export const IntakeDashboard = ({ plan, target, preferences }: IntakeDashboardPr
           <PreferenceNames title="ဓာတ်မတည့်မှု" names={allergies} icon={<ShieldCheck className="size-4" />} />
           <PreferenceNames title="စားသောက်ပုံစံ" names={habits} icon={<Leaf className="size-4" />} />
         </div>
+        <FirstScanFeedbackPrompt />
       </div>
     </section>
   );

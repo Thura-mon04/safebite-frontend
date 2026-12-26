@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { LoaderCircle, MessageSquareText } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,6 +10,7 @@ import { FeedbackApiError, submitFeedback, type FeedbackField, type FeedbackFiel
 
 export const FeedbackForm = ({ automatic = false, onAutomaticClose }: { automatic?: boolean; onAutomaticClose?: () => void }) => {
   const [open, setOpen] = useState(automatic);
+  const [showInvitation, setShowInvitation] = useState(automatic);
   const [message, setMessage] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -78,12 +79,22 @@ export const FeedbackForm = ({ automatic = false, onAutomaticClose }: { automati
           <MessageSquareText aria-hidden="true" className="size-6 shrink-0" />
         </button>
       </DialogTrigger>}
-      <DialogContent showCloseButton={!busy} className="max-h-[calc(100dvh-2rem)] overflow-y-auto" onCloseAutoFocus={automatic ? (event) => { event.preventDefault(); document.getElementById("intake-calorie-progress")?.focus(); } : undefined} onInteractOutside={(event) => event.preventDefault()} onEscapeKeyDown={(event) => { if (busy) event.preventDefault(); }}>
-        <DialogTitle className="pr-12">အကြံပြုချက် ပေးပို့ရန်</DialogTitle>
-        <DialogDescription className="mt-1 pr-8">
-          သင့်အကြံပြုချက်ကို နည်းပညာအဖွဲ့၏ Telegram သို့ တိုက်ရိုက်ပို့မည်ဖြစ်ပြီး backend တွင် သိမ်းဆည်းထားမည် မဟုတ်ပါ။
+      <DialogContent showCloseButton={!busy} className="max-h-[calc(100dvh-2rem)] overflow-y-auto" onCloseAutoFocus={automatic ? (event) => { event.preventDefault(); (document.getElementById("intake-calorie-progress") ?? document.getElementById("intake-dashboard-title"))?.focus(); } : undefined} onInteractOutside={(event) => event.preventDefault()} onEscapeKeyDown={(event) => { if (busy) event.preventDefault(); }}>
+        <DialogTitle className="pr-12">{showInvitation ? "အကြံပြုချက် ပေးပို့လိုပါသလား။" : "အကြံပြုချက် ပေးပို့ရန်"}</DialogTitle>
+        <DialogDescription className={showInvitation ? "sr-only" : "mt-1 pr-8"}>
+          {showInvitation ? "ယခု ပေးပို့ရန် သို့မဟုတ် နောက်မှ ပေးပို့ရန် ရွေးချယ်ပါ။" : "သင့်အကြံပြုချက်ကို နည်းပညာအဖွဲ့၏ Telegram သို့ တိုက်ရိုက်ပို့မည်ဖြစ်ပြီး backend တွင် သိမ်းဆည်းထားမည် မဟုတ်ပါ။"}
         </DialogDescription>
-        {success ? (
+        {showInvitation ? (
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <Button type="button" className="flex-1 rounded-input" onClick={() => {
+              setShowInvitation(false);
+              window.requestAnimationFrame(() => document.getElementById("feedback-message")?.focus());
+            }}>ဟုတ်ကဲ့</Button>
+            <DialogClose asChild>
+              <Button type="button" variant="outline" className="flex-1 rounded-input">နောက်မှပေးမည်</Button>
+            </DialogClose>
+          </div>
+        ) : success ? (
           <div role="status" className="mt-5 rounded-input bg-soft-green p-4 text-[14px] leading-6 text-text">
             အကြံပြုချက် ပေးပို့ပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်။
           </div>

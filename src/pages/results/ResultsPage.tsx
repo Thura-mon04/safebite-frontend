@@ -224,11 +224,11 @@ export const ResultsPage = () => {
         return;
       }
       if (result === "saved") {
+        if (readFirstScanFeedback() === "eligible") saveFirstScanFeedback("ready");
         const reminder = readReminderSubscription();
         if (reminder) void recordReminderIntakeActivity(reminder.deviceToken).catch(() => undefined);
       }
     }
-    if (readFirstScanFeedback() === "eligible") saveFirstScanFeedback("ready");
     requestExit(() => {
       resetScan();
       void navigate({ to: "/", search: { view: "progress" } });
