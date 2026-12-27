@@ -17,22 +17,11 @@ export const TopBar = ({ showingProgress = false }: { showingProgress?: boolean 
         to="/"
         search={{}}
         aria-label="SafeBite ပင်မစာမျက်နှာ"
-        className="-ml-2 flex min-h-11 items-center rounded-input px-2 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="rounded-input focus-visible:outline-primary -ml-2 flex min-h-11 items-center px-2 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        <img
-          src="/logo.svg"
-          alt=""
-          width={1102}
-          height={304}
-          className="h-10 w-auto sm:h-11"
-        />
+        <img src="/logo.svg" alt="" width={1102} height={304} className="h-10 w-auto sm:h-11" />
       </Link>
-      <Button
-        asChild
-        variant="ghost"
-        size="icon"
-        className="text-text"
-      >
+      <Button asChild variant="ghost" size="icon" className="text-text">
         <Link
           to="/"
           search={showingProgress ? {} : { view: "progress" }}

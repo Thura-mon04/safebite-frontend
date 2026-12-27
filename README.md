@@ -104,11 +104,11 @@ npm run dev
 
 ## Available scripts
 
-| Script | Description |
-|---|---|
-| `npm run dev` | Start the Vite development server. |
-| `npm run build` | Create a production build with Vite. |
-| `npm run lint` | Run ESLint across the repository. |
+| Script            | Description                                |
+| ----------------- | ------------------------------------------ |
+| `npm run dev`     | Start the Vite development server.         |
+| `npm run build`   | Create a production build with Vite.       |
+| `npm run lint`    | Run ESLint across the repository.          |
 | `npm run preview` | Preview the Vite production build locally. |
 
 ## Documentation

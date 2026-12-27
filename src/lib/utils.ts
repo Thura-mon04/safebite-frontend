@@ -1,4 +1,4 @@
-import { cn as mergeClassNames, type ClassValue } from "cn"
+import { cn as mergeClassNames, type ClassValue } from "cn";
 
 /**
  * Project-wide class-name merge (`cn`), configured for SafeBite's custom
@@ -16,52 +16,42 @@ import { cn as mergeClassNames, type ClassValue } from "cn"
  *
  * Shared components import this from `@/lib/utils` (components.json alias).
  */
-type RadiusToken = "pill" | "input" | "card" | "panel"
+type RadiusToken = "pill" | "input" | "card" | "panel";
 
 const customRadiusPattern =
-  /(^|\s)((?:[^\s:]+:)*rounded(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|ss|se|es|ee))?)-(pill|input|card|panel)(?=\s|$)/g
+  /(^|\s)((?:[^\s:]+:)*rounded(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|ss|se|es|ee))?)-(pill|input|card|panel)(?=\s|$)/g;
 
-const placeholderPattern = /rounded(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|ss|se|es|ee))?-\[var\(--sb-radius-(pill|input|card|panel)\)\]/g
+const placeholderPattern =
+  /rounded(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|ss|se|es|ee))?-\[var\(--sb-radius-(pill|input|card|panel)\)\]/g;
 
 const toMergerClass = (className: string) => {
   return className.replace(
     customRadiusPattern,
     (_match, leading: string, prefix: string, token: RadiusToken) =>
       `${leading}${prefix}-[var(--sb-radius-${token})]`,
-  )
-}
+  );
+};
 
 const restoreSafeBiteClassNames = (className: string) => {
   return className.replace(placeholderPattern, (match, token: string) =>
     match.replace(
       `[var(--sb-radius-${token})]`,
-      token === "pill"
-        ? "pill"
-        : token === "input"
-          ? "input"
-          : token === "card"
-            ? "card"
-            : "panel",
+      token === "pill" ? "pill" : token === "input" ? "input" : token === "card" ? "card" : "panel",
     ),
-  )
-}
+  );
+};
 
 const normalizeClassValue = (value: ClassValue): ClassValue => {
-  if (typeof value === "string") return toMergerClass(value)
-  if (Array.isArray(value)) return value.map(normalizeClassValue)
+  if (typeof value === "string") return toMergerClass(value);
+  if (Array.isArray(value)) return value.map(normalizeClassValue);
   if (value && typeof value === "object") {
     return Object.fromEntries(
-      Object.entries(value).map(([className, enabled]) => [
-        toMergerClass(className),
-        enabled,
-      ]),
-    )
+      Object.entries(value).map(([className, enabled]) => [toMergerClass(className), enabled]),
+    );
   }
-  return value
-}
+  return value;
+};
 
 export const cn = (...inputs: ClassValue[]) => {
-  return restoreSafeBiteClassNames(
-    mergeClassNames(...inputs.map(normalizeClassValue)),
-  )
-}
+  return restoreSafeBiteClassNames(mergeClassNames(...inputs.map(normalizeClassValue)));
+};

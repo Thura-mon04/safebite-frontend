@@ -13,9 +13,8 @@ interface SetupStepIndicatorProps {
 export const SetupStepIndicator = ({ step }: SetupStepIndicatorProps) => {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="text-[12px] leading-4 font-semibold text-text/75">
-        အဆင့်{" "}
-        <span className="font-en tabular-nums">{step}</span>
+      <span className="text-text/75 text-[12px] leading-4 font-semibold">
+        အဆင့် <span className="font-en tabular-nums">{step}</span>
         <span aria-hidden="true"> / 2</span>
         <span className="sr-only"> / 2</span>
       </span>
@@ -24,7 +23,7 @@ export const SetupStepIndicator = ({ step }: SetupStepIndicatorProps) => {
           <span
             key={index}
             className={cn(
-              "h-1.5 w-8 rounded-pill transition-colors",
+              "rounded-pill h-1.5 w-8 transition-colors",
               index <= step ? "bg-primary/70" : "bg-text/10",
             )}
           />

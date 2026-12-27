@@ -14,16 +14,9 @@ export const OfflineBanner = () => {
   if (!offline) return null;
 
   return (
-    <Alert
-      className="mt-4"
-      icon={<WifiOff className="h-4 w-4" />}
-      data-slot="offline-banner"
-    >
+    <Alert className="mt-4" icon={<WifiOff className="h-4 w-4" />} data-slot="offline-banner">
       <AlertTitle>ချိတ်ဆက်မှုမရှိပါ</AlertTitle>
-      <AlertDescription>
-        အင်တာနက်ချိတ်ဆက်မှုဖြင့်သာ စစ်ဆေးမှု လုပ်ဆောင်နိုင်ပါမည်။ ချိတ်ဆက်ပြီး
-        ထပ်စမ်းပါ။
-      </AlertDescription>
+      <AlertDescription>အင်တာနက်ချိတ်ဆက်မှုဖြင့်သာ စစ်ဆေးမှု လုပ်ဆောင်နိုင်ပါမည်။ ချိတ်ဆက်ပြီး ထပ်စမ်းပါ။</AlertDescription>
     </Alert>
   );
 };

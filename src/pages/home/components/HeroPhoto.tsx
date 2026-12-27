@@ -13,11 +13,11 @@ export const HeroPhoto = () => {
     >
       <div
         aria-hidden="true"
-        className="absolute -left-3 top-10 h-[72%] w-[84%] rounded-[34px] bg-tomato"
+        className="bg-tomato absolute top-10 -left-3 h-[72%] w-[84%] rounded-[34px]"
       />
 
-      <div className="relative rounded-[30px] border-[6px] border-surface bg-surface p-1.5 shadow-[0_24px_48px_-30px_rgba(38,51,44,0.55)]">
-        <div className="relative overflow-hidden rounded-[22px] bg-subtle">
+      <div className="border-surface bg-surface relative rounded-[30px] border-[6px] p-1.5 shadow-[0_24px_48px_-30px_rgba(38,51,44,0.55)]">
+        <div className="bg-subtle relative overflow-hidden rounded-[22px]">
           <picture className="block">
             <source
               type="image/webp"
@@ -38,27 +38,24 @@ export const HeroPhoto = () => {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-4 bottom-4 top-12"
+            className="pointer-events-none absolute inset-x-4 top-12 bottom-4"
           >
-            <span className="absolute left-0 top-0 h-8 w-8 rounded-tl-[8px] border-l-[3px] border-t-[3px] border-primary" />
-            <span className="absolute right-0 top-0 h-8 w-8 rounded-tr-[8px] border-r-[3px] border-t-[3px] border-primary" />
-            <span className="absolute bottom-0 left-0 h-8 w-8 rounded-bl-[8px] border-b-[3px] border-l-[3px] border-primary" />
-            <span className="absolute bottom-0 right-0 h-8 w-8 rounded-br-[8px] border-b-[3px] border-r-[3px] border-primary" />
+            <span className="border-primary absolute top-0 left-0 h-8 w-8 rounded-tl-[8px] border-t-[3px] border-l-[3px]" />
+            <span className="border-primary absolute top-0 right-0 h-8 w-8 rounded-tr-[8px] border-t-[3px] border-r-[3px]" />
+            <span className="border-primary absolute bottom-0 left-0 h-8 w-8 rounded-bl-[8px] border-b-[3px] border-l-[3px]" />
+            <span className="border-primary absolute right-0 bottom-0 h-8 w-8 rounded-br-[8px] border-r-[3px] border-b-[3px]" />
           </div>
 
-          <span className="absolute left-3 top-3 inline-flex -rotate-1 items-center bg-food-accent px-3 py-1 text-[12px] font-semibold leading-4 text-text shadow-[0_2px_8px_rgba(38,51,44,0.16)]">
+          <span className="bg-food-accent text-text absolute top-3 left-3 inline-flex -rotate-1 items-center px-3 py-1 text-[12px] leading-4 font-semibold shadow-[0_2px_8px_rgba(38,51,44,0.16)]">
             ဥပမာ
           </span>
         </div>
       </div>
 
       <div className="absolute -bottom-6 left-0 flex items-end">
-        <span className="relative block h-20 w-20 overflow-hidden rounded-full border-[5px] border-surface bg-subtle shadow-[0_12px_24px_-16px_rgba(38,51,44,0.55)]">
+        <span className="border-surface bg-subtle relative block h-20 w-20 overflow-hidden rounded-full border-[5px] shadow-[0_12px_24px_-16px_rgba(38,51,44,0.55)]">
           <picture className="block h-full w-full">
-            <source
-              type="image/webp"
-              srcSet="/images/home-example-oats-400.webp"
-            />
+            <source type="image/webp" srcSet="/images/home-example-oats-400.webp" />
             <img
               src="/images/home-example-oats.jpg"
               alt="အုတ်စ်နှင့် သစ်သီးများ ထည့်ထားသော ပန်းကန်လုံး ဥပမာပုံ"
@@ -71,12 +68,9 @@ export const HeroPhoto = () => {
           </picture>
         </span>
 
-        <span className="relative -ml-3 block h-24 w-24 overflow-hidden rounded-full border-[5px] border-surface bg-subtle shadow-[0_12px_24px_-16px_rgba(38,51,44,0.55)]">
+        <span className="border-surface bg-subtle relative -ml-3 block h-24 w-24 overflow-hidden rounded-full border-[5px] shadow-[0_12px_24px_-16px_rgba(38,51,44,0.55)]">
           <picture className="block h-full w-full">
-            <source
-              type="image/webp"
-              srcSet="/images/home-example-almonds-400.webp"
-            />
+            <source type="image/webp" srcSet="/images/home-example-almonds-400.webp" />
             <img
               src="/images/home-example-almonds.jpg"
               alt="အယ်လ်မွန်းစေ့များ ထည့်ထားသော ပန်းကန်လုံး ဥပမာပုံ"

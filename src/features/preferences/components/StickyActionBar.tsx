@@ -39,7 +39,7 @@ export const StickyActionBar = ({
   onSave,
 }: StickyActionBarProps) => {
   return (
-    <div className="rounded-t-panel border-t border-text/10 bg-surface shadow-[0_-14px_30px_-24px_rgba(38,51,44,0.45)]">
+    <div className="rounded-t-panel border-text/10 bg-surface border-t shadow-[0_-14px_30px_-24px_rgba(38,51,44,0.45)]">
       <div
         className="mx-auto flex w-full max-w-180 gap-3 px-4 pt-3 sm:px-6"
         style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}
@@ -51,7 +51,7 @@ export const StickyActionBar = ({
             onClick={onDiscard}
             disabled={locked}
             aria-label="ထွက်မည်"
-            className="flex-1 border-text/15 bg-surface hover:bg-surface"
+            className="border-text/15 bg-surface hover:bg-surface flex-1"
           >
             ထွက်မည်
           </Button>
@@ -62,7 +62,7 @@ export const StickyActionBar = ({
             variant="outline"
             onClick={onBack}
             disabled={locked}
-            className="flex-1 border-text/15 bg-surface hover:bg-surface"
+            className="border-text/15 bg-surface hover:bg-surface flex-1"
           >
             နောက်သို့
           </Button>
@@ -73,7 +73,7 @@ export const StickyActionBar = ({
             type="button"
             onClick={onContinue}
             disabled={locked}
-            className="flex-1 shadow-none hover:translate-y-0 hover:bg-primary/90"
+            className="hover:bg-primary/90 flex-1 shadow-none hover:translate-y-0"
           >
             ဆက်ရန်
           </Button>
@@ -83,7 +83,7 @@ export const StickyActionBar = ({
             onClick={onSave}
             disabled={locked || (saveDisabled ?? false)}
             aria-busy={saving}
-            className="flex-1 shadow-none hover:translate-y-0 hover:bg-primary/90"
+            className="hover:bg-primary/90 flex-1 shadow-none hover:translate-y-0"
           >
             {saving ? (
               <span className="flex items-center justify-center gap-2">

@@ -14,17 +14,14 @@ export const Hero = () => {
         <div className="relative z-10">
           <h1
             id="hero-title"
-            className="text-[32px] font-bold leading-10.5 tracking-tight text-text min-[360px]:text-[36px] min-[360px]:leading-11.5 sm:text-[36px] sm:leading-11.5 md:text-[40px] md:leading-12"
+            className="text-text text-[32px] leading-10.5 font-bold tracking-tight min-[360px]:text-[36px] min-[360px]:leading-11.5 sm:text-[36px] sm:leading-11.5 md:text-[40px] md:leading-12"
           >
             <span lang="en">Label</span> ကို ဖတ်မယ်၊
             <br />
-            <span className="relative inline-block bg-food-accent/60 px-1">
-              ဘာတွေပါလဲ
-            </span>{" "}
-            သိမယ်
+            <span className="bg-food-accent/60 relative inline-block px-1">ဘာတွေပါလဲ</span> သိမယ်
           </h1>
 
-          <p className="mt-4 max-w-[35ch] text-[16px] leading-6.5 text-text/90">
+          <p className="text-text/90 mt-4 max-w-[35ch] text-[16px] leading-6.5">
             Label ပေါ်က ပါဝင်ပစ္စည်းစာရင်း ပုံတစ်ပုံကို ရိုက်ပါ သို့မဟုတ် ရွေးပါ။ မြန်မာလို ရှင်းပြပါမယ်။
           </p>
         </div>

@@ -19,11 +19,7 @@
         "read nutrition values from a food label",
         "Myanmar food label helper"
       ],
-      "capabilities": [
-        "label-photo-upload",
-        "ingredient-explanation",
-        "dietary-preference-check"
-      ],
+      "capabilities": ["label-photo-upload", "ingredient-explanation", "dietary-preference-check"],
       "tags": ["food", "ingredients", "nutrition", "myanmar", "label"]
     }
   ]

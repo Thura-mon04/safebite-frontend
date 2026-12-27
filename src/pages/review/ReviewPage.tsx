@@ -35,8 +35,7 @@ export const ReviewPage = () => {
   const label = state.analysis?.label;
   const { exitRequested, requestExit, handleExited } = useSheetExit();
 
-  const dismissTo = (to: "/scan" | "/review") =>
-    requestExit(() => navigate({ to }));
+  const dismissTo = (to: "/scan" | "/review") => requestExit(() => navigate({ to }));
 
   // Analysis failures return to the scan step, which owns every error state.
   // If the sheet was already visible the dismissal animates first; if the
@@ -47,11 +46,7 @@ export const ReviewPage = () => {
   useEffect(() => {
     const prev = prevStatusRef.current;
     prevStatusRef.current = state.status;
-    if (
-      state.status !== "error" ||
-      errorHandledRef.current ||
-      !state.file
-    ) {
+    if (state.status !== "error" || errorHandledRef.current || !state.file) {
       return;
     }
     errorHandledRef.current = true;
@@ -95,7 +90,7 @@ export const ReviewPage = () => {
                 variant="outline"
                 disabled={state.status === "error"}
                 onClick={() => dismissTo("/scan")}
-                className="min-h-12 flex-1 items-center justify-center border-text/15 bg-surface text-center leading-6"
+                className="border-text/15 bg-surface min-h-12 flex-1 items-center justify-center text-center leading-6"
               >
                 နောက်သို့
               </Button>
@@ -149,42 +144,33 @@ export const ReviewPage = () => {
 
               <AnalysisNotice
                 fields={
-                  state.analysis?.coverage === "partial"
-                    ? (label?.unreadableFields ?? [])
-                    : []
+                  state.analysis?.coverage === "partial" ? (label?.unreadableFields ?? []) : []
                 }
                 warnings={label?.warnings ?? []}
               />
 
-              <IngredientStatusSummary
-                ingredients={state.reviewedIngredients}
-                variant="review"
-              />
+              <IngredientStatusSummary ingredients={state.reviewedIngredients} variant="review" />
 
               <IngredientReview
                 ingredients={state.reviewedIngredients}
                 onChange={updateIngredient}
               />
-              <ManualIngredientInput
-                value={state.manualInput}
-                onChange={setManualInput}
-              />
+              <ManualIngredientInput value={state.manualInput} onChange={setManualInput} />
 
-              <details className="group rounded-card border border-text/10 bg-surface">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[14px] leading-6 font-semibold text-text [&::-webkit-details-marker]:hidden">
+              <details className="group rounded-card border-text/10 bg-surface border">
+                <summary className="text-text flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[14px] leading-6 font-semibold [&::-webkit-details-marker]:hidden">
                   မူရင်းစာသား ကြည့်ရန်
                   <ChevronDown
                     aria-hidden="true"
-                    className="size-4 shrink-0 text-muted transition-transform group-open:-rotate-180"
+                    className="text-muted size-4 shrink-0 transition-transform group-open:-rotate-180"
                   />
                 </summary>
                 <div className="px-4 pb-4">
-                  <p className="mb-2 text-[13px] leading-5 text-muted">
+                  <p className="text-muted mb-2 text-[13px] leading-5">
                     မူရင်းစာသားကို မပြောင်းဘဲ သိမ်းထားပါတယ်။
                   </p>
-                  <pre className="max-h-44 overflow-auto rounded-input border border-primary/10 bg-soft-green/40 px-3 py-3 font-my text-[14px] leading-6 whitespace-pre-wrap wrap-break-word text-text">
-                    {state.originalExtractedText ||
-                      "မူရင်းစာသား မရရှိပါ။ ကိုယ်တိုင်ထည့်သွင်းနိုင်ပါတယ်။"}
+                  <pre className="rounded-input border-primary/10 bg-soft-green/40 font-my text-text max-h-44 overflow-auto border px-3 py-3 text-[14px] leading-6 wrap-break-word whitespace-pre-wrap">
+                    {state.originalExtractedText || "မူရင်းစာသား မရရှိပါ။ ကိုယ်တိုင်ထည့်သွင်းနိုင်ပါတယ်။"}
                   </pre>
                 </div>
               </details>

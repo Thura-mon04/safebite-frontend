@@ -5,11 +5,11 @@
  * swallowed so the app works with or without it.
  */
 export const registerServiceWorker = (): void => {
-  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) {
-    return
+  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) {
+    return;
   }
 
-  navigator.serviceWorker.register('/sw.js').catch(() => {
+  navigator.serviceWorker.register("/sw.js").catch(() => {
     // Offline support is optional; the app must keep working without it.
-  })
-}
+  });
+};

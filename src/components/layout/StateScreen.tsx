@@ -38,13 +38,13 @@ export const StateScreen = ({
   busy,
 }: StateScreenProps) => {
   return (
-    <main className="flex min-h-dvh flex-col bg-paper">
+    <main className="bg-paper flex min-h-dvh flex-col">
       <div className="mx-auto flex w-full max-w-180 flex-1 flex-col px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-10 sm:px-6 sm:py-10">
         <header className="flex items-center">
           <Link
             to="/"
             aria-label="SafeBite ပင်မစာမျက်နှာ"
-            className="-ml-2 flex min-h-11 items-center rounded-input px-2 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="rounded-input focus-visible:outline-primary -ml-2 flex min-h-11 items-center px-2 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <img
               src="/logo.svg"
@@ -68,7 +68,7 @@ export const StateScreen = ({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "mx-auto flex h-16 w-16 items-center justify-center rounded-card border border-primary/15 bg-soft-green",
+                  "rounded-card border-primary/15 bg-soft-green mx-auto flex h-16 w-16 items-center justify-center border",
                   tone === "danger" ? "text-danger" : "text-primary",
                 )}
               >
@@ -92,13 +92,13 @@ export const StateScreen = ({
             <h1
               id={titleId}
               className={cn(
-                "text-balance text-[26px] leading-9 font-bold tracking-[-0.02em] text-text",
+                "text-text text-[26px] leading-9 font-bold tracking-[-0.02em] text-balance",
                 code ? "mt-4" : icon ? "mt-5" : "mt-0",
               )}
             >
               {title}
             </h1>
-            <p className="mx-auto mt-2 max-w-[34ch] text-[16px] leading-6.5 text-text/90">
+            <p className="text-text/90 mx-auto mt-2 max-w-[34ch] text-[16px] leading-6.5">
               {description}
             </p>
 

@@ -8,7 +8,7 @@ export const SuccessToast = () => {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed bottom-[calc(88px+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100%_-_2rem)] -translate-x-1/2 items-center rounded-pill border border-primary/15 bg-soft-green px-4 py-2.5 shadow-[0_8px_24px_rgba(38,51,44,0.14)]"
+      className="rounded-pill border-primary/15 bg-soft-green pointer-events-none fixed bottom-[calc(88px+env(safe-area-inset-bottom))] left-1/2 z-50 flex w-max max-w-[calc(100%_-_2rem)] -translate-x-1/2 items-center border px-4 py-2.5 shadow-[0_8px_24px_rgba(38,51,44,0.14)]"
     >
       <div className="flex min-w-0 items-center gap-2.5">
         <svg
@@ -17,15 +17,11 @@ export const SuccessToast = () => {
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
-          className="h-5 w-5 shrink-0 text-primary"
+          className="text-primary h-5 w-5 shrink-0"
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M4.5 10.5l4 4 7-8"
-          />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 10.5l4 4 7-8" />
         </svg>
-        <p className="min-w-0 text-[14px] leading-5 font-semibold text-text">
+        <p className="text-text min-w-0 text-[14px] leading-5 font-semibold">
           သင့်နှစ်သက်မှုများ သိမ်းဆည်းပြီးပါပြီ
         </p>
       </div>

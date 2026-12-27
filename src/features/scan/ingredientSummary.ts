@@ -1,10 +1,6 @@
 import type { ReviewedIngredient } from "./scanState";
 
-export type IngredientDisplayStatus =
-  | "readable"
-  | "uncertain"
-  | "edited"
-  | "manual";
+export type IngredientDisplayStatus = "readable" | "uncertain" | "edited" | "manual";
 
 export interface IngredientStatusCounts {
   readable: number;

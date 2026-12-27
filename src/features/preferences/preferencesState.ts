@@ -2,7 +2,7 @@ import {
   PREFERENCE_SECTIONS,
   type PreferenceSection,
   type SectionId,
-} from '../../data/preferencesOptions.ts'
+} from "../../data/preferencesOptions.ts";
 
 /**
  * Preferences draft state — pure reducer logic (no React imports here so the
@@ -12,30 +12,30 @@ import {
  *   { [sectionId]: { selected: optionId[], custom: string[] } }
  */
 
-export const MAX_CUSTOM_ENTRY_LENGTH = 80
+export const MAX_CUSTOM_ENTRY_LENGTH = 80;
 
 /** Selections held by one section: predefined option ids + custom entries. */
 export interface SectionSelection {
-  selected: string[]
-  custom: string[]
+  selected: string[];
+  custom: string[];
 }
 
 /** Full draft state keyed by the four fixed section ids. */
-export type PreferencesState = Record<SectionId, SectionSelection>
+export type PreferencesState = Record<SectionId, SectionSelection>;
 
 /** Header summary: count + selected names (Myanmar labels + custom entries). */
 export interface SectionSummary {
-  count: number
-  names: string[]
-  isEmpty: boolean
+  count: number;
+  names: string[];
+  isEmpty: boolean;
 }
 
 /** Every state transition allowed by the Preferences Setup screen. */
 export type PreferencesAction =
-  | { type: 'toggle-option'; sectionId: SectionId; optionId: string }
-  | { type: 'add-custom'; sectionId: SectionId; value: string }
-  | { type: 'remove-custom'; sectionId: SectionId; value: string }
-  | { type: 'clear-all' }
+  | { type: "toggle-option"; sectionId: SectionId; optionId: string }
+  | { type: "add-custom"; sectionId: SectionId; value: string }
+  | { type: "remove-custom"; sectionId: SectionId; value: string }
+  | { type: "clear-all" };
 
 export const createInitialState = (): PreferencesState => {
   return {
@@ -43,22 +43,22 @@ export const createInitialState = (): PreferencesState => {
     restrictions: { selected: [], custom: [] },
     otherPreferences: { selected: [], custom: [] },
     healthConditions: { selected: [], custom: [] },
-  }
-}
+  };
+};
 
-export const INITIAL_PREFERENCE_STATE: PreferencesState = createInitialState()
+export const INITIAL_PREFERENCE_STATE: PreferencesState = createInitialState();
 
 const getSection = (sectionId: SectionId): PreferenceSection => {
-  const section = PREFERENCE_SECTIONS.find((item) => item.id === sectionId)
+  const section = PREFERENCE_SECTIONS.find((item) => item.id === sectionId);
   if (!section) {
-    throw new Error(`Unknown preference section: ${sectionId}`)
+    throw new Error(`Unknown preference section: ${sectionId}`);
   }
-  return section
-}
+  return section;
+};
 
 const normalize = (value: string): string => {
-  return value.trim().toLowerCase()
-}
+  return value.trim().toLowerCase();
+};
 
 /**
  * Case-insensitive duplicate check against:
@@ -70,110 +70,105 @@ export const isDuplicateCustomEntry = (
   value: string,
   state: PreferencesState,
 ): boolean => {
-  const normalized = normalize(value)
-  if (!normalized) return false
+  const normalized = normalize(value);
+  if (!normalized) return false;
 
-  const current = state[sectionId]
+  const current = state[sectionId];
   if (current.custom.some((entry) => normalize(entry) === normalized)) {
-    return true
+    return true;
   }
 
-  const section = getSection(sectionId)
+  const section = getSection(sectionId);
   return section.options.some(
     (option) =>
-      normalize(option.label.my) === normalized ||
-      normalize(option.label.en) === normalized,
-  )
-}
+      normalize(option.label.my) === normalized || normalize(option.label.en) === normalized,
+  );
+};
 
 export const preferenceReducer = (
   state: PreferencesState,
   action: PreferencesAction,
 ): PreferencesState => {
   switch (action.type) {
-    case 'toggle-option': {
-      const section = getSection(action.sectionId)
-      const current = state[action.sectionId]
-      const wasSelected = current.selected.includes(action.optionId)
+    case "toggle-option": {
+      const section = getSection(action.sectionId);
+      const current = state[action.sectionId];
+      const wasSelected = current.selected.includes(action.optionId);
 
       let selected = wasSelected
         ? current.selected.filter((id) => id !== action.optionId)
-        : [...current.selected, action.optionId]
+        : [...current.selected, action.optionId];
 
       // The exclusive option ("No Preference") cannot coexist with any other
       // selection in its section — in either direction.
       if (section.exclusiveOptionId) {
         if (action.optionId === section.exclusiveOptionId && !wasSelected) {
-          selected = [section.exclusiveOptionId]
+          selected = [section.exclusiveOptionId];
         } else if (selected.includes(section.exclusiveOptionId)) {
-          selected = selected.filter(
-            (id) => id !== section.exclusiveOptionId,
-          )
+          selected = selected.filter((id) => id !== section.exclusiveOptionId);
         }
       }
 
-      return { ...state, [action.sectionId]: { ...current, selected } }
+      return { ...state, [action.sectionId]: { ...current, selected } };
     }
 
-    case 'add-custom': {
-      const value = typeof action.value === 'string' ? action.value.trim() : ''
-      if (!value) return state
-      if (value.length > MAX_CUSTOM_ENTRY_LENGTH) return state
-      if (isDuplicateCustomEntry(action.sectionId, value, state)) return state
+    case "add-custom": {
+      const value = typeof action.value === "string" ? action.value.trim() : "";
+      if (!value) return state;
+      if (value.length > MAX_CUSTOM_ENTRY_LENGTH) return state;
+      if (isDuplicateCustomEntry(action.sectionId, value, state)) return state;
 
-      const current = state[action.sectionId]
+      const current = state[action.sectionId];
       return {
         ...state,
         [action.sectionId]: {
           ...current,
           custom: [...current.custom, value],
         },
-      }
+      };
     }
 
-    case 'remove-custom': {
-      const current = state[action.sectionId]
+    case "remove-custom": {
+      const current = state[action.sectionId];
       return {
         ...state,
         [action.sectionId]: {
           ...current,
           custom: current.custom.filter((entry) => entry !== action.value),
         },
-      }
+      };
     }
 
-    case 'clear-all':
-      return createInitialState()
+    case "clear-all":
+      return createInitialState();
 
     default:
-      return state
+      return state;
   }
-}
+};
 
 /** Summary used by section headers: count + selected names (Myanmar labels + custom entries). */
 export const getSectionSummary = (
   state: PreferencesState,
   sectionId: SectionId,
 ): SectionSummary => {
-  const section = getSection(sectionId)
-  const { selected, custom } = state[sectionId]
+  const section = getSection(sectionId);
+  const { selected, custom } = state[sectionId];
 
   const names = [
     ...section.options
       .filter((option) => selected.includes(option.id))
       .map((option) => option.label.my),
     ...custom,
-  ]
+  ];
 
   return {
     count: names.length,
     names,
     isEmpty: names.length === 0,
-  }
-}
+  };
+};
 
 export const hasAnySelection = (state: PreferencesState): boolean => {
-  return PREFERENCE_SECTIONS.some(
-    (section) => getSectionSummary(state, section.id).count > 0,
-  )
-}
+  return PREFERENCE_SECTIONS.some((section) => getSectionSummary(state, section.id).count > 0);
+};

@@ -68,9 +68,7 @@ const errorFromResponse = async (response: Response): Promise<ReminderApiError> 
   return new ReminderApiError(response.status, {
     code: typeof payload?.code === "string" ? payload.code : null,
     retryAfterSeconds:
-      typeof payload?.retry_after_seconds === "number"
-        ? payload.retry_after_seconds
-        : null,
+      typeof payload?.retry_after_seconds === "number" ? payload.retry_after_seconds : null,
   });
 };
 
@@ -78,20 +76,26 @@ const isVerificationStatus = (value: unknown): value is ReminderVerificationStat
   value === "pending" || value === "verified";
 
 const parseOtpExpiry = (value: unknown): number | null =>
-  typeof value === "number" && Number.isInteger(value) && value > 0
-    ? value
-    : null;
+  typeof value === "number" && Number.isInteger(value) && value > 0 ? value : null;
 
 const parseTelegramStartUrl = (value: unknown): string => {
   if (typeof value !== "string") throw new Error("Missing Telegram link");
   const url = new URL(value);
-  if (url.protocol !== "https:" || url.hostname !== "t.me" || url.port || url.username || url.password) {
+  if (
+    url.protocol !== "https:" ||
+    url.hostname !== "t.me" ||
+    url.port ||
+    url.username ||
+    url.password
+  ) {
     throw new Error("Invalid Telegram link");
   }
   return url.href;
 };
 
-export const startTelegramVerification = async (timezone: string): Promise<{ deviceToken: string; startUrl: string }> => {
+export const startTelegramVerification = async (
+  timezone: string,
+): Promise<{ deviceToken: string; startUrl: string }> => {
   const response = await fetch(reminderSubscriptionsUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -99,11 +103,19 @@ export const startTelegramVerification = async (timezone: string): Promise<{ dev
   });
   if (!response.ok) throw await errorFromResponse(response);
   const payload = responseData(await parseJson(response));
-  if (!payload || typeof payload.device_token !== "string" || !payload.device_token ||
-    payload.verification_status !== "pending" || payload.enabled !== false) {
+  if (
+    !payload ||
+    typeof payload.device_token !== "string" ||
+    !payload.device_token ||
+    payload.verification_status !== "pending" ||
+    payload.enabled !== false
+  ) {
     throw new Error("Telegram subscription response has an unexpected shape");
   }
-  return { deviceToken: payload.device_token, startUrl: parseTelegramStartUrl(payload.telegram_start_url) };
+  return {
+    deviceToken: payload.device_token,
+    startUrl: parseTelegramStartUrl(payload.telegram_start_url),
+  };
 };
 
 export const refreshTelegramVerification = async (deviceToken: string): Promise<string> => {
@@ -241,9 +253,7 @@ export const updateCurrentReminderSubscription = async (
   if (!response.ok) throw await errorFromResponse(response);
 };
 
-export const deleteCurrentReminderSubscription = async (
-  deviceToken: string,
-): Promise<void> => {
+export const deleteCurrentReminderSubscription = async (deviceToken: string): Promise<void> => {
   const response = await fetch(`${reminderSubscriptionsUrl}/current`, {
     method: "DELETE",
     headers: authorizationHeaders(deviceToken),
@@ -254,16 +264,11 @@ export const deleteCurrentReminderSubscription = async (
   }
 };
 
-export const recordReminderIntakeActivity = async (
-  deviceToken: string,
-): Promise<void> => {
-  const response = await fetch(
-    `${reminderSubscriptionsUrl}/current/intake-activity`,
-    {
-      method: "POST",
-      headers: authorizationHeaders(deviceToken),
-    },
-  );
+export const recordReminderIntakeActivity = async (deviceToken: string): Promise<void> => {
+  const response = await fetch(`${reminderSubscriptionsUrl}/current/intake-activity`, {
+    method: "POST",
+    headers: authorizationHeaders(deviceToken),
+  });
 
   if (!response.ok) throw await errorFromResponse(response);
 };

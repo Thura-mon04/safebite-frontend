@@ -20,7 +20,7 @@ const NavTab = ({ to, active, label, icon }: NavTabProps) => {
       aria-label={label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex min-h-11 min-w-0 items-center justify-center rounded-pill py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        "rounded-pill focus-visible:outline-primary flex min-h-11 min-w-0 items-center justify-center py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
         active ? "text-primary" : "text-muted hover:text-text",
       )}
     >
@@ -51,7 +51,7 @@ export const BottomNav = () => {
       aria-label="Primary navigation"
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
-      <div className="pointer-events-auto mx-auto grid w-full max-w-66 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center rounded-pill bg-surface px-1.5 py-1 shadow-[0_6px_18px_-8px_rgba(38,51,44,0.28)]">
+      <div className="rounded-pill bg-surface pointer-events-auto mx-auto grid w-full max-w-66 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-1.5 py-1 shadow-[0_6px_18px_-8px_rgba(38,51,44,0.28)]">
         <NavTab
           to="/"
           active={location.pathname === "/" && location.search.view !== "progress"}
@@ -62,7 +62,7 @@ export const BottomNav = () => {
         <Link
           to="/scan"
           aria-label="Scan food label"
-          className="flex h-12 w-12 items-center justify-center justify-self-center rounded-pill bg-primary text-white shadow-[0_5px_12px_-5px_rgba(40,122,85,0.55)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="rounded-pill bg-primary focus-visible:outline-primary flex h-12 w-12 items-center justify-center justify-self-center text-white shadow-[0_5px_12px_-5px_rgba(40,122,85,0.55)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <ScanIcon className="size-5.5" />
         </Link>

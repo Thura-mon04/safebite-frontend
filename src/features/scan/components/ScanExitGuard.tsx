@@ -1,8 +1,8 @@
-import { useRef } from 'react'
-import { useBlocker } from '@tanstack/react-router'
-import { useScan } from '../scanContext'
-import { hasUnfinishedScan } from '../scanState'
-import { Button } from '@/components/ui/button'
+import { useRef } from "react";
+import { useBlocker } from "@tanstack/react-router";
+import { useScan } from "../scanContext";
+import { hasUnfinishedScan } from "../scanState";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -10,9 +10,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog'
+} from "@/components/ui/dialog";
 
-const SCAN_PATHS = new Set(['/scan', '/review', '/results'])
+const SCAN_PATHS = new Set(["/scan", "/review", "/results"]);
 
 /**
  * Blocks leaving an unfinished scan and asks the user to decide.
@@ -23,22 +23,21 @@ const SCAN_PATHS = new Set(['/scan', '/review', '/results'])
  * dismiss on tap so the decision is always explicit.
  */
 export const ScanExitGuard = () => {
-  const { state, resetScan } = useScan()
-  const leavingRef = useRef(false)
+  const { state, resetScan } = useScan();
+  const leavingRef = useRef(false);
   const blocker = useBlocker({
-    shouldBlockFn: ({ next }) =>
-      hasUnfinishedScan(state) && !SCAN_PATHS.has(next.fullPath),
+    shouldBlockFn: ({ next }) => hasUnfinishedScan(state) && !SCAN_PATHS.has(next.fullPath),
     withResolver: true,
     enableBeforeUnload: hasUnfinishedScan(state),
-  })
+  });
 
-  if (blocker.status !== 'blocked') return null
+  if (blocker.status !== "blocked") return null;
 
   return (
     <Dialog
       open
       onOpenChange={(open) => {
-        if (!open) blocker.reset()
+        if (!open) blocker.reset();
       }}
     >
       <DialogContent
@@ -48,27 +47,23 @@ export const ScanExitGuard = () => {
           // The guard is opened by a blocked navigation rather than by a
           // DialogTrigger, so Radix has no trigger to restore focus to.
           // Cancel/Escape returns focus to the page's back control.
-          if (leavingRef.current) return
-          const returnTarget = document.querySelector<HTMLElement>(
-            '[data-scan-back-link]',
-          )
-          if (!returnTarget) return
-          event.preventDefault()
-          returnTarget.focus()
+          if (leavingRef.current) return;
+          const returnTarget = document.querySelector<HTMLElement>("[data-scan-back-link]");
+          if (!returnTarget) return;
+          event.preventDefault();
+          returnTarget.focus();
         }}
       >
         <DialogHeader>
           <DialogTitle>စစ်ဆေးမှုကို ထွက်မလား။</DialogTitle>
-          <DialogDescription>
-            မပြီးသေးသော ပုံနှင့် ပြင်ဆင်ချက်များ ပျောက်ဆုံးပါမည်။
-          </DialogDescription>
+          <DialogDescription>မပြီးသေးသော ပုံနှင့် ပြင်ဆင်ချက်များ ပျောက်ဆုံးပါမည်။</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button
             type="button"
             variant="outline"
             onClick={blocker.reset}
-            className="rounded-input flex-1 hover:bg-surface"
+            className="rounded-input hover:bg-surface flex-1"
           >
             ဆက်နေမည်
           </Button>
@@ -76,9 +71,9 @@ export const ScanExitGuard = () => {
             type="button"
             variant="destructive"
             onClick={() => {
-              leavingRef.current = true
-              resetScan()
-              blocker.proceed?.()
+              leavingRef.current = true;
+              resetScan();
+              blocker.proceed?.();
             }}
             className="rounded-input flex-1"
           >
@@ -87,5 +82,5 @@ export const ScanExitGuard = () => {
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
-}
+  );
+};

@@ -2,12 +2,7 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { DeletePreferencesIcon } from "./PreferenceSummaryIcon";
 
 interface ClearAllControlProps {
@@ -45,7 +40,7 @@ export const ClearAllControl = ({
     if (confirmationText !== "delete" || clearing) return;
     setClearing(true);
     try {
-      if (!await onConfirm()) {
+      if (!(await onConfirm())) {
         setClearError(true);
         return;
       }
@@ -69,14 +64,14 @@ export const ClearAllControl = ({
 
   return (
     <>
-      <div className="flex items-center gap-3 rounded-card border border-text/10 bg-surface px-3 py-3 sm:px-4">
+      <div className="rounded-card border-text/10 bg-surface flex items-center gap-3 border px-3 py-3 sm:px-4">
         <span
           aria-hidden="true"
-          className="flex h-10 w-10 shrink-0 -rotate-3 items-center justify-center rounded-input border border-danger-border/70 bg-danger-surface text-danger-text shadow-[2px_2px_0_rgba(38,51,44,0.06)]"
+          className="rounded-input border-danger-border/70 bg-danger-surface text-danger-text flex h-10 w-10 shrink-0 -rotate-3 items-center justify-center border shadow-[2px_2px_0_rgba(38,51,44,0.06)]"
         >
           <DeletePreferencesIcon className="h-5 w-5" />
         </span>
-        <p className="min-w-0 flex-1 text-[13px] leading-5 text-text/75">
+        <p className="text-text/75 min-w-0 flex-1 text-[13px] leading-5">
           ဤစက်တွင် သိမ်းထားသော SafeBite အချက်အလက်အားလုံး
         </p>
         <Button
@@ -86,7 +81,7 @@ export const ClearAllControl = ({
           onClick={handleRequest}
           aria-label="SafeBite အတွင်းသိမ်းထားသမျှကို ဖျက်မည်"
           title="SafeBite အတွင်းသိမ်းထားသမျှကို ဖျက်မည်"
-          className="min-h-11 whitespace-nowrap rounded-pill px-3 text-[13px] font-semibold text-danger-text hover:bg-danger-surface"
+          className="rounded-pill text-danger-text hover:bg-danger-surface min-h-11 px-3 text-[13px] font-semibold whitespace-nowrap"
         >
           ဖျက်မည်
         </Button>
@@ -113,7 +108,7 @@ export const ClearAllControl = ({
           <div className="flex items-start gap-3 pr-10">
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-input border border-danger-border bg-danger-surface text-danger-text"
+              className="rounded-input border-danger-border bg-danger-surface text-danger-text flex h-10 w-10 shrink-0 items-center justify-center border"
             >
               <svg
                 viewBox="0 0 20 20"
@@ -122,11 +117,7 @@ export const ClearAllControl = ({
                 strokeWidth="1.6"
                 className="h-5 w-5"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M10 6.5v4M10 13.5h.01"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M10 6.5v4M10 13.5h.01" />
                 <circle cx="10" cy="10" r="7.25" />
               </svg>
             </span>
@@ -135,9 +126,8 @@ export const ClearAllControl = ({
                 SafeBite အတွင်းသိမ်းထားသမျှကို ဖျက်မည်လား။
               </DialogTitle>
               <DialogDescription className="mt-1 text-[13px] leading-5">
-                နှစ်သက်မှုများ၊ ကယ်လိုရီသတ်မှတ်ချက်များ၊ ရွေးထားသောကာလနှင့်
-                စားသုံးမှုမှတ်တမ်းများနှင့် ချိတ်ထားသော အီးမေးလ်သတိပေးချက်ကို
-                ဤစက်မှ အပြီးဖျက်ပါမည်။
+                နှစ်သက်မှုများ၊ ကယ်လိုရီသတ်မှတ်ချက်များ၊ ရွေးထားသောကာလနှင့် စားသုံးမှုမှတ်တမ်းများနှင့် ချိတ်ထားသော
+                အီးမေးလ်သတိပေးချက်ကို ဤစက်မှ အပြီးဖျက်ပါမည်။
               </DialogDescription>
             </div>
           </div>
@@ -162,7 +152,7 @@ export const ClearAllControl = ({
               aria-describedby={clearError ? "clear-all-error" : undefined}
             />
             {clearError && (
-              <p id="clear-all-error" role="alert" className="text-[13px] text-danger-text">
+              <p id="clear-all-error" role="alert" className="text-danger-text text-[13px]">
                 SafeBite data မဖျက်ရသေးပါ။ သတိပေးချက်ချိတ်ဆက်မှု သို့မဟုတ် စက်သိမ်းဆည်းမှုကို စစ်ဆေးပြီး ထပ်စမ်းပါ။
               </p>
             )}

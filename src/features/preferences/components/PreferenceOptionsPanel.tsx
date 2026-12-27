@@ -1,8 +1,5 @@
 import type { PreferenceSection } from "../../../data/preferencesOptions";
-import {
-  isDuplicateCustomEntry,
-  type PreferencesState,
-} from "../preferencesState";
+import { isDuplicateCustomEntry, type PreferencesState } from "../preferencesState";
 import { InfoIcon } from "@/components/icons/InfoIcon";
 import { CustomOtherEntry } from "./CustomOtherEntry";
 import { OptionChip } from "./OptionChip";
@@ -36,29 +33,21 @@ export const PreferenceOptionsPanel = ({
           />
         ))}
       </div>
-      {section.allowCustomOther &&
-        section.customEntry &&
-        selection.selected.includes("other") && (
-          <CustomOtherEntry
-            config={section.customEntry}
-            entries={selection.custom}
-            isDuplicate={(value) =>
-              isDuplicateCustomEntry(section.id, value, state)
-            }
-            onAdd={onAddCustom}
-            onRemove={onRemoveCustom}
-          />
-        )}
+      {section.allowCustomOther && section.customEntry && selection.selected.includes("other") && (
+        <CustomOtherEntry
+          config={section.customEntry}
+          entries={selection.custom}
+          isDuplicate={(value) => isDuplicateCustomEntry(section.id, value, state)}
+          onAdd={onAddCustom}
+          onRemove={onRemoveCustom}
+        />
+      )}
       {section.disclaimer && (
-        <aside className="mt-4 flex gap-2.5 rounded-card border border-text/10 bg-surface p-3">
-          <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-text/60" />
+        <aside className="rounded-card border-text/10 bg-surface mt-4 flex gap-2.5 border p-3">
+          <InfoIcon className="text-text/60 mt-0.5 h-4 w-4 shrink-0" />
           <div className="min-w-0">
-            <p className="text-[13px] leading-5 font-semibold text-text">
-              အထူးသတိပြုရန်
-            </p>
-            <p className="mt-1 text-[13px] leading-5 text-text/80">
-              {section.disclaimer.my}
-            </p>
+            <p className="text-text text-[13px] leading-5 font-semibold">အထူးသတိပြုရန်</p>
+            <p className="text-text/80 mt-1 text-[13px] leading-5">{section.disclaimer.my}</p>
           </div>
         </aside>
       )}

@@ -1,5 +1,5 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
 /**
  * SafeBite Skeleton — neutral loading placeholder. Uses `bg-subtle` (the
@@ -13,10 +13,10 @@ const Skeleton = ({ className, ...props }: React.ComponentProps<"div">) => {
     <div
       data-slot="skeleton"
       aria-hidden="true"
-      className={cn("animate-pulse rounded-input bg-subtle", className)}
+      className={cn("rounded-input bg-subtle animate-pulse", className)}
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Skeleton }
+export { Skeleton };

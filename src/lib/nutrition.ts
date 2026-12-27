@@ -32,9 +32,7 @@ export const parseGramAmount = (raw: string | null | undefined): number | null =
   if (!raw) return null;
 
   const normalized = raw.trim().toLowerCase().replace(/,/g, "");
-  const match = normalized.match(
-    /^(\d+(?:\.\d+)?)\s*(kg|kilograms?|g|grams?|mg|milligrams?)$/,
-  );
+  const match = normalized.match(/^(\d+(?:\.\d+)?)\s*(kg|kilograms?|g|grams?|mg|milligrams?)$/);
   if (!match) return null;
 
   const amount = Number(match[1]);
@@ -48,37 +46,27 @@ export const parseGramAmount = (raw: string | null | undefined): number | null =
  * Builds a macro-energy composition only when all three declared macros are
  * available. The result is a relative composition, not a health rating.
  */
-export const getMacroBreakdown = (
-  nutrition: LabelDetails["nutrition"],
-): MacroBreakdown | null => {
+export const getMacroBreakdown = (nutrition: LabelDetails["nutrition"]): MacroBreakdown | null => {
   const proteinGrams = parseGramAmount(nutrition.protein);
   const carbohydrateGrams = parseGramAmount(nutrition.total_carbohydrates);
   const fatGrams = parseGramAmount(nutrition.total_fat);
 
-  if (
-    proteinGrams === null ||
-    carbohydrateGrams === null ||
-    fatGrams === null
-  ) {
+  if (proteinGrams === null || carbohydrateGrams === null || fatGrams === null) {
     return null;
   }
 
   const proteinCalories = proteinGrams * 4;
   const carbohydrateCalories = carbohydrateGrams * 4;
   const fatCalories = fatGrams * 9;
-  const totalCalories =
-    proteinCalories + carbohydrateCalories + fatCalories;
+  const totalCalories = proteinCalories + carbohydrateCalories + fatCalories;
 
   if (totalCalories <= 0) return null;
 
-  const rawShares = [
-    proteinCalories,
-    carbohydrateCalories,
-    fatCalories,
-  ].map((calories) => (calories / totalCalories) * 100);
+  const rawShares = [proteinCalories, carbohydrateCalories, fatCalories].map(
+    (calories) => (calories / totalCalories) * 100,
+  );
   const percentages = rawShares.map(Math.floor);
-  const remaining =
-    100 - percentages.reduce((total, percent) => total + percent, 0);
+  const remaining = 100 - percentages.reduce((total, percent) => total + percent, 0);
   const byRemainder = rawShares
     .map((share, index) => ({ index, remainder: share - Math.floor(share) }))
     .sort((a, b) => b.remainder - a.remainder);
@@ -127,24 +115,24 @@ export const getPartialNutrientEnergy = (
   if (carbohydrates !== null && sugars !== null && sugars > carbohydrates) return null;
   if (carbohydrates === null && sugars === null && fibre === null) return null;
 
-  const calories = carbohydrates !== null
-    ? carbohydrates * 4
-    : (sugars ?? 0) * 4 + (fibre ?? 0) * 2;
+  const calories =
+    carbohydrates !== null ? carbohydrates * 4 : (sugars ?? 0) * 4 + (fibre ?? 0) * 2;
   if (!Number.isFinite(calories) || calories <= 0) return null;
   return {
     calories: Number(calories.toFixed(2)),
-    source: carbohydrates !== null
-      ? "total_carbohydrates"
-      : sugars !== null && fibre !== null
-        ? "sugars_and_fibre"
-        : sugars !== null ? "total_sugars" : "dietary_fiber",
+    source:
+      carbohydrates !== null
+        ? "total_carbohydrates"
+        : sugars !== null && fibre !== null
+          ? "sugars_and_fibre"
+          : sugars !== null
+            ? "total_sugars"
+            : "dietary_fiber",
   };
 };
 
 export const parseDailyCalorieTarget = (raw: string): number | null => {
-  const normalized = raw.trim().replace(/[၀-၉]/gu, (digit) =>
-    String("၀၁၂၃၄၅၆၇၈၉".indexOf(digit)),
-  );
+  const normalized = raw.trim().replace(/[၀-၉]/gu, (digit) => String("၀၁၂၃၄၅၆၇၈၉".indexOf(digit)));
   if (!/^\d+$/u.test(normalized)) return null;
   const value = Number(normalized);
   return Number.isSafeInteger(value) && value > 0 ? value : null;
@@ -164,9 +152,7 @@ interface ParsedCalorie {
   basis: CalorieBasis | null;
 }
 
-export const parseCalorieAmount = (
-  raw: string | null | undefined,
-): ParsedCalorie | null => {
+export const parseCalorieAmount = (raw: string | null | undefined): ParsedCalorie | null => {
   if (!raw) return null;
 
   const match = raw
@@ -193,42 +179,30 @@ export const parseCalorieAmount = (
 };
 
 /** Exact positive whole counts only; never truncate decimals, ranges, or estimates. */
-export const parseServingsPerContainer = (
-  raw: string | null | undefined,
-): number | null => {
+export const parseServingsPerContainer = (raw: string | null | undefined): number | null => {
   const match = raw?.trim().match(/^(\d+)(?:\s+servings?(?:\s+per\s+container)?)?$/iu);
   if (!match) return null;
   const value = Number(match[1]);
   return Number.isSafeInteger(value) && value > 0 ? value : null;
 };
 
-export const getCalorieSummary = (
-  nutrition: LabelDetails["nutrition"] | undefined,
-) => {
+export const getCalorieSummary = (nutrition: LabelDetails["nutrition"] | undefined) => {
   const declared = nutrition?.calories?.trim() || null;
   const parsed = parseCalorieAmount(declared);
   // Preserve the label's missing value. A separate 4/4/9 estimate is only
   // possible when all three numeric macro quantities are present.
   const macros = !declared && nutrition ? getMacroBreakdown(nutrition) : null;
   const macroTotal = macros
-    ? macros.protein.calories +
-      macros.carbohydrates.calories +
-      macros.fat.calories
+    ? macros.protein.calories + macros.carbohydrates.calories + macros.fat.calories
     : null;
   const estimate =
-    macroTotal !== null && Number.isFinite(macroTotal)
-      ? Number(macroTotal.toFixed(2))
-      : null;
-  const partialNutrients = !declared && estimate === null && nutrition
-    ? getPartialNutrientEnergy(nutrition)
-    : null;
+    macroTotal !== null && Number.isFinite(macroTotal) ? Number(macroTotal.toFixed(2)) : null;
+  const partialNutrients =
+    !declared && estimate === null && nutrition ? getPartialNutrientEnergy(nutrition) : null;
   return { declared, parsed, estimate, partialNutrients };
 };
 
-export const exceedsCalorieTarget = (
-  kcal: number | null,
-  target: number | null,
-): boolean =>
+export const exceedsCalorieTarget = (kcal: number | null, target: number | null): boolean =>
   kcal !== null &&
   Number.isFinite(kcal) &&
   target !== null &&

@@ -35,11 +35,7 @@ const formatGrams = (grams: number): string => {
  * It is not a health score and intentionally has no per-nutrient bars, which
  * would need a reference baseline that the API does not provide.
  */
-export const MacroSummary = ({
-  nutrition,
-}: {
-  nutrition: LabelDetails["nutrition"];
-}) => {
+export const MacroSummary = ({ nutrition }: { nutrition: LabelDetails["nutrition"] }) => {
   const titleId = useId();
   const breakdown = getMacroBreakdown(nutrition);
 
@@ -52,19 +48,15 @@ export const MacroSummary = ({
   return (
     <section
       aria-labelledby={titleId}
-      className="rounded-card border border-primary/15 bg-soft-green/60 p-4 sm:p-5"
+      className="rounded-card border-primary/15 bg-soft-green/60 border p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <div>
-          <h2
-            id={titleId}
-            className="text-[13px] leading-5 font-semibold text-primary"
-          >
+          <h2 id={titleId} className="text-primary text-[13px] leading-5 font-semibold">
             အဓိက အာဟာရအချိုး
           </h2>
-          <p className="mt-1 text-[13px] leading-5 text-text/80">
-            Label ပါပမာဏမှ တွက်ထားခြင်းဖြစ်ပြီး ကျန်းမာရေးအဆင့် သို့မဟုတ်
-            အစားအစာဘေးကင်းအတည်ပြုချက် မဟုတ်ပါ။
+          <p className="text-text/80 mt-1 text-[13px] leading-5">
+            Label ပါပမာဏမှ တွက်ထားခြင်းဖြစ်ပြီး ကျန်းမာရေးအဆင့် သို့မဟုတ် အစားအစာဘေးကင်းအတည်ပြုချက် မဟုတ်ပါ။
           </p>
         </div>
         {/* The calorie number lives only in the calorie summary card above;
@@ -74,14 +66,14 @@ export const MacroSummary = ({
       <div
         role="img"
         aria-label={ariaLabel}
-        className="mt-4 flex h-3.5 overflow-hidden rounded-pill bg-surface"
+        className="rounded-pill bg-surface mt-4 flex h-3.5 overflow-hidden"
       >
         {MACRO_ROWS.filter(({ key }) => breakdown[key].calories > 0).map(
           ({ key, barClassName }) => (
             <span
               key={key}
               aria-hidden="true"
-              className={`block h-full border-r-2 border-surface last:border-r-0 ${barClassName}`}
+              className={`border-surface block h-full border-r-2 last:border-r-0 ${barClassName}`}
               style={{
                 flexGrow: breakdown[key].calories,
                 flexBasis: 0,
@@ -92,22 +84,15 @@ export const MacroSummary = ({
         )}
       </div>
 
-      <ul
-        role="list"
-        aria-label="အာဟာရအချိုး အသေးစိတ်"
-        className="mt-3 flex flex-wrap gap-x-4 gap-y-2"
-      >
+      <ul role="list" aria-label="အာဟာရအချိုး အသေးစိတ်" className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
         {MACRO_ROWS.map(({ key, label, barClassName }) => (
           <li
             key={key}
             className="flex items-center gap-1.5 text-[12px] leading-4.5 whitespace-nowrap"
           >
-            <span
-              aria-hidden="true"
-              className={`h-2 w-2 shrink-0 rounded-pill ${barClassName}`}
-            />
+            <span aria-hidden="true" className={`rounded-pill h-2 w-2 shrink-0 ${barClassName}`} />
             <span className="text-text/80">{label}</span>
-            <span className="font-en font-bold tabular-nums text-text">
+            <span className="font-en text-text font-bold tabular-nums">
               {formatGrams(breakdown[key].grams)}
             </span>
             <span className="text-text/80">· {breakdown[key].percent}%</span>

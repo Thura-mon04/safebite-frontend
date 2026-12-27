@@ -18,8 +18,7 @@ export const ScanPage = () => {
   usePageMetadata(PAGE_METADATA.scan);
   const navigate = useNavigate();
   const router = useRouter();
-  const { state, startAnalysis, resetScan, enterManualReview, selectImage } =
-    useScan();
+  const { state, startAnalysis, resetScan, enterManualReview, selectImage } = useScan();
 
   // Warm the review chunk while the user is still on this step so the sheet
   // can slide up immediately instead of waiting behind the route pending page.
