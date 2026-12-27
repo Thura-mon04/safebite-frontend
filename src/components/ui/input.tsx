@@ -8,17 +8,13 @@ import { cn } from "@/lib/utils";
  * green focus outline. `aria-invalid` uses approved danger tokens for form
  * validation errors (C-2 allows form validation; never food-safety).
  */
-const Input = ({
-  className,
-  type,
-  ...props
-}: React.ComponentProps<"input">) => {
+const Input = ({ className, type, ...props }: React.ComponentProps<"input">) => {
   return (
     <input
       type={type}
       data-slot="input"
       className={cn(
-        "min-h-11 w-full min-w-0 rounded-input border border-border  focus-visible:outline-0 bg-surface px-3 text-[16px] leading-6.5 text-text placeholder:text-muted focus-visible:border-primary  focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-danger aria-invalid:focus-visible:outline-danger",
+        "rounded-input border-border bg-surface text-text placeholder:text-muted focus-visible:border-primary focus-visible:outline-primary aria-invalid:border-danger aria-invalid:focus-visible:outline-danger min-h-11 w-full min-w-0 border px-3 text-[16px] leading-6.5 focus-visible:outline-0 disabled:cursor-not-allowed disabled:opacity-60",
         className,
       )}
       {...props}

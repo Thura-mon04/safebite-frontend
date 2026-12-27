@@ -30,8 +30,7 @@ export const PAGE_METADATA = {
   },
   results: {
     title: "အချက်အလက်ရလဒ် — SafeBite",
-    description:
-      "ကယ်လိုရီပမာဏနှင့် အထုပ်အတွင်းစုစုပေါင်း ပါဝင်ပစ္စည်းများကို မြန်မာဘာသာဖြင့် ကြည့်ရှု့ပါ။",
+    description: "ကယ်လိုရီပမာဏနှင့် အထုပ်အတွင်းစုစုပေါင်း ပါဝင်ပစ္စည်းများကို မြန်မာဘာသာဖြင့် ကြည့်ရှု့ပါ။",
     themeColor: "#F3EADB",
   },
   notFound: {
@@ -41,8 +40,7 @@ export const PAGE_METADATA = {
   },
   serverError: {
     title: "တစ်ခုခု မှားယွင်းနေပါသည် — SafeBite",
-    description:
-      "SafeBite က ဒီစာမျက်နှာကို မပြသနိုင်သေးပါ။ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် ပင်မသို့ ပြန်သွားပါ။",
+    description: "SafeBite က ဒီစာမျက်နှာကို မပြသနိုင်သေးပါ။ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် ပင်မသို့ ပြန်သွားပါ။",
     themeColor: "#F3EADB",
   },
   routeLoading: {
@@ -64,25 +62,14 @@ interface PageMetadata {
  * React mounts; this hook updates them for assistive technology and browser
  * history after client-side navigation.
  */
-export const usePageMetadata = ({
-  title,
-  description,
-  themeColor,
-}: PageMetadata) => {
+export const usePageMetadata = ({ title, description, themeColor }: PageMetadata) => {
   useEffect(() => {
     document.title = title;
 
-    const descriptionMeta = document.querySelector<HTMLMetaElement>(
-      'meta[name="description"]',
-    );
-    descriptionMeta?.setAttribute(
-      "content",
-      description ?? DEFAULT_DESCRIPTION,
-    );
+    const descriptionMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    descriptionMeta?.setAttribute("content", description ?? DEFAULT_DESCRIPTION);
 
-    const themeColorMeta = document.querySelector<HTMLMetaElement>(
-      'meta[name="theme-color"]',
-    );
+    const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (themeColorMeta && themeColor) {
       themeColorMeta.setAttribute("content", themeColor);
     }

@@ -10,11 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  localDay,
-  readReminderSubscription,
-  saveIntakeEntry,
-} from "@/lib/storage";
+import { localDay, readReminderSubscription, saveIntakeEntry } from "@/lib/storage";
 import { recordReminderIntakeActivity } from "@/services/reminderService.http";
 
 interface ManualIntakeDialogProps {
@@ -111,9 +107,7 @@ export const ManualIntakeDialog = ({ onSaved }: ManualIntakeDialogProps) => {
 
     const reminder = readReminderSubscription();
     if (reminder) {
-      void recordReminderIntakeActivity(reminder.deviceToken).catch(
-        () => undefined,
-      );
+      void recordReminderIntakeActivity(reminder.deviceToken).catch(() => undefined);
     }
     handleOpenChange(false);
     onSaved();
@@ -125,20 +119,18 @@ export const ManualIntakeDialog = ({ onSaved }: ManualIntakeDialogProps) => {
         <Button
           type="button"
           variant="outline"
-          className="rounded-input border-food-accent/40 bg-food-accent/10 text-text shadow-[0_3px_10px_rgba(201,144,67,0.12)] hover:border-food-accent/60 hover:bg-food-accent/15 hover:shadow-[0_4px_14px_rgba(201,144,67,0.18)]"
+          className="rounded-input border-food-accent/40 bg-food-accent/10 text-text hover:border-food-accent/60 hover:bg-food-accent/15 shadow-[0_3px_10px_rgba(201,144,67,0.12)] hover:shadow-[0_4px_14px_rgba(201,144,67,0.18)]"
         >
-          <Plus aria-hidden="true" className="size-4 text-food-accent" />
+          <Plus aria-hidden="true" className="text-food-accent size-4" />
           ကိုယ်တိုင်ထည့်မည်
         </Button>
       </DialogTrigger>
       <DialogContent
         ref={dialogRef}
-        className="bottom-auto top-1/2 max-h-[calc(100dvh-2rem)] -translate-y-1/2 overflow-y-auto overscroll-contain"
+        className="top-1/2 bottom-auto max-h-[calc(100dvh-2rem)] -translate-y-1/2 overflow-y-auto overscroll-contain"
       >
-        <DialogTitle className="pr-8 text-[18px] leading-7 text-text">
-          စားသုံးမှုကို ကိုယ်တိုင်ထည့်ပါ
-        </DialogTitle>
-        <DialogDescription className="mt-2 text-[14px] leading-6 text-text/80">
+        <DialogTitle className="text-text pr-8 text-[18px] leading-7">စားသုံးမှုကို ကိုယ်တိုင်ထည့်ပါ</DialogTitle>
+        <DialogDescription className="text-text/80 mt-2 text-[14px] leading-6">
           ယနေ့ သင်အမှန်တကယ် စားသုံးပြီးသော ကယ်လိုရီပမာဏကို ထည့်ပါ။
         </DialogDescription>
         <form className="mt-4 space-y-4" onSubmit={handleSave}>
@@ -170,7 +162,7 @@ export const ManualIntakeDialog = ({ onSaved }: ManualIntakeDialogProps) => {
             />
           </div>
           {error && (
-            <p role="alert" className="text-[13px] leading-5 text-danger-text">
+            <p role="alert" className="text-danger-text text-[13px] leading-5">
               {error}
             </p>
           )}
@@ -183,11 +175,7 @@ export const ManualIntakeDialog = ({ onSaved }: ManualIntakeDialogProps) => {
             >
               ပယ်ဖျက်မည်
             </Button>
-            <Button
-              type="submit"
-              className="flex-1"
-              disabled={calories === null}
-            >
+            <Button type="submit" className="flex-1" disabled={calories === null}>
               သိမ်းမည်
             </Button>
           </div>

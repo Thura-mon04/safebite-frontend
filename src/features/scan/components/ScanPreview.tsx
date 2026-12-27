@@ -30,8 +30,7 @@ export const ScanPreview = ({
   onReplace,
   onManualReview,
 }: ScanPreviewProps) => {
-  const canAnalyze =
-    error !== "upload-rejected" && error !== "preferences-rejected";
+  const canAnalyze = error !== "upload-rejected" && error !== "preferences-rejected";
 
   const reduceMotion = useMotionValue(0);
   useEffect(() => {
@@ -58,28 +57,27 @@ export const ScanPreview = ({
   // measured range: no scrollable range means the photo stays at 100%.
   const scale = useTransform<number, number>(
     [scrollYProgress, scrollYLength, reduceMotion],
-    ([progress, length, reduce]) =>
-      reduce || length === 0 ? 1 : 1 - progress * 0.1,
+    ([progress, length, reduce]) => (reduce || length === 0 ? 1 : 1 - progress * 0.1),
   );
 
   return (
-    <main className="min-h-dvh bg-text text-white">
+    <main className="bg-text min-h-dvh text-white">
       <div className="relative mx-auto flex min-h-dvh w-full max-w-[560px] flex-col">
         {/* The control row sticks to the top while the page scrolls, so back,
             the status pill, and replace stay reachable over the photo. Opaque
             `bg-text` matches the surface below, so it is invisible at rest and
             content passes cleanly behind it once pinned. */}
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 bg-text px-4 pt-[max(1rem,env(safe-area-inset-top))]">
+        <header className="bg-text sticky top-0 z-20 flex items-center justify-between gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
           <Link
             to="/"
             data-scan-back-link
             aria-label="ပင်မစာမျက်နှာသို့ ပြန်သွားရန်"
-            className="flex h-11 w-11 items-center justify-center rounded-input border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="rounded-input bg-text/75 hover:bg-text flex h-11 w-11 items-center justify-center border border-white/30 text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <BackIcon />
           </Link>
 
-          <p className="rounded-pill bg-text/75 px-3 py-1.5 text-[13px] font-semibold leading-5 text-white">
+          <p className="rounded-pill bg-text/75 px-3 py-1.5 text-[13px] leading-5 font-semibold text-white">
             Label စစ်ဆေးရန်
           </p>
 
@@ -87,7 +85,7 @@ export const ScanPreview = ({
             type="button"
             onClick={onReplace}
             aria-label="ပုံပြန်ရွေးရန်"
-            className="flex h-11 w-11 items-center justify-center rounded-input border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="rounded-input bg-text/75 hover:bg-text flex h-11 w-11 items-center justify-center border border-white/30 text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ReplaceIcon />
           </button>
@@ -106,23 +104,15 @@ export const ScanPreview = ({
 
         <section
           aria-labelledby="preview-title"
-          className="relative z-10 rounded-t-panel bg-surface px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 text-text sm:px-7"
+          className="rounded-t-panel bg-surface text-text relative z-10 px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-7"
         >
-          <div
-            aria-hidden="true"
-            className="mx-auto h-1 w-10 rounded-pill bg-border"
-          />
+          <div aria-hidden="true" className="rounded-pill bg-border mx-auto h-1 w-10" />
 
-          <p className="mt-4 text-[13px] font-semibold leading-5 text-primary">
-            ပုံအဆင်သင့်ဖြစ်ပါပြီ
-          </p>
-          <h2
-            id="preview-title"
-            className="mt-1 text-[24px] font-bold leading-8 text-text"
-          >
+          <p className="text-primary mt-4 text-[13px] leading-5 font-semibold">ပုံအဆင်သင့်ဖြစ်ပါပြီ</p>
+          <h2 id="preview-title" className="text-text mt-1 text-[24px] leading-8 font-bold">
             Label ကို စစ်ဆေးပါ
           </h2>
-          <p className="mt-2 text-[14px] leading-5.5 text-muted">
+          <p className="text-muted mt-2 text-[14px] leading-5.5">
             ပုံမှန် label ကို ဖတ်နိုင်မလား စစ်ပြီးမှ ဆက်သွားပါ။
           </p>
 
@@ -143,11 +133,7 @@ export const ScanPreview = ({
                 aria-busy={busy}
                 className="w-full"
               >
-                {busy
-                  ? "Label ကို ဖတ်နေပါတယ်…"
-                  : error
-                    ? "ထပ်စမ်းမည်"
-                    : "Ingredients ကို ဖတ်မည်"}
+                {busy ? "Label ကို ဖတ်နေပါတယ်…" : error ? "ထပ်စမ်းမည်" : "Ingredients ကို ဖတ်မည်"}
               </Button>
               {error === "unreadable-label" && (
                 <Button
@@ -162,12 +148,7 @@ export const ScanPreview = ({
             </div>
           )}
 
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={onReplace}
-            className="mt-2 w-full"
-          >
+          <Button type="button" variant="ghost" onClick={onReplace} className="mt-2 w-full">
             ပုံပြန်ရွေးမည်
           </Button>
         </section>

@@ -1,8 +1,5 @@
-import { createFileRoute, lazyRouteComponent } from '@tanstack/react-router'
+import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/results')({
-  component: lazyRouteComponent(
-    () => import('../pages/results/ResultsPage'),
-    'ResultsPage',
-  ),
-})
+export const Route = createFileRoute("/results")({
+  component: lazyRouteComponent(() => import("../pages/results/ResultsPage"), "ResultsPage"),
+});

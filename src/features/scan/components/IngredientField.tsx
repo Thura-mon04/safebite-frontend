@@ -1,10 +1,7 @@
 import { useId } from "react";
 import { InfoIcon } from "@/components/icons/InfoIcon";
 import { Input } from "@/components/ui/input";
-import {
-  getIngredientDisplayStatus,
-  INGREDIENT_STATUS_COPY,
-} from "../ingredientSummary";
+import { getIngredientDisplayStatus, INGREDIENT_STATUS_COPY } from "../ingredientSummary";
 import type { ReviewedIngredient } from "../scanState";
 
 /**
@@ -48,29 +45,24 @@ export const IngredientField = ({
           onChange={(event) => onChange(ingredient.id, event.target.value)}
           aria-labelledby={labelId}
           aria-describedby={descriptionIds || undefined}
-          className="min-w-0 flex-1 border-transparent bg-transparent px-2 py-1.5 hover:border-text/10 focus:border-primary/40 focus:bg-soft-green/20"
+          className="hover:border-text/10 focus:border-primary/40 focus:bg-soft-green/20 min-w-0 flex-1 border-transparent bg-transparent px-2 py-1.5"
         />
         {showBadge && (
           <span
             id={statusId}
-            className={`inline-flex max-w-full shrink-0 items-center gap-1 rounded-pill px-2.5 py-1 text-[12px] leading-4.5 font-semibold ${
+            className={`rounded-pill inline-flex max-w-full shrink-0 items-center gap-1 px-2.5 py-1 text-[12px] leading-4.5 font-semibold ${
               uncertain
-                ? "border border-text/20 bg-surface text-text"
-                : "border border-primary/20 bg-soft-green text-primary"
+                ? "border-text/20 bg-surface text-text border"
+                : "border-primary/20 bg-soft-green text-primary border"
             }`}
           >
-            {uncertain && (
-              <InfoIcon className="mt-0 h-3.5 w-3.5 text-current" />
-            )}
+            {uncertain && <InfoIcon className="mt-0 h-3.5 w-3.5 text-current" />}
             {INGREDIENT_STATUS_COPY[displayStatus]}
           </span>
         )}
       </div>
       {changed && ingredient.originalValue && (
-        <p
-          id={originalId}
-          className="mt-1 pl-2 text-[12px] leading-4.5 text-muted"
-        >
+        <p id={originalId} className="text-muted mt-1 pl-2 text-[12px] leading-4.5">
           မူရင်းအမည် · {ingredient.originalValue}
         </p>
       )}

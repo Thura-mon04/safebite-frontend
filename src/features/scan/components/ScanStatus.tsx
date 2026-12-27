@@ -26,7 +26,7 @@ export const ScanStatus = ({ error }: { error: ScanErrorKind }) => {
   return (
     <p
       role="alert"
-      className="mt-3 flex items-start gap-2 rounded-input border border-danger-border bg-surface px-3 py-2 text-[13px] leading-5 text-danger-text"
+      className="rounded-input border-danger-border bg-surface text-danger-text mt-3 flex items-start gap-2 border px-3 py-2 text-[13px] leading-5"
     >
       <InfoIcon className="h-4 w-4 text-current" />
       <span className="min-w-0">{copy}</span>

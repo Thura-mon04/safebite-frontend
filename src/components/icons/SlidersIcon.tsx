@@ -2,9 +2,7 @@ interface SlidersIconProps {
   className?: string;
 }
 
-export const SlidersIcon = ({
-  className = "h-5 w-5",
-}: SlidersIconProps) => {
+export const SlidersIcon = ({ className = "h-5 w-5" }: SlidersIconProps) => {
   return (
     <svg
       aria-hidden="true"

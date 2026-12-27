@@ -13,10 +13,7 @@ const Card = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="card"
-      className={cn(
-        "rounded-card border border-border bg-surface text-text",
-        className,
-      )}
+      className={cn("rounded-card border-border bg-surface text-text border", className)}
       {...props}
     />
   );
@@ -26,20 +23,17 @@ const CardTitle = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="card-title"
-      className={cn("text-[14px] leading-5 font-semibold text-text", className)}
+      className={cn("text-text text-[14px] leading-5 font-semibold", className)}
       {...props}
     />
   );
 };
 
-const CardDescription = ({
-  className,
-  ...props
-}: React.ComponentProps<"div">) => {
+const CardDescription = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-[13px] leading-5 text-muted", className)}
+      className={cn("text-muted text-[13px] leading-5", className)}
       {...props}
     />
   );

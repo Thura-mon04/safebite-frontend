@@ -87,10 +87,7 @@ const AlertTitle = ({ className, ...props }: React.ComponentProps<"div">) => {
   );
 };
 
-const AlertDescription = ({
-  className,
-  ...props
-}: React.ComponentProps<"div">) => {
+const AlertDescription = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="alert-description"

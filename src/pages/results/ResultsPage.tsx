@@ -68,8 +68,7 @@ const CalorieSummary = ({
   servingSize,
   servingsPerContainer,
 }: CalorieSummaryProps) => {
-  const { declared, parsed, estimate, partialNutrients } =
-    getCalorieSummary(nutrition);
+  const { declared, parsed, estimate, partialNutrients } = getCalorieSummary(nutrition);
   const kcal = parsed?.value ?? null;
   const basis = parsed?.basis ?? null;
   const estimated = kcal === null && estimate !== null;
@@ -80,26 +79,22 @@ const CalorieSummary = ({
 
   return (
     <section aria-labelledby="calorie-summary-title" className="space-y-3">
-      <div className="rounded-card border border-primary/15 bg-soft-green/60 p-4 sm:p-5">
+      <div className="rounded-card border-primary/15 bg-soft-green/60 border p-4 sm:p-5">
         <div className="flex items-start gap-3">
           <span
             aria-hidden="true"
-            className="flex size-10 shrink-0 items-center justify-center rounded-input bg-surface text-primary"
+            className="rounded-input bg-surface text-primary flex size-10 shrink-0 items-center justify-center"
           >
             <Flame className="size-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2
-              id="calorie-summary-title"
-              className="text-[14px] leading-6 font-bold text-text"
-            >
+            <h2 id="calorie-summary-title" className="text-text text-[14px] leading-6 font-bold">
               ကယ်လိုရီ
             </h2>
-            <p className="mt-1 font-en text-[24px] leading-8 font-bold wrap-break-word tabular-nums text-text">
+            <p className="font-en text-text mt-1 text-[24px] leading-8 font-bold wrap-break-word tabular-nums">
               {kcal !== null ? (
                 <>
-                  {formatCalories(kcal)}{" "}
-                  <span className="text-[14px] font-semibold">kcal</span>
+                  {formatCalories(kcal)} <span className="text-[14px] font-semibold">kcal</span>
                 </>
               ) : estimated && estimate !== null ? (
                 <>
@@ -111,7 +106,7 @@ const CalorieSummary = ({
               )}
             </p>
             {basis !== null ? (
-              <p className="mt-1 text-[12px] leading-5 text-text/80">
+              <p className="text-text/80 mt-1 text-[12px] leading-5">
                 {CALORIE_BASIS_COPY[basis]}
                 {basis === "serving" && servingSize && (
                   <>
@@ -123,19 +118,18 @@ const CalorieSummary = ({
             ) : (
               kcal !== null &&
               declared && (
-                <p className="mt-1 text-[12px] leading-5 text-text/80">
-                  Label တွင် ဖော်ပြထားသည် ·{" "}
-                  <span className="font-en">{declared}</span>
+                <p className="text-text/80 mt-1 text-[12px] leading-5">
+                  Label တွင် ဖော်ပြထားသည် · <span className="font-en">{declared}</span>
                 </p>
               )
             )}
             {estimated && estimate !== null && (
-              <p className="mt-1 text-[12px] leading-5 text-text/80">
+              <p className="text-text/80 mt-1 text-[12px] leading-5">
                 ပရိုတင်း၊ ကာဗိုဟိုက်ဒရိတ်နှင့်အဆီတို့မှ တွက်ထားသော ခန့်မှန်းတန်ဖိုး
               </p>
             )}
             {amount === null && partialNutrients && (
-              <p className="mt-1 text-[12px] leading-5 text-text/80">
+              <p className="text-text/80 mt-1 text-[12px] leading-5">
                 {partialNutrients.source === "total_carbohydrates"
                   ? "Label ပါ ကာဗိုဟိုက်ဒရိတ်မှ ခန့်မှန်းစွမ်းအင်"
                   : partialNutrients.source === "sugars_and_fibre"
@@ -145,34 +139,33 @@ const CalorieSummary = ({
                       : "Label ပါ အမျှင်ဓာတ်မှ ခန့်မှန်းစွမ်းအင်"}
                 {" · ≈ "}
                 {formatCalories(partialNutrients.calories)} kcal
-                {" · "}အစားအစာတစ်ခုလုံး၏ ကယ်လိုရီ မဟုတ်ပါ။ အခြားစွမ်းအင်ရင်းမြစ်များကြောင့်
-                ကွာခြားနိုင်ပါသည်။
+                {" · "}အစားအစာတစ်ခုလုံး၏ ကယ်လိုရီ မဟုတ်ပါ။ အခြားစွမ်းအင်ရင်းမြစ်များကြောင့် ကွာခြားနိုင်ပါသည်။
               </p>
             )}
           </div>
         </div>
         {packTotal !== null && servings !== null && kcal !== null && (
-          <div className="mt-3 border-t border-primary/15 pt-3">
-            <p className="text-[13px] leading-5 text-text/80">
+          <div className="border-primary/15 mt-3 border-t pt-3">
+            <p className="text-text/80 text-[13px] leading-5">
               တစ်အထုပ်{" "}
               <span className="font-en">
                 ({servings} × {formatCalories(kcal)})
               </span>{" "}
               · စုစုပေါင်း{" "}
-              <span className="font-en font-semibold text-text">
+              <span className="font-en text-text font-semibold">
                 {formatCalories(packTotal)} kcal
               </span>
             </p>
-            <p className="mt-0.5 text-[12px] leading-5 text-text/80">
+            <p className="text-text/80 mt-0.5 text-[12px] leading-5">
               Label ပါ ကိန်းဂဏန်းများမှ တွက်ချက်ထားခြင်း
             </p>
           </div>
         )}
-        <p className="mt-3 text-[12px] leading-5 text-text/80">
+        <p className="text-text/80 mt-3 text-[12px] leading-5">
           ဒါဟာ Label ပါ ပမာဏသာဖြစ်ပြီး တစ်နေ့စုစုပေါင်း ကယ်လိုရီ မဟုတ်ပါ။
         </p>
         {calorieTarget !== null && amount === null && (
-          <p className="mt-1 text-[12px] leading-5 text-text/80">
+          <p className="text-text/80 mt-1 text-[12px] leading-5">
             ကယ်လိုရီပမာဏကို အတည်ပြု၍ မရသေးသောကြောင့် သတ်မှတ်ချက်နှင့် မနှိုင်းယှဉ်နိုင်ပါ။
           </p>
         )}
@@ -183,14 +176,11 @@ const CalorieSummary = ({
           className="border-preference-review-border bg-preference-review-surface text-preference-review-text"
         >
           <AlertTitle>
-            {estimated
-              ? "ခန့်မှန်းကယ်လိုရီ သတ်မှတ်ချက်ထက် ကျော်နေပါသည်"
-              : "ကယ်လိုရီ သတ်မှတ်ချက်ထက် ကျော်နေပါသည်"}
+            {estimated ? "ခန့်မှန်းကယ်လိုရီ သတ်မှတ်ချက်ထက် ကျော်နေပါသည်" : "ကယ်လိုရီ သတ်မှတ်ချက်ထက် ကျော်နေပါသည်"}
           </AlertTitle>
           <AlertDescription className="leading-6">
             {estimated ? "ခန့်မှန်းပမာဏ" : "ယခု Label ပါ ပမာဏ"} ({estimated && "≈ "}
-            {formatCalories(amount)} kcal) သည် သတ်မှတ်ချက် (
-            {formatCalories(calorieTarget)} kcal /{" "}
+            {formatCalories(amount)} kcal) သည် သတ်မှတ်ချက် ({formatCalories(calorieTarget)} kcal /{" "}
             {intakePlan === "weekly" ? "week" : "day"}) ထက် များနေပါသည်။
           </AlertDescription>
         </Alert>
@@ -213,14 +203,11 @@ export const ResultsPage = () => {
   const label = state.analysis?.label;
   const declaredCalories = getCalorieSummary(label?.nutrition).parsed;
   const [intakePlan] = useState(readIntakePlan);
-  const [calorieTarget] = useState(() =>
-    readCalorieTarget(intakePlan ?? "daily"),
-  );
+  const [calorieTarget] = useState(() => readCalorieTarget(intakePlan ?? "daily"));
   const [intakeError, setIntakeError] = useState("");
   const { exitRequested, requestExit, handleExited } = useSheetExit();
 
-  const dismissTo = (to: "/scan" | "/review") =>
-    requestExit(() => navigate({ to }));
+  const dismissTo = (to: "/scan" | "/review") => requestExit(() => navigate({ to }));
 
   const leaveResults = () =>
     requestExit(() => {
@@ -244,13 +231,10 @@ export const ResultsPage = () => {
         return;
       }
       if (result === "saved") {
-        if (readFirstScanFeedback() === "eligible")
-          saveFirstScanFeedback("ready");
+        if (readFirstScanFeedback() === "eligible") saveFirstScanFeedback("ready");
         const reminder = readReminderSubscription();
         if (reminder)
-          void recordReminderIntakeActivity(reminder.deviceToken).catch(
-            () => undefined,
-          );
+          void recordReminderIntakeActivity(reminder.deviceToken).catch(() => undefined);
       }
     }
     requestExit(() => {
@@ -274,7 +258,7 @@ export const ResultsPage = () => {
         onExited={handleExited}
         footer={
           <div className="space-y-3">
-            <p className="text-[13px] leading-5 text-text/80">
+            <p className="text-text/80 text-[13px] leading-5">
               {alreadySaved
                 ? "ဤကယ်လိုရီပမာဏကို မှတ်တမ်းတင်ပြီးပါပြီ။"
                 : canSaveCalories && declaredCalories
@@ -282,7 +266,7 @@ export const ResultsPage = () => {
                   : "Label ပါ ကယ်လိုရီပမာဏ မရရှိသဖြင့် ကယ်လိုရီမှတ်တမ်းတွင် မထည့်နိုင်ပါ။"}
             </p>
             {intakeError && (
-              <p role="alert" className="text-[13px] text-danger-text">
+              <p role="alert" className="text-danger-text text-[13px]">
                 {intakeError}
               </p>
             )}
@@ -291,7 +275,7 @@ export const ResultsPage = () => {
                 type="button"
                 variant="outline"
                 onClick={() => dismissTo("/review")}
-                className="min-h-12 flex-1 items-center justify-center border-text/15 bg-surface text-center leading-6"
+                className="border-text/15 bg-surface min-h-12 flex-1 items-center justify-center text-center leading-6"
               >
                 ပြန်ပြင်မည်
               </Button>
@@ -324,16 +308,11 @@ export const ResultsPage = () => {
           {label && <ExpiryNotice label={label} />}
 
           <AnalysisNotice
-            fields={
-              state.analysis?.coverage === "partial"
-                ? (label?.unreadableFields ?? [])
-                : []
-            }
+            fields={state.analysis?.coverage === "partial" ? (label?.unreadableFields ?? []) : []}
             warnings={(label?.warnings ?? []).filter(
               (warning) =>
                 label?.expiryStatus !== "expired" ||
-                (warning.trim() !==
-                  "This product has expired. Do not consume it." &&
+                (warning.trim() !== "This product has expired. Do not consume it." &&
                   warning.trim() !== label.expiryAlert?.trim()),
             )}
           />
@@ -351,56 +330,46 @@ export const ResultsPage = () => {
           {label && <MacroSummary nutrition={label.nutrition} />}
           {label && <NutritionDetails nutrition={label.nutrition} />}
 
-          <IngredientStatusSummary
-            ingredients={state.reviewedIngredients}
-            variant="results"
-          />
+          <IngredientStatusSummary ingredients={state.reviewedIngredients} variant="results" />
 
           <section aria-labelledby="result-ingredients-title">
             <h2
               id="result-ingredients-title"
-              className="text-[13px] leading-5 font-semibold text-text/80"
+              className="text-text/80 text-[13px] leading-5 font-semibold"
             >
               ပါဝင်ပစ္စည်းများ
             </h2>
 
-            <div className="mt-2 divide-y divide-text/10 border-t border-text/10">
+            <div className="divide-text/10 border-text/10 mt-2 divide-y border-t">
               {state.reviewedIngredients.map((ingredient) => {
                 const status = getIngredientDisplayStatus(ingredient);
                 const uncertain = status === "uncertain";
                 return (
-                  <div
-                    key={ingredient.id}
-                    className="flex items-start gap-3 py-3"
-                  >
+                  <div key={ingredient.id} className="flex items-start gap-3 py-3">
                     <div className="min-w-0 flex-1">
-                      <p className="text-[16px] leading-6.5 wrap-break-word text-text">
+                      <p className="text-text text-[16px] leading-6.5 wrap-break-word">
                         {ingredient.value || "မထည့်ရသေးပါ"}
                       </p>
-                      {ingredient.source === "user-edited" &&
-                        ingredient.originalValue && (
-                          <p className="mt-1 text-[13px] leading-5 wrap-break-word text-muted">
-                            မူရင်းအမည် · {ingredient.originalValue}
-                          </p>
-                        )}
-                      {ingredient.source === "extracted" &&
-                        ingredient.myanmarExplanation && (
-                          <p className="mt-1.5 text-[14px] leading-6 wrap-break-word text-text/80">
-                            {ingredient.myanmarExplanation}
-                          </p>
-                        )}
+                      {ingredient.source === "user-edited" && ingredient.originalValue && (
+                        <p className="text-muted mt-1 text-[13px] leading-5 wrap-break-word">
+                          မူရင်းအမည် · {ingredient.originalValue}
+                        </p>
+                      )}
+                      {ingredient.source === "extracted" && ingredient.myanmarExplanation && (
+                        <p className="text-text/80 mt-1.5 text-[14px] leading-6 wrap-break-word">
+                          {ingredient.myanmarExplanation}
+                        </p>
+                      )}
                     </div>
                     {status !== "readable" && (
                       <span
-                        className={`inline-flex max-w-full shrink-0 items-center gap-1 rounded-pill px-2.5 py-1 text-[12px] leading-4.5 font-semibold ${
+                        className={`rounded-pill inline-flex max-w-full shrink-0 items-center gap-1 px-2.5 py-1 text-[12px] leading-4.5 font-semibold ${
                           uncertain
-                            ? "border border-text/20 bg-surface text-text"
-                            : "border border-primary/20 bg-soft-green text-primary"
+                            ? "border-text/20 bg-surface text-text border"
+                            : "border-primary/20 bg-soft-green text-primary border"
                         }`}
                       >
-                        {uncertain && (
-                          <InfoIcon className="mt-0 h-3.5 w-3.5 text-current" />
-                        )}
+                        {uncertain && <InfoIcon className="mt-0 h-3.5 w-3.5 text-current" />}
                         {INGREDIENT_STATUS_COPY[status]}
                       </span>
                     )}
@@ -410,11 +379,9 @@ export const ResultsPage = () => {
             </div>
 
             {state.manualInput && (
-              <div className="mt-3 rounded-card border border-text/15 bg-surface p-3">
-                <p className="text-[13px] font-semibold text-text">
-                  ကိုယ်တိုင်ထည့်ထားသောစာသား
-                </p>
-                <p className="mt-1 text-[14px] leading-5.5 whitespace-pre-wrap text-text">
+              <div className="rounded-card border-text/15 bg-surface mt-3 border p-3">
+                <p className="text-text text-[13px] font-semibold">ကိုယ်တိုင်ထည့်ထားသောစာသား</p>
+                <p className="text-text mt-1 text-[14px] leading-5.5 whitespace-pre-wrap">
                   {state.manualInput}
                 </p>
               </div>

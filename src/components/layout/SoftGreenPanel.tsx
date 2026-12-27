@@ -13,16 +13,10 @@ interface SoftGreenPanelProps {
  * and no blurred glow. Green stays an accent and never communicates
  * ingredient or safety status.
  */
-export const SoftGreenPanel = ({
-  children,
-  className,
-}: SoftGreenPanelProps) => {
+export const SoftGreenPanel = ({ children, className }: SoftGreenPanelProps) => {
   return (
     <div
-      className={cn(
-        "relative overflow-hidden rounded-panel bg-soft-green p-5 sm:p-6",
-        className,
-      )}
+      className={cn("rounded-panel bg-soft-green relative overflow-hidden p-5 sm:p-6", className)}
     >
       {children}
     </div>

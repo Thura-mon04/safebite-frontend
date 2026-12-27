@@ -61,7 +61,7 @@ export const CustomOtherEntry = ({
   };
 
   return (
-    <div className="mt-4 rounded-input border border-text/15 bg-surface p-3">
+    <div className="rounded-input border-text/15 bg-surface mt-4 border p-3">
       <Label htmlFor={inputId}>{config.label.my}</Label>
       <div className="mt-2 flex flex-wrap gap-2">
         <Input
@@ -93,7 +93,7 @@ export const CustomOtherEntry = ({
         <p
           id={errorId}
           role="alert"
-          className="mt-2 flex items-start gap-1.5 text-[13px] leading-4.5 font-semibold text-danger-text"
+          className="text-danger-text mt-2 flex items-start gap-1.5 text-[13px] leading-4.5 font-semibold"
         >
           <span>{error}</span>
         </p>
@@ -104,9 +104,9 @@ export const CustomOtherEntry = ({
           {entries.map((entry) => (
             <li
               key={entry}
-              className="flex min-h-11 items-center gap-1 rounded-pill border border-border bg-surface py-1 pr-1 pl-3"
+              className="rounded-pill border-border bg-surface flex min-h-11 items-center gap-1 border py-1 pr-1 pl-3"
             >
-              <span className="text-[14px] leading-5 text-text">{entry}</span>
+              <span className="text-text text-[14px] leading-5">{entry}</span>
               <Button
                 type="button"
                 variant="ghost"

@@ -27,21 +27,15 @@ const Dialog = (props: React.ComponentProps<typeof DialogPrimitive.Root>) => {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
 };
 
-const DialogTrigger = (
-  props: React.ComponentProps<typeof DialogPrimitive.Trigger>,
-) => {
+const DialogTrigger = (props: React.ComponentProps<typeof DialogPrimitive.Trigger>) => {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 };
 
-const DialogPortal = (
-  props: React.ComponentProps<typeof DialogPrimitive.Portal>,
-) => {
+const DialogPortal = (props: React.ComponentProps<typeof DialogPrimitive.Portal>) => {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
 };
 
-const DialogClose = (
-  props: React.ComponentProps<typeof DialogPrimitive.Close>,
-) => {
+const DialogClose = (props: React.ComponentProps<typeof DialogPrimitive.Close>) => {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 };
 
@@ -52,7 +46,7 @@ const DialogOverlay = ({
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn("fixed inset-0 z-50 bg-text/25", className)}
+      className={cn("bg-text/25 fixed inset-0 z-50", className)}
       {...props}
     />
   );
@@ -72,7 +66,7 @@ const DialogContent = ({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-panel bg-surface p-5 shadow-2xl outline-none sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2",
+          "rounded-panel bg-surface fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 p-5 shadow-2xl outline-none sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2",
           className,
         )}
         {...props}
@@ -81,7 +75,7 @@ const DialogContent = ({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-input text-muted transition-colors hover:bg-subtle hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="rounded-input text-muted hover:bg-subtle hover:text-text focus-visible:outline-primary absolute top-4 right-4 inline-flex h-11 w-11 items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <svg
               aria-hidden="true"
@@ -103,22 +97,12 @@ const DialogContent = ({
 
 const DialogHeader = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
-    <div
-      data-slot="dialog-header"
-      className={cn("flex flex-col gap-2", className)}
-      {...props}
-    />
+    <div data-slot="dialog-header" className={cn("flex flex-col gap-2", className)} {...props} />
   );
 };
 
 const DialogFooter = ({ className, ...props }: React.ComponentProps<"div">) => {
-  return (
-    <div
-      data-slot="dialog-footer"
-      className={cn("mt-5 flex gap-3", className)}
-      {...props}
-    />
-  );
+  return <div data-slot="dialog-footer" className={cn("mt-5 flex gap-3", className)} {...props} />;
 };
 
 const DialogTitle = ({
@@ -128,7 +112,7 @@ const DialogTitle = ({
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-[20px] leading-7 font-bold text-text", className)}
+      className={cn("text-text text-[20px] leading-7 font-bold", className)}
       {...props}
     />
   );
@@ -141,7 +125,7 @@ const DialogDescription = ({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("text-[14px] leading-5.5 text-muted", className)}
+      className={cn("text-muted text-[14px] leading-5.5", className)}
       {...props}
     />
   );

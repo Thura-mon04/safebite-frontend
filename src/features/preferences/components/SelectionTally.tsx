@@ -1,8 +1,5 @@
 import { cn } from "@/lib/utils";
-import {
-  PREFERENCE_SECTIONS,
-  type SectionId,
-} from "../../../data/preferencesOptions";
+import { PREFERENCE_SECTIONS, type SectionId } from "../../../data/preferencesOptions";
 import { PantryBasketIcon } from "./PreferenceSummaryIcon";
 
 interface SelectionTallyProps {
@@ -17,22 +14,19 @@ interface SelectionTallyProps {
  * with a group count from `sm` up. The clear-all action lives in its own
  * bottom row instead (edit mode only).
  */
-export const SelectionTally = ({
-  selectedCount,
-  selectedSectionIds,
-}: SelectionTallyProps) => {
+export const SelectionTally = ({ selectedCount, selectedSectionIds }: SelectionTallyProps) => {
   return (
     <div className="flex items-center gap-2.5">
       <span className="flex shrink-0 items-center gap-1.5">
         <span
           aria-hidden="true"
-          className="flex h-6 w-6 items-center justify-center rounded-input border border-text/10 bg-food-accent/20 text-text"
+          className="rounded-input border-text/10 bg-food-accent/20 text-text flex h-6 w-6 items-center justify-center border"
         >
           <PantryBasketIcon className="h-3.5 w-3.5" />
         </span>
         <span
           className={cn(
-            "whitespace-nowrap text-[12px] leading-4 font-semibold",
+            "text-[12px] leading-4 font-semibold whitespace-nowrap",
             selectedCount > 0 ? "text-primary" : "text-muted",
           )}
         >
@@ -46,23 +40,16 @@ export const SelectionTally = ({
             <span
               key={section.id}
               className={cn(
-                "h-1.5 w-6 rounded-pill",
-                selectedSectionIds.includes(section.id)
-                  ? "bg-primary/70"
-                  : "bg-text/10",
+                "rounded-pill h-1.5 w-6",
+                selectedSectionIds.includes(section.id) ? "bg-primary/70" : "bg-text/10",
               )}
             />
           ))}
         </span>
-        <span className="whitespace-nowrap text-[11px] leading-4 font-semibold text-muted">
-          အုပ်စု{" "}
-          <span className="font-en tabular-nums">
-            {selectedSectionIds.length}
-          </span>
+        <span className="text-muted text-[11px] leading-4 font-semibold whitespace-nowrap">
+          အုပ်စု <span className="font-en tabular-nums">{selectedSectionIds.length}</span>
           {" / "}
-          <span className="font-en tabular-nums">
-            {PREFERENCE_SECTIONS.length}
-          </span>
+          <span className="font-en tabular-nums">{PREFERENCE_SECTIONS.length}</span>
         </span>
       </span>
     </div>

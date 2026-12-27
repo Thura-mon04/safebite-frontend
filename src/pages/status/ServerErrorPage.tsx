@@ -31,12 +31,7 @@ export const ServerErrorPage = ({ reset }: ErrorComponentProps) => {
           >
             Try again
           </Button>
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="w-full px-6 text-[15px] sm:w-auto"
-          >
+          <Button asChild variant="outline" size="lg" className="w-full px-6 text-[15px] sm:w-auto">
             <Link to="/">
               <HomeIcon className="h-5 w-5" />
               Home

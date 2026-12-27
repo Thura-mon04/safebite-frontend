@@ -22,7 +22,7 @@ export const OptionChip = ({ label, selected, onToggle }: OptionChipProps) => {
       aria-pressed={selected}
       onClick={onToggle}
       className={cn(
-        "inline-flex max-w-full min-h-11 items-center gap-1.5 rounded-pill border px-3.5 py-2 text-left transition-[background-color,border-color,box-shadow,transform] duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        "rounded-pill focus-visible:outline-primary inline-flex min-h-11 max-w-full items-center gap-1.5 border px-3.5 py-2 text-left transition-[background-color,border-color,box-shadow,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]",
         selected
           ? "border-primary bg-soft-green text-primary shadow-[0_4px_10px_-8px_rgba(40,122,85,0.55)]"
           : "border-text/15 bg-surface text-text hover:border-text/30",

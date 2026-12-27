@@ -6,9 +6,7 @@ interface PreferenceSummaryIconProps {
  * Decorative tally icon for the always-visible preference summary strip.
  * The adjacent count and label carry the meaning.
  */
-export const PantryBasketIcon = ({
-  className = "h-5 w-5",
-}: PreferenceSummaryIconProps) => {
+export const PantryBasketIcon = ({ className = "h-5 w-5" }: PreferenceSummaryIconProps) => {
   return (
     <svg
       aria-hidden="true"
@@ -33,9 +31,7 @@ export const PantryBasketIcon = ({
  * the button's accessible name keep the destructive action explicit without
  * relying on icon recognition or color alone.
  */
-export const DeletePreferencesIcon = ({
-  className = "h-4 w-4",
-}: PreferenceSummaryIconProps) => {
+export const DeletePreferencesIcon = ({ className = "h-4 w-4" }: PreferenceSummaryIconProps) => {
   return (
     <svg
       aria-hidden="true"

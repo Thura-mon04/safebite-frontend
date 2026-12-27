@@ -3,10 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { Check, ChevronRight, Flame } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  PREFERENCE_SECTIONS,
-  type SectionId,
-} from "../../data/preferencesOptions";
+import { PREFERENCE_SECTIONS, type SectionId } from "../../data/preferencesOptions";
 import {
   createInitialState,
   getSectionSummary,
@@ -43,8 +40,7 @@ import { deleteCurrentReminderSubscription } from "../../services/reminderServic
 const SAVE_SUCCESS_TOAST_MS = 1600;
 
 const sameList = (a: string[], b: string[]): boolean =>
-  a.length === b.length &&
-  [...a].sort().join("\u0000") === [...b].sort().join("\u0000");
+  a.length === b.length && [...a].sort().join("\u0000") === [...b].sort().join("\u0000");
 
 const isSamePreferences = (a: PreferencesState, b: PreferencesState): boolean =>
   PREFERENCE_SECTIONS.every(
@@ -66,12 +62,9 @@ export const PreferencesSetupPage = () => {
   // Storage is synchronous, so the draft and mode are resolved before the
   // first render: returning users never see an empty preferences flash.
   const [initialRead] = useState(() => readPreferencesRecord());
-  const isEditMode =
-    initialRead.status === "ok" && initialRead.record.onboardingCompleted;
+  const isEditMode = initialRead.status === "ok" && initialRead.record.onboardingCompleted;
   const [state, dispatch] = useReducer(preferenceReducer, undefined, () =>
-    initialRead.status === "ok"
-      ? initialRead.record.preferences
-      : createInitialState(),
+    initialRead.status === "ok" ? initialRead.record.preferences : createInitialState(),
   );
   const [intakePlan, setIntakePlan] = useState(() => readIntakePlan());
   const [calorieDraft, setCalorieDraft] = useState(() =>
@@ -87,9 +80,7 @@ export const PreferencesSetupPage = () => {
   const calorieInvalid = calorieDraft.trim().length > 0 && calorieTarget === null;
   const calorieHasError = calorieRequired || calorieInvalid;
   const calorieTargetSectionRef = useRef<HTMLElement | null>(null);
-  const [activeSectionId, setActiveSectionId] = useState<SectionId | null>(
-    null,
-  );
+  const [activeSectionId, setActiveSectionId] = useState<SectionId | null>(null);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   // First-run setup is a two-step flow (step 1 = required plan + target +
   // reminders, step 2 = optional preference cards). Edit mode ignores this
@@ -142,10 +133,7 @@ export const PreferencesSetupPage = () => {
     return () => window.cancelAnimationFrame(frame);
   }, [activeSectionId]);
 
-  const handleOpenSection = (
-    sectionId: SectionId,
-    trigger: HTMLButtonElement,
-  ) => {
+  const handleOpenSection = (sectionId: SectionId, trigger: HTMLButtonElement) => {
     lastTriggerRef.current = trigger;
     setActiveSectionId(sectionId);
   };
@@ -266,8 +254,7 @@ export const PreferencesSetupPage = () => {
     (section) => !getSectionSummary(state, section.id).isEmpty,
   ).map((section) => section.id);
   const activeSection = activeSectionId
-    ? (PREFERENCE_SECTIONS.find((section) => section.id === activeSectionId) ??
-      null)
+    ? (PREFERENCE_SECTIONS.find((section) => section.id === activeSectionId) ?? null)
     : null;
   const actionsLocked = saveStatus === "saving" || saveStatus === "success";
   // First-run = step 1 (required) / step 2 (optional); edit mode shows
@@ -278,12 +265,11 @@ export const PreferencesSetupPage = () => {
   const draftDirty =
     intakePlan !== initialPlan ||
     calorieDraft !== initialCalorieDraft ||
-    (initialRead.status === "ok" &&
-      !isSamePreferences(state, initialRead.record.preferences));
+    (initialRead.status === "ok" && !isSamePreferences(state, initialRead.record.preferences));
   const saveDisabled = isEditMode && !draftDirty;
 
   return (
-    <div className="min-h-dvh bg-paper text-text">
+    <div className="bg-paper text-text min-h-dvh">
       <main
         className={`mx-auto w-full max-w-180 px-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-6 sm:pt-8 ${
           saveStatus === "error" ? "pb-64" : "pb-44"
@@ -307,26 +293,18 @@ export const PreferencesSetupPage = () => {
 
         {/* First-run keeps the welcome hero (step 1); edit mode gets a
             compact title so the profile starts near the top. */}
-        {showRequired && !isEditMode && (
-          <PreferencesHero isEditMode={false} />
-        )}
+        {showRequired && !isEditMode && <PreferencesHero isEditMode={false} />}
         {isEditMode && (
           <section aria-labelledby="preferences-title" className="mt-7">
-            <p className="inline-flex -rotate-1 items-center gap-2 bg-food-accent px-3 py-1 text-[12px] leading-4.5 font-semibold text-text shadow-[0_2px_8px_rgba(38,51,44,0.14)]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-pill bg-text/70"
-              />
+            <p className="bg-food-accent text-text inline-flex -rotate-1 items-center gap-2 px-3 py-1 text-[12px] leading-4.5 font-semibold shadow-[0_2px_8px_rgba(38,51,44,0.14)]">
+              <span aria-hidden="true" className="rounded-pill bg-text/70 h-1.5 w-1.5" />
               သင့် profile ကို ပြင်ဆင်ရန်
             </p>
             <h1
               id="preferences-title"
-              className="mt-3 text-[22px] leading-7 font-bold text-text sm:text-[26px] sm:leading-8"
+              className="text-text mt-3 text-[22px] leading-7 font-bold sm:text-[26px] sm:leading-8"
             >
-              သင့်အတွက်{" "}
-              <span className="relative inline-block bg-food-accent/60 px-1">
-                အရေးကြီးတာကို
-              </span>{" "}
+              သင့်အတွက် <span className="bg-food-accent/60 relative inline-block px-1">အရေးကြီးတာကို</span>{" "}
               ရွေးပါ
             </h1>
           </section>
@@ -335,149 +313,196 @@ export const PreferencesSetupPage = () => {
         {/* Profile section: primary content. First-run shows it on step 2;
             edit mode puts it first so the profile starts near the top. */}
         {showOptional && (
-        <section aria-labelledby="preference-sections-title" className="mt-7">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <h2
-              id="preference-sections-title"
-              tabIndex={-1}
-              className="text-[16px] leading-6 font-bold text-text"
-            >
-              ရွေးချယ်ရန်
-            </h2>
-            <SelectionTally
-              selectedCount={selectedCount}
-              selectedSectionIds={selectedSectionIds}
-            />
-          </div>
-
-          <div className="mt-3 grid items-stretch gap-3 sm:grid-cols-2">
-            {PREFERENCE_SECTIONS.map((section) => (
-              <PreferenceProfileCard
-                key={section.id}
-                section={section}
-                summary={getSectionSummary(state, section.id)}
-                onOpen={(trigger) => handleOpenSection(section.id, trigger)}
+          <section aria-labelledby="preference-sections-title" className="mt-7">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <h2
+                id="preference-sections-title"
+                tabIndex={-1}
+                className="text-text text-[16px] leading-6 font-bold"
+              >
+                ရွေးချယ်ရန်
+              </h2>
+              <SelectionTally
+                selectedCount={selectedCount}
+                selectedSectionIds={selectedSectionIds}
               />
-            ))}
-          </div>
-        </section>
+            </div>
+
+            <div className="mt-3 grid items-stretch gap-3 sm:grid-cols-2">
+              {PREFERENCE_SECTIONS.map((section) => (
+                <PreferenceProfileCard
+                  key={section.id}
+                  section={section}
+                  summary={getSectionSummary(state, section.id)}
+                  onOpen={(trigger) => handleOpenSection(section.id, trigger)}
+                />
+              ))}
+            </div>
+          </section>
         )}
 
         {/* Intake settings group: plan + calorie target (required content
             on first-run step 1; a secondary group in edit mode). */}
         {showRequired && (
-        <section aria-labelledby="intake-settings-title" className="mt-7">
-          <h2
-            id="intake-settings-title"
-            className="text-[16px] leading-6 font-bold text-text"
-          >
-            စားသုံးမှတ်တမ်း
-          </h2>
+          <section aria-labelledby="intake-settings-title" className="mt-7">
+            <h2 id="intake-settings-title" className="text-text text-[16px] leading-6 font-bold">
+              စားသုံးမှတ်တမ်း
+            </h2>
 
-          <section aria-labelledby="intake-plan-title" className="mt-3">
-          <h3 id="intake-plan-title" tabIndex={-1} className="text-[16px] leading-6 font-bold text-text">
-            ကယ်လိုရီမှတ်တမ်း ပုံစံ
-          </h3>
-          <div role="radiogroup" aria-required={!isEditMode} aria-invalid={planSelectionError} aria-labelledby="intake-plan-title" aria-describedby={planSelectionError ? "intake-plan-error" : undefined} className="mt-3 grid gap-3 sm:grid-cols-2">
-            {([
-              { value: "daily", title: "နေ့စဉ် စားသုံးမှု", description: "ယနေ့ မှတ်တမ်းတင်ထားသော ကယ်လိုရီ" },
-              { value: "weekly", title: "အပတ်စဉ် စားသုံးမှု", description: "ပြီးခဲ့သည့် ၇ ရက်၏ စုစုပေါင်း" },
-            ] as const).map(({ value, title, description }) => {
-              const selected = intakePlan === value;
-              const faded = intakePlan !== null && !selected;
-
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  id={`intake-plan-${value}`}
-                  disabled={actionsLocked}
-                  onClick={() => {
-                    if (selected) return;
-                    setIntakePlan(value);
-                    setPlanSelectionError(false);
-                    setShakePlanCards(false);
-                    setCalorieDraft(String(readCalorieTarget(value) ?? ""));
-                    window.requestAnimationFrame(() => {
-                      calorieTargetSectionRef.current?.scrollIntoView({
-                        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-                        block: "center",
-                      });
-                    });
-                  }}
-                  className={`group min-h-28 cursor-pointer rounded-card border p-4 text-left transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 ${shakePlanCards ? "animate-intake-plan-shake" : ""} ${selected ? "border-primary bg-soft-green shadow-[0_0_0_2px_rgba(40,122,85,0.10),0_0_18px_rgba(40,122,85,0.23)]" : faded ? "border-text/10 bg-subtle shadow-none hover:-translate-y-0.5 hover:border-food-accent/70 hover:bg-surface hover:shadow-[0_0_14px_rgba(201,144,67,0.20)] active:translate-y-0" : "border-food-accent/45 bg-surface shadow-[0_0_14px_rgba(201,144,67,0.15)] hover:-translate-y-0.5 hover:border-food-accent hover:shadow-[0_0_18px_rgba(201,144,67,0.24)] active:translate-y-0"}`}
-                >
-                  <span className="flex items-start justify-between gap-3">
-                    <span className={`text-[15px] font-bold ${faded ? "text-muted" : "text-text"}`}>{title}</span>
-                    <span aria-hidden="true" className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-primary bg-primary text-white" : faded ? "border-text/20 bg-subtle text-transparent group-hover:border-food-accent" : "border-food-accent/65 bg-surface text-transparent group-hover:border-food-accent"}`}>
-                      {selected && <Check className="size-3.5 stroke-[3]" />}
-                    </span>
-                  </span>
-                  <span className={`mt-1 block text-[13px] leading-5 ${faded ? "text-muted" : "text-text/80"}`}>{description}</span>
-                  <span className={`mt-3 inline-flex items-center gap-1 text-[12px] font-semibold ${selected ? "text-primary" : faded ? "text-muted" : "text-food-accent-ink"}`}>
-                    {selected ? "ရွေးချယ်ထားသည်" : "နှိပ်၍ ရွေးချယ်ရန်"}
-                    {!selected && <ChevronRight aria-hidden="true" className="size-3.5" />}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          {planSelectionError && (
-            <p id="intake-plan-error" role="alert" className="mt-2 text-[13px] leading-5 font-semibold text-danger-text">
-              နေ့စဉ် သို့မဟုတ် အပတ်စဉ် ပုံစံတစ်ခုကို အရင်ရွေးပါ။
-            </p>
-          )}
-        </section>
-
-        {/* The daily calorie target leads the form: calorie calculation is the
-            app's primary purpose and the preference groups support it. */}
-        <section
-          ref={calorieTargetSectionRef}
-          aria-labelledby="daily-calorie-title"
-          className="mt-4 rounded-card border border-text/10 bg-surface p-4 sm:p-5"
-        >
-          <div className="flex items-start gap-3">
-            <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-input border border-primary/15 bg-soft-green text-primary">
-              <Flame className="size-5" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <h3 id="daily-calorie-title" className="text-[16px] leading-6 font-bold text-text">
-                {intakePlan === "weekly" ? "တစ်ပတ်တာ" : "တစ်နေ့တာ"} ကယ်လိုရီ သတ်မှတ်ချက်
+            <section aria-labelledby="intake-plan-title" className="mt-3">
+              <h3
+                id="intake-plan-title"
+                tabIndex={-1}
+                className="text-text text-[16px] leading-6 font-bold"
+              >
+                ကယ်လိုရီမှတ်တမ်း ပုံစံ
               </h3>
-              <p id="daily-calorie-help" className="mt-1 text-[13px] leading-5 text-text/80">
-                {intakePlan ? "သင်ရွေးချယ်ထားသော ပုံစံအတွက် ကယ်လိုရီသတ်မှတ်ချက်ကို ဖြည့်ပါ။" : "ကယ်လိုရီသတ်မှတ်ချက်ကို ရွေးချယ်နိုင်ပါသည်။"}
-              </p>
-            </div>
-          </div>
-          <div className="mt-4">
-            <Label htmlFor="daily-calorie-target">
-              သတ်မှတ်ချက် (kcal / {intakePlan === "weekly" ? "week" : "day"})
-            </Label>
-            <div className="mt-2 flex items-center gap-3">
-              <Input
-                id="daily-calorie-target"
-                type="text"
-                inputMode="numeric"
-                autoComplete="off"
-                value={calorieDraft}
-                onChange={(event) => setCalorieDraft(event.target.value)}
-                placeholder="ပမာဏ ထည့်ပါ"
-                aria-invalid={calorieHasError}
-                aria-describedby={calorieHasError ? "daily-calorie-help daily-calorie-error" : "daily-calorie-help"}
-                disabled={actionsLocked}
-              />
-              <span className="shrink-0 text-[13px] font-semibold text-muted">kcal</span>
-            </div>
-            {calorieHasError && (
-              <p id="daily-calorie-error" role="alert" className="mt-2 text-[13px] leading-5 text-danger-text">
-                {calorieRequired ? "ရွေးချယ်ထားသော ပုံစံအတွက် ကယ်လိုရီသတ်မှတ်ချက်ကို ဖြည့်ပါ။" : "သုညထက်ကြီးသော ကိန်းပြည့်တစ်ခု ထည့်ပါ။"}
-              </p>
-            )}
-          </div>
-        </section>
-        </section>
+              <div
+                role="radiogroup"
+                aria-required={!isEditMode}
+                aria-invalid={planSelectionError}
+                aria-labelledby="intake-plan-title"
+                aria-describedby={planSelectionError ? "intake-plan-error" : undefined}
+                className="mt-3 grid gap-3 sm:grid-cols-2"
+              >
+                {(
+                  [
+                    { value: "daily", title: "နေ့စဉ် စားသုံးမှု", description: "ယနေ့ မှတ်တမ်းတင်ထားသော ကယ်လိုရီ" },
+                    { value: "weekly", title: "အပတ်စဉ် စားသုံးမှု", description: "ပြီးခဲ့သည့် ၇ ရက်၏ စုစုပေါင်း" },
+                  ] as const
+                ).map(({ value, title, description }) => {
+                  const selected = intakePlan === value;
+                  const faded = intakePlan !== null && !selected;
+
+                  return (
+                    <button
+                      key={value}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      id={`intake-plan-${value}`}
+                      disabled={actionsLocked}
+                      onClick={() => {
+                        if (selected) return;
+                        setIntakePlan(value);
+                        setPlanSelectionError(false);
+                        setShakePlanCards(false);
+                        setCalorieDraft(String(readCalorieTarget(value) ?? ""));
+                        window.requestAnimationFrame(() => {
+                          calorieTargetSectionRef.current?.scrollIntoView({
+                            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                              ? "auto"
+                              : "smooth",
+                            block: "center",
+                          });
+                        });
+                      }}
+                      className={`group rounded-card focus-visible:outline-primary min-h-28 cursor-pointer border p-4 text-left transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${shakePlanCards ? "animate-intake-plan-shake" : ""} ${selected ? "border-primary bg-soft-green shadow-[0_0_0_2px_rgba(40,122,85,0.10),0_0_18px_rgba(40,122,85,0.23)]" : faded ? "border-text/10 bg-subtle hover:border-food-accent/70 hover:bg-surface shadow-none hover:-translate-y-0.5 hover:shadow-[0_0_14px_rgba(201,144,67,0.20)] active:translate-y-0" : "border-food-accent/45 bg-surface hover:border-food-accent shadow-[0_0_14px_rgba(201,144,67,0.15)] hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(201,144,67,0.24)] active:translate-y-0"}`}
+                    >
+                      <span className="flex items-start justify-between gap-3">
+                        <span
+                          className={`text-[15px] font-bold ${faded ? "text-muted" : "text-text"}`}
+                        >
+                          {title}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-primary bg-primary text-white" : faded ? "border-text/20 bg-subtle group-hover:border-food-accent text-transparent" : "border-food-accent/65 bg-surface group-hover:border-food-accent text-transparent"}`}
+                        >
+                          {selected && <Check className="size-3.5 stroke-[3]" />}
+                        </span>
+                      </span>
+                      <span
+                        className={`mt-1 block text-[13px] leading-5 ${faded ? "text-muted" : "text-text/80"}`}
+                      >
+                        {description}
+                      </span>
+                      <span
+                        className={`mt-3 inline-flex items-center gap-1 text-[12px] font-semibold ${selected ? "text-primary" : faded ? "text-muted" : "text-food-accent-ink"}`}
+                      >
+                        {selected ? "ရွေးချယ်ထားသည်" : "နှိပ်၍ ရွေးချယ်ရန်"}
+                        {!selected && <ChevronRight aria-hidden="true" className="size-3.5" />}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              {planSelectionError && (
+                <p
+                  id="intake-plan-error"
+                  role="alert"
+                  className="text-danger-text mt-2 text-[13px] leading-5 font-semibold"
+                >
+                  နေ့စဉ် သို့မဟုတ် အပတ်စဉ် ပုံစံတစ်ခုကို အရင်ရွေးပါ။
+                </p>
+              )}
+            </section>
+
+            {/* The daily calorie target leads the form: calorie calculation is the
+            app's primary purpose and the preference groups support it. */}
+            <section
+              ref={calorieTargetSectionRef}
+              aria-labelledby="daily-calorie-title"
+              className="rounded-card border-text/10 bg-surface mt-4 border p-4 sm:p-5"
+            >
+              <div className="flex items-start gap-3">
+                <span
+                  aria-hidden="true"
+                  className="rounded-input border-primary/15 bg-soft-green text-primary flex size-11 shrink-0 items-center justify-center border"
+                >
+                  <Flame className="size-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3
+                    id="daily-calorie-title"
+                    className="text-text text-[16px] leading-6 font-bold"
+                  >
+                    {intakePlan === "weekly" ? "တစ်ပတ်တာ" : "တစ်နေ့တာ"} ကယ်လိုရီ သတ်မှတ်ချက်
+                  </h3>
+                  <p id="daily-calorie-help" className="text-text/80 mt-1 text-[13px] leading-5">
+                    {intakePlan
+                      ? "သင်ရွေးချယ်ထားသော ပုံစံအတွက် ကယ်လိုရီသတ်မှတ်ချက်ကို ဖြည့်ပါ။"
+                      : "ကယ်လိုရီသတ်မှတ်ချက်ကို ရွေးချယ်နိုင်ပါသည်။"}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4">
+                <Label htmlFor="daily-calorie-target">
+                  သတ်မှတ်ချက် (kcal / {intakePlan === "weekly" ? "week" : "day"})
+                </Label>
+                <div className="mt-2 flex items-center gap-3">
+                  <Input
+                    id="daily-calorie-target"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    value={calorieDraft}
+                    onChange={(event) => setCalorieDraft(event.target.value)}
+                    placeholder="ပမာဏ ထည့်ပါ"
+                    aria-invalid={calorieHasError}
+                    aria-describedby={
+                      calorieHasError
+                        ? "daily-calorie-help daily-calorie-error"
+                        : "daily-calorie-help"
+                    }
+                    disabled={actionsLocked}
+                  />
+                  <span className="text-muted shrink-0 text-[13px] font-semibold">kcal</span>
+                </div>
+                {calorieHasError && (
+                  <p
+                    id="daily-calorie-error"
+                    role="alert"
+                    className="text-danger-text mt-2 text-[13px] leading-5"
+                  >
+                    {calorieRequired
+                      ? "ရွေးချယ်ထားသော ပုံစံအတွက် ကယ်လိုရီသတ်မှတ်ချက်ကို ဖြည့်ပါ။"
+                      : "သုညထက်ကြီးသော ကိန်းပြည့်တစ်ခု ထည့်ပါ။"}
+                  </p>
+                )}
+              </div>
+            </section>
+          </section>
         )}
 
         {showRequired && <ReminderSettings key={reminderResetSignal} />}
@@ -486,16 +511,15 @@ export const PreferencesSetupPage = () => {
         {/* Clear-all lives in its own quiet destructive row at the bottom
             (edit mode only — first-run has nothing stored yet). */}
         {isEditMode && (
-        <div className="mt-7">
-          <ClearAllControl
-            confirming={showClearConfirm}
-            onConfirm={handleClearAll}
-            onCancel={() => setShowClearConfirm(false)}
-            onRequest={() => setShowClearConfirm(true)}
-          />
-        </div>
+          <div className="mt-7">
+            <ClearAllControl
+              confirming={showClearConfirm}
+              onConfirm={handleClearAll}
+              onCancel={() => setShowClearConfirm(false)}
+              onRequest={() => setShowClearConfirm(true)}
+            />
+          </div>
         )}
-
       </main>
 
       {/* Sticky bottom actions + save error (always reachable on mobile) */}
@@ -526,12 +550,8 @@ export const PreferencesSetupPage = () => {
         onToggleOption={(sectionId, optionId) =>
           dispatch({ type: "toggle-option", sectionId, optionId })
         }
-        onAddCustom={(sectionId, value) =>
-          dispatch({ type: "add-custom", sectionId, value })
-        }
-        onRemoveCustom={(sectionId, value) =>
-          dispatch({ type: "remove-custom", sectionId, value })
-        }
+        onAddCustom={(sectionId, value) => dispatch({ type: "add-custom", sectionId, value })}
+        onRemoveCustom={(sectionId, value) => dispatch({ type: "remove-custom", sectionId, value })}
       />
 
       {showToast && <SuccessToast />}

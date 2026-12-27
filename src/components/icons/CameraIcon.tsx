@@ -1,8 +1,4 @@
-export const CameraIcon = ({
-  className = "h-5 w-5",
-}: {
-  className?: string;
-}) => {
+export const CameraIcon = ({ className = "h-5 w-5" }: { className?: string }) => {
   return (
     <svg
       aria-hidden="true"

@@ -9,15 +9,17 @@ export const ExpiryNotice = ({ label }: { label: LabelDetails }) => {
   return (
     <section
       aria-labelledby="expiry-notice-title"
-      className={`rounded-card border p-4 ${expired
-        ? "border-preference-review-border bg-preference-review-surface text-preference-review-text"
-        : "border-text/10 bg-surface text-text"}`}
+      className={`rounded-card border p-4 ${
+        expired
+          ? "border-preference-review-border bg-preference-review-surface text-preference-review-text"
+          : "border-text/10 bg-surface text-text"
+      }`}
     >
       <div className="flex items-start gap-3">
         {expired ? (
           <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
         ) : (
-          <InfoIcon className="mt-0.5 size-4 shrink-0 text-primary" />
+          <InfoIcon className="text-primary mt-0.5 size-4 shrink-0" />
         )}
         <div className="min-w-0 space-y-2 text-[14px] leading-6">
           <h2 id="expiry-notice-title" className="font-bold">
@@ -30,7 +32,12 @@ export const ExpiryNotice = ({ label }: { label: LabelDetails }) => {
             <p className="wrap-break-word">Label တွင် ဖတ်ရသည့်စာသား · {label.expiryDateText}</p>
           )}
           {label.expiryDate && (
-            <p>သတ်မှတ်ထားသောရက် · <time className="font-en" dateTime={label.expiryDate}>{label.expiryDate}</time></p>
+            <p>
+              သတ်မှတ်ထားသောရက် ·{" "}
+              <time className="font-en" dateTime={label.expiryDate}>
+                {label.expiryDate}
+              </time>
+            </p>
           )}
         </div>
       </div>

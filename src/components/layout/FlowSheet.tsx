@@ -91,7 +91,7 @@ export const FlowSheet = ({
     // transforms drop out under `prefers-reduced-motion` without each page
     // having to opt in.
     <MotionConfig reducedMotion="user">
-      <main className="flex h-dvh flex-col bg-text text-white">
+      <main className="bg-text flex h-dvh flex-col text-white">
         <div className="mx-auto flex h-full w-full max-w-180 flex-col">
           {/* Label photo peeking above the sheet keeps the scanned product in
               context on the backdrop; it is decorative because ReviewHeader and
@@ -119,35 +119,28 @@ export const FlowSheet = ({
               mass: 0.9,
             }}
             onAnimationComplete={handleExitComplete}
-            className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-panel bg-surface text-text shadow-[0_-20px_50px_-30px_rgba(0,0,0,0.6)]"
+            className="rounded-t-panel bg-surface text-text relative flex min-h-0 flex-1 flex-col overflow-hidden shadow-[0_-20px_50px_-30px_rgba(0,0,0,0.6)]"
           >
             <div
               aria-hidden="true"
-              className="mx-auto mt-3 h-1 w-10 shrink-0 rounded-pill bg-border"
+              className="rounded-pill bg-border mx-auto mt-3 h-1 w-10 shrink-0"
             />
 
-            <header className="shrink-0 border-b border-text/10 px-4 pt-3 pb-3 sm:px-6">
+            <header className="border-text/10 shrink-0 border-b px-4 pt-3 pb-3 sm:px-6">
               <div className="flex items-center gap-3">
                 <Button
                   asChild
                   variant="outline"
                   size="icon"
-                  className="shrink-0 border-text/15 bg-surface text-text hover:bg-surface"
+                  className="border-text/15 bg-surface text-text hover:bg-surface shrink-0"
                 >
-                  <Link
-                    to={backTo}
-                    aria-label={backLabel}
-                    data-scan-back-link
-                    onClick={handleBack}
-                  >
+                  <Link to={backTo} aria-label={backLabel} data-scan-back-link onClick={handleBack}>
                     <BackIcon />
                   </Link>
                 </Button>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[12px] leading-4.5 font-semibold text-text/60">
-                    {eyebrow}
-                  </p>
-                  <h1 className="text-balance text-[22px] leading-8 font-bold text-text sm:text-[24px] sm:leading-[32px]">
+                  <p className="text-text/60 text-[12px] leading-4.5 font-semibold">{eyebrow}</p>
+                  <h1 className="text-text text-[22px] leading-8 font-bold text-balance sm:text-[24px] sm:leading-[32px]">
                     {title}
                   </h1>
                 </div>
@@ -158,7 +151,7 @@ export const FlowSheet = ({
                     size="icon"
                     aria-label="ပင်မစာမျက်နှာသို့ သွားရန်"
                     onClick={onHome}
-                    className="shrink-0 border-text/15 bg-surface text-text hover:bg-surface"
+                    className="border-text/15 bg-surface text-text hover:bg-surface shrink-0"
                   >
                     <HomeIcon />
                   </Button>
@@ -171,7 +164,7 @@ export const FlowSheet = ({
             </div>
 
             {footer && (
-              <footer className="shrink-0 border-t border-text/10 bg-surface px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+              <footer className="border-text/10 bg-surface shrink-0 border-t px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
                 {footer}
               </footer>
             )}

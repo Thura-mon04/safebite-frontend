@@ -6,14 +6,8 @@ import { STEPS } from "../content";
  */
 export const HowItWorks = () => {
   return (
-    <section
-      aria-labelledby="steps-title"
-      className="border-y border-text/10 py-5 sm:py-6"
-    >
-      <h2
-        id="steps-title"
-        className="text-[13px] font-semibold leading-5 text-text/80"
-      >
+    <section aria-labelledby="steps-title" className="border-text/10 border-y py-5 sm:py-6">
+      <h2 id="steps-title" className="text-text/80 text-[13px] leading-5 font-semibold">
         အလုပ်လုပ်ပုံ
       </h2>
 
@@ -22,11 +16,11 @@ export const HowItWorks = () => {
           <li key={step.label} className="min-w-0">
             <span
               aria-hidden="true"
-              className="font-en text-[22px] font-bold leading-6 tabular-nums text-tomato sm:text-[24px] sm:leading-7"
+              className="font-en text-tomato text-[22px] leading-6 font-bold tabular-nums sm:text-[24px] sm:leading-7"
             >
               {String(index + 1).padStart(2, "0")}
             </span>
-            <p className="mt-1 text-[13px] font-semibold leading-5 text-text sm:text-[14px] sm:leading-6">
+            <p className="text-text mt-1 text-[13px] leading-5 font-semibold sm:text-[14px] sm:leading-6">
               {step.label}
             </p>
           </li>

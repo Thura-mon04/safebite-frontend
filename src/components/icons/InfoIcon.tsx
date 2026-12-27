@@ -8,7 +8,7 @@ export const InfoIcon = ({ className }: { className?: string }) => {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
-      className={cn("mt-0.5 h-5 w-5 shrink-0 text-muted", className)}
+      className={cn("text-muted mt-0.5 h-5 w-5 shrink-0", className)}
     >
       <circle cx="12" cy="12" r="9" />
       <path strokeLinecap="round" d="M12 11v5M12 8h.01" />

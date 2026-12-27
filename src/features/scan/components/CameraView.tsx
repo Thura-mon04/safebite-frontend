@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ChangeEvent,
-} from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
@@ -25,10 +19,7 @@ type CameraErrorKind =
   | "capture-failed"
   | "unavailable";
 
-const CAMERA_ERROR_COPY: Record<
-  CameraErrorKind,
-  { title: string; description: string }
-> = {
+const CAMERA_ERROR_COPY: Record<CameraErrorKind, { title: string; description: string }> = {
   unsupported: {
     title: "ကင်မရာ မရနိုင်ပါ",
     description: "ဤဘရောက်ဇာတွင် ကင်မရာကို မပံ့ပိုးပါ။ ပုံရွေးခြင်းကို သုံးပါ။",
@@ -85,17 +76,11 @@ const FrameCorners = () => {
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-5 top-[18%] bottom-[22%]"
     >
+      <span className={`${base} top-0 left-0 rounded-tl-[12px] border-t-[3px] border-l-[3px]`} />
+      <span className={`${base} top-0 right-0 rounded-tr-[12px] border-t-[3px] border-r-[3px]`} />
+      <span className={`${base} bottom-0 left-0 rounded-bl-[12px] border-b-[3px] border-l-[3px]`} />
       <span
-        className={`${base} left-0 top-0 rounded-tl-[12px] border-l-[3px] border-t-[3px]`}
-      />
-      <span
-        className={`${base} right-0 top-0 rounded-tr-[12px] border-r-[3px] border-t-[3px]`}
-      />
-      <span
-        className={`${base} bottom-0 left-0 rounded-bl-[12px] border-b-[3px] border-l-[3px]`}
-      />
-      <span
-        className={`${base} bottom-0 right-0 rounded-br-[12px] border-b-[3px] border-r-[3px]`}
+        className={`${base} right-0 bottom-0 rounded-br-[12px] border-r-[3px] border-b-[3px]`}
       />
     </div>
   );
@@ -200,12 +185,7 @@ export const CameraView = ({ onCapture, scanError }: CameraViewProps) => {
 
   const capture = async () => {
     const video = videoRef.current;
-    if (
-      !video ||
-      status !== "ready" ||
-      video.videoWidth === 0 ||
-      video.videoHeight === 0
-    ) {
+    if (!video || status !== "ready" || video.videoWidth === 0 || video.videoHeight === 0) {
       return;
     }
 
@@ -256,24 +236,23 @@ export const CameraView = ({ onCapture, scanError }: CameraViewProps) => {
   };
 
   const copy = errorKind ? CAMERA_ERROR_COPY[errorKind] : null;
-  const canRetry =
-    errorKind !== "unsupported" && errorKind !== "insecure-context";
+  const canRetry = errorKind !== "unsupported" && errorKind !== "insecure-context";
 
   return (
     <main
       aria-busy={status === "capturing"}
-      className="h-dvh w-full overflow-hidden bg-text text-white"
+      className="bg-text h-dvh w-full overflow-hidden text-white"
     >
       <h1 className="sr-only">Label ကို ရိုက်ပါ</h1>
 
-      <div className="relative mx-auto flex h-full w-full max-w-[560px] flex-col overflow-hidden bg-text">
+      <div className="bg-text relative mx-auto flex h-full w-full max-w-[560px] flex-col overflow-hidden">
         <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]">
           <Link
             to="/"
             onClick={stopStream}
             data-scan-back-link
             aria-label="ပင်မစာမျက်နှာသို့ ပြန်သွားရန်"
-            className="flex h-11 w-11 items-center justify-center rounded-input border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="rounded-input bg-text/75 hover:bg-text flex h-11 w-11 items-center justify-center border border-white/30 text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <BackIcon />
           </Link>
@@ -283,19 +262,16 @@ export const CameraView = ({ onCapture, scanError }: CameraViewProps) => {
             onClick={openGallery}
             disabled={status === "starting" || status === "capturing"}
             aria-label="ပုံရွေးမည်"
-            className="flex h-11 w-11 items-center justify-center rounded-input border border-white/30 bg-text/75 text-white transition-colors hover:bg-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
+            className="rounded-input bg-text/75 hover:bg-text flex h-11 w-11 items-center justify-center border border-white/30 text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
           >
             <ImageIcon className="h-5 w-5" />
           </button>
         </div>
 
         {copy ? (
-          <div className="flex flex-1 items-center justify-center px-4 pb-8 pt-24">
-            <div className="w-full max-w-md rounded-panel border border-border bg-surface p-5 text-text shadow-[0_24px_60px_-24px_rgba(0,0,0,0.5)]">
-              <Alert
-                variant="destructive"
-                icon={<CameraIcon className="h-4 w-4" />}
-              >
+          <div className="flex flex-1 items-center justify-center px-4 pt-24 pb-8">
+            <div className="rounded-panel border-border bg-surface text-text w-full max-w-md border p-5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.5)]">
+              <Alert variant="destructive" icon={<CameraIcon className="h-4 w-4" />}>
                 <AlertTitle>{copy.title}</AlertTitle>
                 <AlertDescription>{copy.description}</AlertDescription>
               </Alert>
@@ -303,7 +279,7 @@ export const CameraView = ({ onCapture, scanError }: CameraViewProps) => {
               <button
                 type="button"
                 onClick={openGallery}
-                className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-pill bg-primary px-4 text-[15px] font-bold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="rounded-pill bg-primary hover:bg-primary/90 focus-visible:outline-primary mt-4 flex min-h-12 w-full items-center justify-center gap-2 px-4 text-[15px] font-bold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 <ImageIcon className="h-5 w-5" />
                 ပုံရွေးမည်
@@ -313,13 +289,13 @@ export const CameraView = ({ onCapture, scanError }: CameraViewProps) => {
                 <button
                   type="button"
                   onClick={() => setAttempt((value) => value + 1)}
-                  className="mt-2 flex min-h-12 w-full items-center justify-center rounded-pill border border-border bg-surface px-4 text-[14px] font-semibold text-text transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="rounded-pill border-border bg-surface text-text hover:bg-subtle focus-visible:outline-primary mt-2 flex min-h-12 w-full items-center justify-center border px-4 text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   ထပ်စမ်းမည်
                 </button>
               )}
 
-              <p className="mt-3 text-center text-[12px] leading-4 text-muted">
+              <p className="text-muted mt-3 text-center text-[12px] leading-4">
                 JPG, JPEG, PNG · ပုံတစ်ပုံ
               </p>
             </div>
@@ -340,19 +316,16 @@ export const CameraView = ({ onCapture, scanError }: CameraViewProps) => {
             {status === "starting" && (
               <div
                 role="status"
-                className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-text px-6 text-center text-white"
+                className="bg-text absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 px-6 text-center text-white"
               >
-                <Spinner
-                  aria-label="ကင်မရာဖွင့်နေသည်"
-                  className="size-7 text-white"
-                />
+                <Spinner aria-label="ကင်မရာဖွင့်နေသည်" className="size-7 text-white" />
                 <p className="text-[14px] leading-5">ကင်မရာဖွင့်နေပါတယ်…</p>
               </div>
             )}
 
             {status === "capturing" && (
-              <div className="absolute inset-0 z-10 flex items-center justify-center bg-text/85 px-6 text-center text-white">
-                <p role="status" className="text-[14px] font-semibold leading-5">
+              <div className="bg-text/85 absolute inset-0 z-10 flex items-center justify-center px-6 text-center text-white">
+                <p role="status" className="text-[14px] leading-5 font-semibold">
                   ဓာတ်ပုံကို ပြင်ဆင်နေပါတယ်…
                 </p>
               </div>
@@ -361,9 +334,9 @@ export const CameraView = ({ onCapture, scanError }: CameraViewProps) => {
         )}
 
         {!copy && (
-          <div className="relative z-10 bg-text px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 text-white">
+          <div className="bg-text relative z-10 px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-white">
             {scanError && (
-              <div className="mb-3 rounded-card bg-surface px-3 py-2">
+              <div className="rounded-card bg-surface mb-3 px-3 py-2">
                 <ScanStatus error={scanError} />
               </div>
             )}
@@ -379,9 +352,9 @@ export const CameraView = ({ onCapture, scanError }: CameraViewProps) => {
                 onClick={() => void capture()}
                 disabled={status !== "ready"}
                 aria-label="ဓာတ်ပုံရိုက်မည်"
-                className="flex h-[82px] w-[82px] items-center justify-center rounded-pill border-[3px] border-white/80 bg-transparent p-1.5 transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:scale-95 disabled:opacity-60"
+                className="rounded-pill flex h-[82px] w-[82px] items-center justify-center border-[3px] border-white/80 bg-transparent p-1.5 transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:scale-95 disabled:opacity-60"
               >
-                <span className="h-full w-full rounded-pill bg-white" />
+                <span className="rounded-pill h-full w-full bg-white" />
               </button>
             </div>
 

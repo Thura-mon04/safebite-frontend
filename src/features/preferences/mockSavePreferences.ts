@@ -12,27 +12,27 @@
  *   deterministically. Remove the parameter to return to the success path.
  */
 
-const SIMULATED_DELAY_MS = 800
+const SIMULATED_DELAY_MS = 800;
 
 export const isErrorTestingMode = (): boolean => {
-  if (typeof window === 'undefined') return false
+  if (typeof window === "undefined") return false;
 
-  const hash = window.location.hash
-  const query = hash.includes('?')
-    ? hash.slice(hash.indexOf('?') + 1)
-    : window.location.search.replace(/^\?/, '')
+  const hash = window.location.hash;
+  const query = hash.includes("?")
+    ? hash.slice(hash.indexOf("?") + 1)
+    : window.location.search.replace(/^\?/, "");
 
-  return new URLSearchParams(query).get('mockSaveError') === '1'
-}
+  return new URLSearchParams(query).get("mockSaveError") === "1";
+};
 
 export const savePreferences = (): Promise<{ ok: true }> => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (isErrorTestingMode()) {
-        reject(new Error('mock-save-failed'))
-        return
+        reject(new Error("mock-save-failed"));
+        return;
       }
-      resolve({ ok: true })
-    }, SIMULATED_DELAY_MS)
-  })
-}
+      resolve({ ok: true });
+    }, SIMULATED_DELAY_MS);
+  });
+};

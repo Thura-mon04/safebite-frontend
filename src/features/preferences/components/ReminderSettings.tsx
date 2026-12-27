@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
 import { Bell, ChevronLeft, ChevronRight, LoaderCircle, Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -44,7 +39,9 @@ const subscriptionFromStatus = (
 });
 
 const formatSeconds = (seconds: number): string => {
-  const minutes = Math.floor(seconds / 60).toString().padStart(2, "0");
+  const minutes = Math.floor(seconds / 60)
+    .toString()
+    .padStart(2, "0");
   const remainder = (seconds % 60).toString().padStart(2, "0");
   return `${minutes}:${remainder}`;
 };
@@ -96,12 +93,10 @@ export const ReminderSettings = () => {
   const isChecking = deviceToken !== undefined && status === null && error.length === 0;
   const pending = status?.verification_status === "pending";
   const verified = status?.verification_status === "verified";
-  const otpSecondsRemaining = otpExpiresAt === null
-    ? null
-    : Math.max(0, Math.ceil((otpExpiresAt - clockNow) / 1000));
-  const resendSecondsRemaining = resendAvailableAt === null
-    ? 0
-    : Math.max(0, Math.ceil((resendAvailableAt - clockNow) / 1000));
+  const otpSecondsRemaining =
+    otpExpiresAt === null ? null : Math.max(0, Math.ceil((otpExpiresAt - clockNow) / 1000));
+  const resendSecondsRemaining =
+    resendAvailableAt === null ? 0 : Math.max(0, Math.ceil((resendAvailableAt - clockNow) / 1000));
 
   useEffect(() => {
     const expiryActive = otpExpiresAt !== null && otpExpiresAt > clockNow;
@@ -125,10 +120,16 @@ export const ReminderSettings = () => {
         const current = readReminderSubscription();
         if (!active || current?.deviceToken !== deviceToken) return;
         // A response started before OTP confirmation must not undo verification.
-        if (current.verificationStatus === "verified" && nextStatus.verification_status === "pending") return;
+        if (
+          current.verificationStatus === "verified" &&
+          nextStatus.verification_status === "pending"
+        )
+          return;
 
-        const shouldEnable = current.channel === "telegram" &&
-          current.verificationStatus === "pending" && nextStatus.verification_status === "verified";
+        const shouldEnable =
+          current.channel === "telegram" &&
+          current.verificationStatus === "pending" &&
+          nextStatus.verification_status === "verified";
         const nextStored = subscriptionFromStatus(current, nextStatus);
         saveReminderSubscription(nextStored);
         setStored(nextStored);
@@ -164,8 +165,12 @@ export const ReminderSettings = () => {
     };
     const checkPendingTelegram = () => {
       const current = readReminderSubscription();
-      if (document.visibilityState === "visible" && current?.deviceToken === deviceToken &&
-        current.channel === "telegram" && current.verificationStatus === "pending") {
+      if (
+        document.visibilityState === "visible" &&
+        current?.deviceToken === deviceToken &&
+        current.channel === "telegram" &&
+        current.verificationStatus === "pending"
+      ) {
         void syncStatus();
       }
     };
@@ -262,18 +267,29 @@ export const ReminderSettings = () => {
         enabled: false,
       };
       if (!saveReminderSubscription(nextStored)) {
-        try { await deleteCurrentReminderSubscription(started.deviceToken); } catch { /* Token could not be stored. */ }
+        try {
+          await deleteCurrentReminderSubscription(started.deviceToken);
+        } catch {
+          /* Token could not be stored. */
+        }
         setError("ဤစက်တွင် မသိမ်းနိုင်ပါ။ ထပ်စမ်းပါ။");
         return;
       }
       setStored(nextStored);
-      setStatus({ channel: "telegram", verification_status: "pending", enabled: false, timezone: DEFAULT_REMINDER_TIMEZONE });
+      setStatus({
+        channel: "telegram",
+        verification_status: "pending",
+        enabled: false,
+        timezone: DEFAULT_REMINDER_TIMEZONE,
+      });
       setTelegramUrl(started.startUrl);
       setStep("manage");
     } catch (caught) {
-      setError(caught instanceof ReminderApiError && caught.status === 503
-        ? "Telegram ဝန်ဆောင်မှုကို ယခုမရနိုင်သေးပါ။ နောက်မှ ထပ်စမ်းပါ။"
-        : requestErrorMessage(caught, "Telegram ချိတ်ဆက်မရပါ။ ထပ်စမ်းပါ။"));
+      setError(
+        caught instanceof ReminderApiError && caught.status === 503
+          ? "Telegram ဝန်ဆောင်မှုကို ယခုမရနိုင်သေးပါ။ နောက်မှ ထပ်စမ်းပါ။"
+          : requestErrorMessage(caught, "Telegram ချိတ်ဆက်မရပါ။ ထပ်စမ်းပါ။"),
+      );
     } finally {
       setIsBusy(false);
     }
@@ -469,16 +485,16 @@ export const ReminderSettings = () => {
         type="button"
         onClick={openSettings}
         aria-haspopup="dialog"
-        className="flex min-h-14 w-full items-center gap-3 rounded-card border border-border bg-surface px-4 py-3 text-left text-text transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="rounded-card border-border bg-surface text-text hover:bg-subtle focus-visible:outline-primary flex min-h-14 w-full items-center gap-3 border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        <Bell aria-hidden="true" className="size-6 shrink-0 text-tomato" strokeWidth={2.2} />
+        <Bell aria-hidden="true" className="text-tomato size-6 shrink-0" strokeWidth={2.2} />
         <span className="min-w-0 flex-1">
           <span className="block text-[14px] leading-6 font-semibold">နေ့စဉ် သတိပေးချက်</span>
           {verified && status?.enabled && (
-            <span className="block text-[12px] leading-5 text-primary">ဖွင့်ထားသည်</span>
+            <span className="text-primary block text-[12px] leading-5">ဖွင့်ထားသည်</span>
           )}
         </span>
-        <span className="flex shrink-0 items-center gap-1 text-[13px] font-semibold text-primary">
+        <span className="text-primary flex shrink-0 items-center gap-1 text-[13px] font-semibold">
           သတ်မှတ်မည်
           <ChevronRight aria-hidden="true" className="size-4" />
         </span>
@@ -497,19 +513,28 @@ export const ReminderSettings = () => {
                     setError("");
                     setStep("email");
                   }}
-                  className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-primary/20 bg-surface p-4 text-text transition-colors hover:bg-soft-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="rounded-card border-primary/20 bg-surface text-text hover:bg-soft-green focus-visible:outline-primary flex min-h-28 flex-col items-center justify-center gap-2 border p-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
-                  <Mail aria-hidden="true" className="size-6 text-primary" />
+                  <Mail aria-hidden="true" className="text-primary size-6" />
                   <span className="text-[14px] font-semibold">Gmail</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleStartTelegram}
                   disabled={isBusy}
-                  className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-primary/20 bg-surface p-4 text-text transition-colors hover:bg-soft-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+                  className="rounded-card border-primary/20 bg-surface text-text hover:bg-soft-green focus-visible:outline-primary flex min-h-28 flex-col items-center justify-center gap-2 border p-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60"
                 >
-                  {isBusy ? <LoaderCircle aria-hidden="true" className="size-6 animate-spin motion-reduce:animate-none" /> : <Send aria-hidden="true" className="size-6 text-primary" />}
-                  <span className="text-[14px] font-semibold">{isBusy ? "ချိတ်ဆက်နေသည်…" : "Telegram"}</span>
+                  {isBusy ? (
+                    <LoaderCircle
+                      aria-hidden="true"
+                      className="size-6 animate-spin motion-reduce:animate-none"
+                    />
+                  ) : (
+                    <Send aria-hidden="true" className="text-primary size-6" />
+                  )}
+                  <span className="text-[14px] font-semibold">
+                    {isBusy ? "ချိတ်ဆက်နေသည်…" : "Telegram"}
+                  </span>
                 </button>
               </div>
             </>
@@ -522,7 +547,7 @@ export const ReminderSettings = () => {
                 variant="ghost"
                 aria-label="နည်းလမ်းရွေးချယ်မှုသို့ ပြန်သွားရန်"
                 onClick={() => setStep("channels")}
-                className="mb-3 -ml-2 min-h-10 rounded-input px-2 text-[12px] text-muted"
+                className="rounded-input text-muted mb-3 -ml-2 min-h-10 px-2 text-[12px]"
               >
                 <ChevronLeft aria-hidden="true" className="size-4" />
                 နောက်သို့
@@ -559,7 +584,9 @@ export const ReminderSettings = () => {
                       />
                       ကုဒ်ပို့နေသည်…
                     </span>
-                  ) : "ကုဒ်ပို့မည်"}
+                  ) : (
+                    "ကုဒ်ပို့မည်"
+                  )}
                 </Button>
               </form>
             </>
@@ -568,7 +595,7 @@ export const ReminderSettings = () => {
           {step === "otp" && stored && (
             <>
               <DialogTitle>ကုဒ်ထည့်ပါ</DialogTitle>
-              <DialogDescription className="mt-1 break-all font-en">
+              <DialogDescription className="font-en mt-1 break-all">
                 {stored.email}
               </DialogDescription>
               <form onSubmit={handleConfirmOtp} className="mt-5 space-y-4">
@@ -586,12 +613,19 @@ export const ReminderSettings = () => {
                     aria-invalid={Boolean(error)}
                     maxLength={6}
                     disabled={isBusy}
-                    className="mt-2 h-12 text-center font-en text-[20px] tracking-[0.35em] tabular-nums"
+                    className="font-en mt-2 h-12 text-center text-[20px] tracking-[0.35em] tabular-nums"
                   />
                 </div>
-                <div className="flex items-center justify-between gap-3 text-[12px] leading-4 text-text/75">
+                <div className="text-text/75 flex items-center justify-between gap-3 text-[12px] leading-4">
                   <span>ကုဒ်သက်တမ်း</span>
-                  <span className="font-en font-semibold tabular-nums" aria-label={otpSecondsRemaining === null ? "ကုဒ်သက်တမ်း မသိရသေးပါ" : `ကုဒ်သက်တမ်း ${formatSeconds(otpSecondsRemaining)}`}>
+                  <span
+                    className="font-en font-semibold tabular-nums"
+                    aria-label={
+                      otpSecondsRemaining === null
+                        ? "ကုဒ်သက်တမ်း မသိရသေးပါ"
+                        : `ကုဒ်သက်တမ်း ${formatSeconds(otpSecondsRemaining)}`
+                    }
+                  >
                     {otpSecondsRemaining === null ? "—" : formatSeconds(otpSecondsRemaining)}
                   </span>
                 </div>
@@ -607,7 +641,7 @@ export const ReminderSettings = () => {
                   variant="ghost"
                   onClick={handleResendOtp}
                   disabled={isBusy || resendSecondsRemaining > 0}
-                  className="min-h-10 w-full rounded-input text-[13px]"
+                  className="rounded-input min-h-10 w-full text-[13px]"
                 >
                   {resendSecondsRemaining > 0
                     ? `ကုဒ်ပြန်ပို့ရန် · ${formatSeconds(resendSecondsRemaining)}`
@@ -623,20 +657,30 @@ export const ReminderSettings = () => {
               <DialogDescription className="sr-only">
                 ချိတ်ဆက်မှု အတည်ပြုပြီးနောက် နေ့စဉ်သတိပေးချက်ကို အလိုအလျောက် ဖွင့်ပါမည်။
               </DialogDescription>
-              <div className="mt-4 rounded-input border border-border bg-subtle px-3 py-3">
-                <p className="break-all font-en text-[14px] font-semibold text-text">{(status?.channel ?? stored.channel) === "telegram" ? "Telegram" : stored.email}</p>
-                <p role="status" aria-live="polite" className={`mt-1 text-[12px] leading-4 ${!isChecking && verified && status?.enabled ? "text-primary" : "text-text/75"}`}>
+              <div className="rounded-input border-border bg-subtle mt-4 border px-3 py-3">
+                <p className="font-en text-text text-[14px] font-semibold break-all">
+                  {(status?.channel ?? stored.channel) === "telegram" ? "Telegram" : stored.email}
+                </p>
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`mt-1 text-[12px] leading-4 ${!isChecking && verified && status?.enabled ? "text-primary" : "text-text/75"}`}
+                >
                   {isAutoEnabling
                     ? "သတိပေးချက် ဖွင့်နေသည်…"
                     : isChecking
-                    ? "စစ်ဆေးနေသည်…"
-                    : pending
-                      ? status?.channel === "telegram" ? "Telegram ချိတ်ဆက်ရန် လိုအပ်သည်" : "အီးမေးလ်အတည်ပြုရန် လိုအပ်သည်"
-                      : status?.enabled
-                        ? "နေ့စဉ်သတိပေးချက် ဖွင့်ထားသည်"
-                        : verified
-                          ? status?.channel === "telegram" ? "Telegram ချိတ်ဆက်ပြီး" : "အီးမေးလ် အတည်ပြုပြီး"
-                          : "အခြေအနေ မရနိုင်ပါ"}
+                      ? "စစ်ဆေးနေသည်…"
+                      : pending
+                        ? status?.channel === "telegram"
+                          ? "Telegram ချိတ်ဆက်ရန် လိုအပ်သည်"
+                          : "အီးမေးလ်အတည်ပြုရန် လိုအပ်သည်"
+                        : status?.enabled
+                          ? "နေ့စဉ်သတိပေးချက် ဖွင့်ထားသည်"
+                          : verified
+                            ? status?.channel === "telegram"
+                              ? "Telegram ချိတ်ဆက်ပြီး"
+                              : "အီးမေးလ် အတည်ပြုပြီး"
+                            : "အခြေအနေ မရနိုင်ပါ"}
                 </p>
               </div>
               {pending && status?.channel === "email" && (
@@ -646,15 +690,36 @@ export const ReminderSettings = () => {
               )}
               {pending && status?.channel === "telegram" && (
                 <div className="mt-4 space-y-3">
-                  <p className="text-[13px] leading-5 text-text/80">Telegram တွင် Start ကိုနှိပ်ပြီး ဤနေရာသို့ ပြန်လာပါ။ ချိတ်ဆက်ပြီးလျှင် သတိပေးချက် အလိုအလျောက် ဖွင့်ပါမည်။</p>
+                  <p className="text-text/80 text-[13px] leading-5">
+                    Telegram တွင် Start ကိုနှိပ်ပြီး ဤနေရာသို့ ပြန်လာပါ။ ချိတ်ဆက်ပြီးလျှင် သတိပေးချက် အလိုအလျောက် ဖွင့်ပါမည်။
+                  </p>
                   {telegramUrl ? (
                     <Button asChild className="w-full">
-                      <a href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram ဖွင့်မည်</a>
+                      <a href={telegramUrl} target="_blank" rel="noopener noreferrer">
+                        Telegram ဖွင့်မည်
+                      </a>
                     </Button>
                   ) : (
-                    <Button type="button" className="w-full" disabled={isBusy} onClick={handleRefreshTelegramLink}>Telegram လင့်ခ် ရယူမည်</Button>
+                    <Button
+                      type="button"
+                      className="w-full"
+                      disabled={isBusy}
+                      onClick={handleRefreshTelegramLink}
+                    >
+                      Telegram လင့်ခ် ရယူမည်
+                    </Button>
                   )}
-                  {telegramUrl && <Button type="button" variant="ghost" className="w-full" disabled={isBusy} onClick={handleRefreshTelegramLink}>လင့်ခ်အသစ် ရယူမည်</Button>}
+                  {telegramUrl && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      className="w-full"
+                      disabled={isBusy}
+                      onClick={handleRefreshTelegramLink}
+                    >
+                      လင့်ခ်အသစ် ရယူမည်
+                    </Button>
+                  )}
                 </div>
               )}
               {verified && status && (
@@ -679,28 +744,32 @@ export const ReminderSettings = () => {
                   variant="ghost"
                   onClick={handleSwitchChannel}
                   disabled={isBusy || isAutoEnabling || isChecking}
-                  className="min-h-10 rounded-input px-2 text-[12px] text-primary"
+                  className="rounded-input text-primary min-h-10 px-2 text-[12px]"
                 >
-                  {(status?.channel ?? stored.channel) === "telegram" ? "Gmail သို့ပြောင်းမည်" : "Telegram သို့ပြောင်းမည်"}
+                  {(status?.channel ?? stored.channel) === "telegram"
+                    ? "Gmail သို့ပြောင်းမည်"
+                    : "Telegram သို့ပြောင်းမည်"}
                 </Button>
                 <Button
                   type="button"
                   variant="ghost"
                   onClick={handleDelete}
                   disabled={isBusy || isAutoEnabling}
-                  className="min-h-10 rounded-input px-2 text-[12px] text-danger-text hover:bg-danger-surface"
+                  className="rounded-input text-danger-text hover:bg-danger-surface min-h-10 px-2 text-[12px]"
                 >
                   ဖယ်ရှားမည်
                 </Button>
               </div>
-              <p className="mt-1 text-[12px] leading-5 text-text/75">နည်းလမ်းပြောင်းလျှင် လက်ရှိချိတ်ဆက်မှုကို ဖယ်ရှားပါမည်။</p>
-              {(pending && status?.channel === "telegram" || error || !status) && (
+              <p className="text-text/75 mt-1 text-[12px] leading-5">
+                နည်းလမ်းပြောင်းလျှင် လက်ရှိချိတ်ဆက်မှုကို ဖယ်ရှားပါမည်။
+              </p>
+              {((pending && status?.channel === "telegram") || error || !status) && (
                 <Button
                   type="button"
                   variant="ghost"
                   onClick={handleRefreshStatus}
                   disabled={isBusy || isAutoEnabling || isChecking}
-                  className="mt-1 min-h-10 rounded-input px-2 text-[12px] text-muted"
+                  className="rounded-input text-muted mt-1 min-h-10 px-2 text-[12px]"
                 >
                   အခြေအနေ ပြန်စစ်မည်
                 </Button>
@@ -708,7 +777,11 @@ export const ReminderSettings = () => {
             </>
           )}
 
-          {error && <p role="alert" className="mt-4 text-[13px] leading-5 text-danger-text">{error}</p>}
+          {error && (
+            <p role="alert" className="text-danger-text mt-4 text-[13px] leading-5">
+              {error}
+            </p>
+          )}
         </DialogContent>
       </Dialog>
     </section>

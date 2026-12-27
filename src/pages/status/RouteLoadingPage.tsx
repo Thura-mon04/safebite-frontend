@@ -17,17 +17,15 @@ export const RouteLoadingPage = () => {
       role="status"
       ariaLive="polite"
       busy
-      icon={
-        <LoaderCircle className="h-6 w-6 animate-spin motion-reduce:animate-none" />
-      }
+      icon={<LoaderCircle className="h-6 w-6 animate-spin motion-reduce:animate-none" />}
       title="စာမျက်နှာ ဖွင့်နေပါသည်"
       description="ခဏစောင့်ပါ။ SafeBite က လိုအပ်တဲ့ အချက်အလက်တွေကို ပြင်ဆင်နေပါတယ်။"
     >
       <div aria-hidden="true" className="mx-auto mt-8 w-full max-w-sm space-y-2">
-        <Skeleton className="h-3.5 w-2/5 rounded-pill" />
-        <Skeleton className="h-12 w-full rounded-card" />
-        <Skeleton className="h-12 w-full rounded-card" />
-        <Skeleton className="h-12 w-4/5 rounded-card" />
+        <Skeleton className="rounded-pill h-3.5 w-2/5" />
+        <Skeleton className="rounded-card h-12 w-full" />
+        <Skeleton className="rounded-card h-12 w-full" />
+        <Skeleton className="rounded-card h-12 w-4/5" />
       </div>
     </StateScreen>
   );
