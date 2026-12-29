@@ -219,7 +219,7 @@ const handleCacheFirst = async (request) => {
   const response = await fetch(request);
   if (isStorable(response)) {
     const cache = await caches.open(RUNTIME);
-    await cache.put(request, toCacheable(response));
+    await cache.put(request, toCacheable(response.clone()));
   }
   return response;
 };
@@ -245,7 +245,7 @@ const serveFromCacheOrNetwork = async (request) => {
   const response = await fetch(request);
   if (isStorable(response)) {
     const cache = await caches.open(RUNTIME);
-    await cache.put(request, toCacheable(response));
+    await cache.put(request, toCacheable(response.clone()));
   }
   return response;
 };
