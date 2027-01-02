@@ -16,13 +16,13 @@ export const Hero = () => {
             id="hero-title"
             className="text-text text-[32px] leading-10.5 font-bold tracking-tight min-[360px]:text-[36px] min-[360px]:leading-11.5 sm:text-[36px] sm:leading-11.5 md:text-[40px] md:leading-12"
           >
-            <span lang="en">Label</span> ကို ဖတ်မယ်၊
+            ကယ်လိုရီ ဘယ်လောက်လဲ?
             <br />
-            <span className="bg-food-accent/60 relative inline-block px-1">ဘာတွေပါလဲ</span> သိမယ်
+            <span className="bg-food-accent/60 relative inline-block px-1">ပါဝင်ပစ္စည်းက ဘာလဲ?</span>
           </h1>
 
           <p className="text-text/90 mt-4 max-w-[35ch] text-[16px] leading-6.5">
-            Label ပေါ်က ပါဝင်ပစ္စည်းစာရင်း ပုံတစ်ပုံကို ရိုက်ပါ သို့မဟုတ် ရွေးပါ။ မြန်မာလို ရှင်းပြပါမယ်။
+            အညွှန်းပေါ်က ကယ်လိုရီနဲ့ ပါဝင်ပစ္စည်းကို မြန်မာလို သိပါ။
           </p>
         </div>
 
