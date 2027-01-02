@@ -3,62 +3,33 @@
 This file records external visual assets used by the SafeBite frontend, their
 licenses, and the limits of their use.
 
-## Home example photos
+## Home hero photo
 
-Three Pexels photos form the Home example group. The group is marked `ဥပမာ` in
-the UI and is illustrative only.
+The Home hero uses one team-owned snack-package photo, marked `ဥပမာ` in the UI.
 
-### Label and pantry photo
+### Snack package photo
 
 | Field | Detail |
 |---|---|
-| File | `public/images/home-label-example.jpg` |
-| Subject | Corked glass jars of oats and buckwheat with small `OATMEAL` and `BUCKWHEAT` labels on a warm paper-toned background |
-| Source | [Pexels photo 7418385](https://www.pexels.com/photo/7418385/) |
-| Author | cottonbro studio |
-| License | [Pexels license](https://www.pexels.com/license/) — free to use, attribution not required |
-| Downloaded | 2026-12-12 |
-| Local treatment | Cropped to 4:5 and resized to 1200 × 1500 px |
+| File | `public/images/702420873117358781.jpeg` |
+| Subject | Real-world snack package back with nutrition and ingredient panels |
+| Source | Photo taken and provided by the SafeBite team |
+| Author | SafeBite team |
+| License | Team-owned; use in SafeBite confirmed 2027-01-02 |
+| Added | 2027-01-02 |
+| Local treatment | Original retained; centered 4:5 WebP derivatives at 480 × 600 and 800 × 1000 px |
 | Use in product | Home visual example only; marked `ဥပမာ`; not a scan result, ingredient claim, or endorsement |
-
-### Oats and fruit photo
-
-| Field | Detail |
-|---|---|
-| File | `public/images/home-example-oats.jpg` |
-| Subject | Overhead bowl of oats topped with strawberries, blueberries, banana, and almonds |
-| Source | [Pexels photo 8286777](https://www.pexels.com/photo/a-bowl-with-oatmeal-and-fruits-8286777/) |
-| Author | furkanfdemir |
-| License | [Pexels license](https://www.pexels.com/license/) — free to use, attribution not required |
-| Downloaded | 2026-12-12 |
-| Local treatment | Cropped square and resized to 800 × 800 px |
-| Use in product | Home visual example only; part of the `ဥပမာ` group; not a scan result, ingredient claim, or endorsement |
-
-### Almond photo
-
-| Field | Detail |
-|---|---|
-| File | `public/images/home-example-almonds.jpg` |
-| Subject | Raw almonds in a small bowl with loose almonds on a pale surface |
-| Source | [Pexels photo 4033323](https://www.pexels.com/photo/bowl-filled-with-raw-almond-nuts-on-white-background-4033323/) |
-| Author | kaboompics |
-| License | [Pexels license](https://www.pexels.com/license/) — free to use, attribution not required |
-| Downloaded | 2026-12-12 |
-| Local treatment | Cropped square and resized to 800 × 800 px |
-| Use in product | Home visual example only; part of the `ဥပမာ` group; not a scan result, ingredient claim, or endorsement |
 
 ### WebP display derivatives
 
-The JPEG files stay as the fallback and source of truth. The Home `<picture>`
-elements also offer lighter WebP files at the size the layout shows, so mobile
-users download less data. They are the same Pexels photos, same `ဥပမာ` limits.
+The original JPEG stays as the fallback and source of truth. The Home `<picture>`
+also offers lighter WebP files at the size the layout shows, so mobile users
+download less data.
 
 | File | Size | Made from |
 |---|---|---|
-| `public/images/home-label-example-480.webp` | 480 × 600 | `home-label-example.jpg` |
-| `public/images/home-label-example-800.webp` | 800 × 1000 | `home-label-example.jpg` |
-| `public/images/home-example-oats-400.webp` | 400 × 400 | `home-example-oats.jpg` |
-| `public/images/home-example-almonds-400.webp` | 400 × 400 | `home-example-almonds.jpg` |
+| `public/images/snack-package-example-480.webp` | 480 × 600 | `702420873117358781.jpeg` |
+| `public/images/snack-package-example-800.webp` | 800 × 1000 | `702420873117358781.jpeg` |
 
 ## Self-hosted fonts
 
@@ -74,17 +45,14 @@ They keep the SIL Open Font License; see each family's license.
 
 ## Alt text
 
-- Label and pantry: `OATMEAL နှင့် BUCKWHEAT တံဆိပ်တပ်ထားသော ဖန်အိုးများထဲတွင် ကောက်နှံများ ထည့်ထားသည့် ဥပမာပုံ`
-- Oats and fruit: `အုတ်စ်နှင့် သစ်သီးများ ထည့်ထားသော ပန်းကန်လုံး ဥပမာပုံ`
-- Almonds: `အယ်လ်မွန်းစေ့များ ထည့်ထားသော ပန်းကန်လုံး ဥပမာပုံ`
+- Snack package: `အာဟာရနှင့် ပါဝင်ပစ္စည်းစာရင်းပါသော မုန့်ထုပ်နောက်ဘက် ဥပမာပုံ`
 
 ## Usage limits
 
-The Pexels license does not grant rights to trademarks or imply that any brand
-or photographer endorses SafeBite. The `OATMEAL` and `BUCKWHEAT` labels are
-descriptive labels in the stock photo, not SafeBite translations or a scan
-result. Do not add invented ingredient translations over the photos. Keep the
-group marked `ဥပမာ` and keep the Home instruction at one image per scan.
+Photo ownership does not grant rights to trademarks or imply that any brand
+endorses SafeBite. The snack package is illustrative, not a SafeBite scan result
+or endorsement. Do not add invented ingredient translations over the photo.
+Keep it marked `ဥပမာ` and keep the Home instruction at one image per scan.
 
 If better owned or commissioned images become available, replace the files and
 update this record. Do not hotlink third-party images at runtime.
