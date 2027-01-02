@@ -115,21 +115,18 @@ it does not stretch across a desktop viewport.
 - Keep the header hit target at least 44px high and preserve a visible Primary
   Green focus outline on the paper canvas.
 
-## Licensed example photo group
+## Example photo group
 
-- The primary example is `public/images/home-label-example.jpg`: real corked
-  pantry jars with `OATMEAL` and `BUCKWHEAT` labels on a warm background.
-- The two supporting circles are `public/images/home-example-oats.jpg` (oats
-  with fruit) and `public/images/home-example-almonds.jpg` (raw almonds).
-- All three are Pexels photos. Source, author, license, local treatment, and alt
-  text notes live in [`ASSETS.md`](./ASSETS.md).
-- The group is explicitly marked `ဥပမာ`, and each image has descriptive Myanmar
-  alt text. These are illustrative photos, not scan results.
+- The primary example is `public/images/702420873117358781.jpeg`: an owned,
+  real-world snack-package back with nutrition and ingredient panels.
+- Source, author, license, local treatment, and alt text notes live in
+  [`ASSETS.md`](./ASSETS.md).
+- The photo is explicitly marked `ဥပမာ` and has descriptive Myanmar alt text.
+  It is an illustrative example, not a scan result.
 - The green scan corners sit on the primary photo as a motif. They are
   decorative and do not imply that the photo is the user's own scan.
-- Keep the hero instruction at one image per scan. The overlapping circles are
-  supporting food photos, not additional upload slots; do not imply multi-image
-  scanning.
+- Keep the package photo as the only hero image. Do not add overlapping
+  supporting photos that compete with the label or suggest multi-image scanning.
 - Do not add an invented ingredient name, translation, nutrition value, or
   safety judgment over these photos.
 - The photos are illustrative. They do not imply endorsement by the

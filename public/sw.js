@@ -45,13 +45,9 @@ const CRITICAL_URLS = [
 // renamed file must never fail installation.
 const BEST_EFFORT_URLS = [
   "/logo.svg",
-  "/images/home-label-example.jpg",
-  "/images/home-label-example-480.webp",
-  "/images/home-label-example-800.webp",
-  "/images/home-example-almonds.jpg",
-  "/images/home-example-almonds-400.webp",
-  "/images/home-example-oats.jpg",
-  "/images/home-example-oats-400.webp",
+  "/images/702420873117358781.jpeg",
+  "/images/snack-package-example-480.webp",
+  "/images/snack-package-example-800.webp",
 ];
 
 // Vercel's SPA rewrite answers any missing file with index.html;
