@@ -1,14 +1,14 @@
 /**
- * Licensed editorial label/pantry example for Home.
+ * The owned snack-package example photo for Home.
  *
- * The source and license for all three photos are recorded in
- * docs/design/ASSETS.md. The group is deliberately marked `ဥပမာ` so it cannot
- * be mistaken for the user's scan or for a product endorsement.
+ * Photo sources and usage notes are recorded in docs/design/ASSETS.md. The
+ * photo is deliberately marked `ဥပမာ` so it cannot be mistaken for the user's
+ * scan or for a product endorsement.
  */
 export const HeroPhoto = () => {
   return (
     <figure
-      aria-label="တံဆိပ်တပ်ထားသော အိုးများနှင့် ကောက်နှံစားစရာ ဥပမာပုံများ"
+      aria-label="အာဟာရနှင့် ပါဝင်ပစ္စည်းအညွှန်းပါ မုန့်ထုပ် ဥပမာပုံ"
       className="relative mx-auto w-full max-w-[330px] pl-2 md:max-w-[300px]"
     >
       <div
@@ -21,18 +21,18 @@ export const HeroPhoto = () => {
           <picture className="block">
             <source
               type="image/webp"
-              srcSet="/images/home-label-example-480.webp 480w, /images/home-label-example-800.webp 800w"
+              srcSet="/images/snack-package-example-480.webp 480w, /images/snack-package-example-800.webp 800w"
               sizes="(max-width: 400px) 85vw, 330px"
             />
             <img
-              src="/images/home-label-example.jpg"
-              alt="OATMEAL နှင့် BUCKWHEAT တံဆိပ်တပ်ထားသော ဖန်အိုးများထဲတွင် ကောက်နှံများ ထည့်ထားသည့် ဥပမာပုံ"
-              width={1200}
-              height={1500}
+              src="/images/702420873117358781.jpeg"
+              alt="အာဟာရနှင့် ပါဝင်ပစ္စည်းစာရင်းပါသော မုန့်ထုပ်နောက်ဘက် ဥပမာပုံ"
+              width={736}
+              height={910}
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              className="aspect-[4/5] w-full object-cover"
+              className="aspect-[4/5] w-full scale-[1.04] object-cover"
             />
           </picture>
 
@@ -50,38 +50,6 @@ export const HeroPhoto = () => {
             ဥပမာ
           </span>
         </div>
-      </div>
-
-      <div className="absolute -bottom-6 left-0 flex items-end">
-        <span className="border-surface bg-subtle relative block h-20 w-20 overflow-hidden rounded-full border-[5px] shadow-[0_12px_24px_-16px_rgba(38,51,44,0.55)]">
-          <picture className="block h-full w-full">
-            <source type="image/webp" srcSet="/images/home-example-oats-400.webp" />
-            <img
-              src="/images/home-example-oats.jpg"
-              alt="အုတ်စ်နှင့် သစ်သီးများ ထည့်ထားသော ပန်းကန်လုံး ဥပမာပုံ"
-              width={800}
-              height={800}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
-          </picture>
-        </span>
-
-        <span className="border-surface bg-subtle relative -ml-3 block h-24 w-24 overflow-hidden rounded-full border-[5px] shadow-[0_12px_24px_-16px_rgba(38,51,44,0.55)]">
-          <picture className="block h-full w-full">
-            <source type="image/webp" srcSet="/images/home-example-almonds-400.webp" />
-            <img
-              src="/images/home-example-almonds.jpg"
-              alt="အယ်လ်မွန်းစေ့များ ထည့်ထားသော ပန်းကန်လုံး ဥပမာပုံ"
-              width={800}
-              height={800}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
-          </picture>
-        </span>
       </div>
     </figure>
   );
